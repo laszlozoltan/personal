@@ -80,8 +80,8 @@ nav.menu > ul > li > a{padding-right:6px}
 .sub-tg::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.75;transition:transform .15s}
 nav.menu > ul > li:hover > .sub-tg, nav.menu > ul > li:focus-within > .sub-tg, nav.menu > ul > li > a.cur + .sub-tg{background:var(--nav-hover);color:#fff}
 nav.menu > ul > li.open > ul{display:block}
-nav.menu > ul > li.blog-tab > a{background:#f2c94c;color:#2b2b2b;min-width:96px;justify-content:center;text-align:center}
-nav.menu > ul > li.blog-tab > a:hover, nav.menu > ul > li.blog-tab > a.cur{background:#e8b923;color:#1f1f1f}
+nav.menu > ul > li.blog-tab > a{min-width:96px;justify-content:center;text-align:center}
+nav.menu > ul > li.blog-tab:hover > a, nav.menu > ul > li.blog-tab:focus-within > a, nav.menu > ul > li.blog-tab > a.cur{background:#f2c94c;color:#2b2b2b}
 nav.menu ul ul li.mk > a{border-left:4px solid var(--mk);padding-left:12px;font-weight:600}
 nav.menu ul ul li.mk.sub2 > a{padding-left:40px}
 nav.menu ul ul li.mk > a:hover{background:var(--mk);color:#fff}
@@ -238,7 +238,7 @@ body.pdfv-open{overflow:hidden}
   .langs{order:-1;align-self:flex-end}
   nav.menu > ul > li:hover > a, nav.menu > ul > li:focus-within > a, nav.menu > ul > li:hover > .sub-tg, nav.menu > ul > li:focus-within > .sub-tg{background:transparent;color:var(--nav-ink)}
   nav.menu > ul > li > a.cur, nav.menu > ul > li > a.cur + .sub-tg{background:var(--nav-hover);color:#fff}
-  nav.menu > ul > li.blog-tab > a, nav.menu > ul > li.blog-tab:hover > a{background:#f2c94c;color:#2b2b2b;text-align:left} nav.menu > ul > li.blog-tab > a.cur{background:#e8b923;color:#1f1f1f}
+  nav.menu > ul > li.blog-tab > a{text-align:left} nav.menu > ul > li.blog-tab > a.cur{background:#f2c94c;color:#2b2b2b}
   nav.menu > ul{padding:0;flex-direction:column;display:none}
   nav.menu.open > ul{display:flex}
   nav.menu > ul > li{border-top:1px solid rgba(255,255,255,.08)}
