@@ -906,7 +906,7 @@ ${x.img?`<span class="bc-img"><img src="${esc(blogSrc(x.img))}" alt="" loading="
   const x = grp.x;
   let html; try{ const mk = await markedLoad(); html = mk.parse(x.body); }catch(e){ html = `<pre>${esc(x.body)}</pre>`; }
   box().innerHTML = `<article class="blog-post" lang="${x.lang}"><p class="bc-meta">${blogDate(x.name,lang)} · <span class="bl-lang">${x.lang.toUpperCase()}</span></p>${grp.fallback?`<p class="bl-note">${t.only}</p>`:""}<h2>${esc(x.title)}</h2>${html}</article>`;
-  box().querySelectorAll("img").forEach(i=>{ const s=i.getAttribute("src"); if(s) i.src=blogSrc(s); i.loading="lazy"; });
+  box().querySelectorAll("img").forEach(i=>{ const s=i.getAttribute("src"); if(s) i.src=blogSrc(s); i.loading="lazy"; i.alt=i.alt.replace(/[*_]/g,""); });
   box().querySelectorAll('a[href^="http"]').forEach(a=>{ a.target="_blank"; a.rel="noopener"; });
   document.title = x.title + " – WaspBeeScapes"; }
 
