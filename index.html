@@ -164,6 +164,20 @@ body.pdfv-open{overflow:hidden}
 .rg-links .rgl{font-weight:700;text-decoration:none} .rg-links .rgl.rfl{color:#c2185b} .rg-links .rgl.rgr{color:#7b1fa2}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rg-links .rgl.rfl{color:#f06292} :root:not([data-theme="light"]) .rg-links .rgl.rgr{color:#ce93d8}}
 :root[data-theme="dark"] .rg-links .rgl.rfl{color:#f06292} :root[data-theme="dark"] .rg-links .rgl.rgr{color:#ce93d8}
+.blog-list{display:grid;gap:16px;margin:18px 0}
+.blog-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;border:1px solid var(--line);background:var(--box);text-decoration:none;color:var(--ink);padding:12px}
+.blog-card:hover{border-color:var(--link);color:var(--ink)}
+.blog-card .bc-img{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--line)} .blog-card .bc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.blog-card:not(:has(.bc-img)){grid-template-columns:minmax(0,1fr)}
+.blog-card b{display:block;font:700 19px/1.3 "Open Sans",sans-serif;margin:2px 0 6px}
+.bc-meta{display:block;font:13px "Open Sans",sans-serif;color:var(--muted)}
+.bl-note{font:14px/1.5 "Open Sans",sans-serif;color:var(--muted);border-left:4px solid var(--line);padding:4px 10px}
+.bl-lang{font-weight:700;font-size:11px;border:1px solid var(--line);padding:0 4px;border-radius:2px}
+.bc-ex{display:block;font-size:15px;line-height:1.6} .blog-card em{display:block;font:600 13px "Open Sans",sans-serif;color:var(--link);font-style:normal;margin-top:6px}
+.blog-post h2{margin-top:4px} .blog-post img{max-width:100%;height:auto;display:block;margin:14px auto}
+.blog-post blockquote{border-left:4px solid var(--line);margin:14px 0;padding:2px 14px;color:var(--muted)}
+.blog-post pre{overflow-x:auto;background:var(--page);padding:10px} .blog-post table{border-collapse:collapse} .blog-post td,.blog-post th{border:1px solid var(--line);padding:4px 8px}
+@media (max-width:600px){.blog-card{grid-template-columns:minmax(0,1fr)} .blog-card .bc-img{aspect-ratio:16/9}}
 .out-cards{display:grid;gap:14px;margin:18px 0}
 .out-card{display:block;border:1px solid var(--line);border-left:5px solid var(--mk);padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--box)}
 .out-card:hover{border-color:var(--mk);color:var(--ink)}
@@ -349,6 +363,7 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
           <li><a href="#popsci" data-t="m_pop">Népszerűsítő cikkek</a></li>
         </ul>
       </li>
+      <li><a href="#blog" data-t="m_blog">Blog</a></li>
       <li><a href="#contact" data-t="m_contact">Kapcsolat</a></li>
     </ul>
   </nav>
@@ -418,7 +433,7 @@ const PORTRAIT = '<img class="portrait" src="photo.jpg" alt="László Zoltán" o
 
 const T = {
 hu:{
- skip:"Tovább a tartalomra", site_title:"WaspBeeScapes", site_tag:"Magányos darazsak és méhek ökológiája", site_who:"László Zoltán · Babeș-Bolyai Tudományegyetem", meta_desc:"Magányos darazsak és méhek ökológiája – László Zoltán (Babeș-Bolyai Tudományegyetem) honlapja: kutatás, közlemények, oktatott tantárgyak és terepi utak.", m_outreach:"Népszerűsítés", m_teaching:"Oktatás", m_overview:"Áttekintés", m_popsci:"Projektek és konferenciák", m_pop:"Népszerűsítő cikkek", m_subtg:"almenü", menu:"☰ Menü",
+ skip:"Tovább a tartalomra", site_title:"WaspBeeScapes", site_tag:"Magányos darazsak és méhek ökológiája", site_who:"László Zoltán · Babeș-Bolyai Tudományegyetem", meta_desc:"Magányos darazsak és méhek ökológiája – László Zoltán (Babeș-Bolyai Tudományegyetem) honlapja: kutatás, közlemények, oktatott tantárgyak és terepi utak.", m_outreach:"Népszerűsítés", m_blog:"Blog", m_teaching:"Oktatás", m_overview:"Áttekintés", m_popsci:"Projektek és konferenciák", m_pop:"Népszerűsítő cikkek", m_subtg:"almenü", menu:"☰ Menü",
  m_home:"Főoldal", m_rfl:"RoseFarm Lab", m_bee:"BeeHost", m_wex:"Wasp Expos", m_rgr:"RoseGall Rambling", rg_sib:"Szibéria-expedíció", rg_chn:"Kínai látogatás", rg_kaz:"Kazahsztáni látogatás", rg_tur:"Törökországi látogatás", rg_geo:"Grúziai látogatás", m_cv:"Önéletrajz", m_pubs:"Közlemények", m_act:"Projektek, ismeretterjesztés, konferenciák", m_teach:"Oktatás", m_research:"Kutatás", m_topics:"Kutatási témák",
  m_students:"Hallgatóknak", m_courses:"Oktatott tantárgyak", m_contact:"Kapcsolat", m_lect:"Tananyagok hallgatóknak 🔒",
  w_search:"Keresés a közleményekben", search_ph:"Keresés…", w_recent:"Legutóbbi közlemények", w_topics:"Kutatási témák", w_links:"Linkek",
@@ -444,7 +459,7 @@ hu:{
  contact:`<h2>Kapcsolat</h2><address>${ADDR.hu}</address><p>ORCID: <a href="https://orcid.org/0000-0001-5064-4785">0000-0001-5064-4785</a></p>`
 },
 en:{
- skip:"Skip to content", site_title:"WaspBeeScapes", site_tag:"Ecology of solitary wasps and bees", site_who:"László Zoltán · Babeș-Bolyai University", meta_desc:"Ecology of solitary wasps and bees – the website of László Zoltán (Babeș-Bolyai University): research, publications, courses and field trips.", m_outreach:"Outreach", m_teaching:"Teaching", m_overview:"Overview", m_popsci:"Projects and conferences", m_pop:"Popular science articles", m_subtg:"submenu", menu:"☰ Menu",
+ skip:"Skip to content", site_title:"WaspBeeScapes", site_tag:"Ecology of solitary wasps and bees", site_who:"László Zoltán · Babeș-Bolyai University", meta_desc:"Ecology of solitary wasps and bees – the website of László Zoltán (Babeș-Bolyai University): research, publications, courses and field trips.", m_outreach:"Outreach", m_blog:"Blog", m_teaching:"Teaching", m_overview:"Overview", m_popsci:"Projects and conferences", m_pop:"Popular science articles", m_subtg:"submenu", menu:"☰ Menu",
  m_home:"Home", m_rfl:"RoseFarm Lab", m_bee:"BeeHost", m_wex:"Wasp Expos", m_rgr:"RoseGall Rambling", rg_sib:"Siberia expedition", rg_chn:"China visit", rg_kaz:"Kazakhstan visit", rg_tur:"Turkey visit", rg_geo:"Georgia visit", m_cv:"CV", m_pubs:"Publications", m_act:"Projects, outreach & conferences", m_teach:"Teaching", m_research:"Research", m_topics:"Research topics",
  m_students:"For students", m_courses:"Courses", m_contact:"Contact", m_lect:"Materials for students 🔒",
  w_search:"Search publications", search_ph:"Search…", w_recent:"Recent publications", w_topics:"Research topics", w_links:"Links",
@@ -470,7 +485,7 @@ en:{
  contact:`<h2>Contact</h2><address>${ADDR.en}</address><p>ORCID: <a href="https://orcid.org/0000-0001-5064-4785">0000-0001-5064-4785</a></p>`
 },
 ro:{
- skip:"Salt la conținut", site_title:"WaspBeeScapes", site_tag:"Ecologia viespilor și albinelor solitare", site_who:"László Zoltán · Universitatea Babeș-Bolyai", meta_desc:"Ecologia viespilor și albinelor solitare – site-ul lui László Zoltán (Universitatea Babeș-Bolyai): cercetare, publicații, discipline predate și expediții de teren.", m_outreach:"Popularizare", m_teaching:"Predare", m_overview:"Prezentare", m_popsci:"Proiecte și conferințe", m_pop:"Articole de popularizare", m_subtg:"submeniu", menu:"☰ Meniu",
+ skip:"Salt la conținut", site_title:"WaspBeeScapes", site_tag:"Ecologia viespilor și albinelor solitare", site_who:"László Zoltán · Universitatea Babeș-Bolyai", meta_desc:"Ecologia viespilor și albinelor solitare – site-ul lui László Zoltán (Universitatea Babeș-Bolyai): cercetare, publicații, discipline predate și expediții de teren.", m_outreach:"Popularizare", m_blog:"Blog", m_teaching:"Predare", m_overview:"Prezentare", m_popsci:"Proiecte și conferințe", m_pop:"Articole de popularizare", m_subtg:"submeniu", menu:"☰ Meniu",
  m_home:"Acasă", m_rfl:"RoseFarm Lab", m_bee:"BeeHost", m_wex:"Wasp Expos", m_rgr:"RoseGall Rambling", rg_sib:"Expediția în Siberia", rg_chn:"Vizita în China", rg_kaz:"Vizita în Kazahstan", rg_tur:"Vizita în Turcia", rg_geo:"Vizita în Georgia", m_cv:"CV", m_pubs:"Publicații", m_act:"Proiecte, popularizare și conferințe", m_teach:"Predare", m_research:"Cercetare", m_topics:"Teme de cercetare",
  m_students:"Pentru studenți", m_courses:"Discipline predate", m_contact:"Contact", m_lect:"Materiale pentru studenți 🔒",
  w_search:"Caută în publicații", search_ph:"Caută…", w_recent:"Publicații recente", w_topics:"Teme de cercetare", w_links:"Linkuri",
@@ -499,7 +514,7 @@ ro:{
 /* ---------- state ---------- */
 const ORCID = "0000-0001-5064-4785";
 let lang = "hu", works = null, orcidFailed = false, orcidStarted = false;
-const PAGES = ["home","cv","publications","activities","teaching","rosefarmlab","waspexpos","rambling","rambling-siberia","rambling-china","rambling-kazakhstan","rambling-turkey","rambling-georgia","research","rozsagubacsok","akacmagdarazsak","szitakotok","students","contact","lectures","beehost","outreach","popsci"];
+const PAGES = ["home","cv","publications","activities","teaching","rosefarmlab","waspexpos","rambling","rambling-siberia","rambling-china","rambling-kazakhstan","rambling-turkey","rambling-georgia","research","rozsagubacsok","akacmagdarazsak","szitakotok","students","contact","lectures","beehost","outreach","popsci","blog"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const doiLink = d => d ? ` <a href="https://doi.org/${esc(d)}">doi:${esc(d)}</a>` : "";
@@ -826,6 +841,72 @@ const OUT_T = {
   c:[["waspexpos","Wasp Expos","O serie de expoziții despre lumea ascunsă a viespilor și a rudelor lor – artiști și cercetători împreună."],
      ["beehost","BeeHost Cluj","Adoptă albine solitare în grădina sau pe balconul tău! Un studiu de știință cetățenească despre albinele sălbatice solitare din Cluj-Napoca."],
      ["popsci","Articole de popularizare","Articolele mele de popularizare a științei din rubrica Transindex – Think, în limba maghiară."]], go:"Deschide"}};
+/* ---------- Blog ----------
+   A post is one Markdown file per language in the repository's blog/ folder, named YYYY-MM-DD-short-name.hu.md,
+   …name.en.md and …name.ro.md (plain .md = Hungarian). Files with the same date and short name are one post:
+   visitors see the version in the site language; a version not yet translated falls back to another one, with a note.
+   First line: "# Title". Pictures go in blog/images/ and are written as ![caption](images/file.jpg).
+   The list of posts comes from the GitHub API (no list file to keep up to date); blog/index.json is a fallback. */
+const BLOG_REPO = "laszlozoltan/personal";
+const BLOG_T = {
+ hu:{only:"Ez a bejegyzés még nem olvasható magyarul; az eredeti nyelvű változatát látod.", h:"Blog", intro:"Rövid írások terepről, laborból és a darazsak, méhek világából.", empty:"Hamarosan érkeznek az első bejegyzések.", back:"← Vissza a bloghoz", more:"Tovább olvasom", err:"A bejegyzések most nem tölthetők be. Próbáld újra később.", load:"Betöltés…"},
+ en:{only:"This post is not yet available in English; you are reading another language version.", h:"Blog", intro:"Short pieces from the field, the lab and the world of wasps and bees.", empty:"The first posts are coming soon.", back:"← Back to the blog", more:"Read more", err:"The posts cannot be loaded right now. Please try again later.", load:"Loading…"},
+ ro:{only:"Această postare nu este încă disponibilă în limba română; citiți o altă versiune lingvistică.", h:"Blog", intro:"Scurte texte de pe teren, din laborator și din lumea viespilor și albinelor.", empty:"Primele postări vor apărea în curând.", back:"← Înapoi la blog", more:"Citește mai departe", err:"Postările nu pot fi încărcate acum. Încercați din nou mai târziu.", load:"Se încarcă…"}};
+const blogRoute = p => /^blog-[a-z0-9-]+$/.test(p) ? p.slice(5) : null;
+let blogPosts = null, blogLoading = null, markedLib = null;
+const blogSlug = f => f.replace(/(\.(hu|en|ro))?\.md$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const blogLang = f => (f.match(/\.(hu|en|ro)\.md$/)||[,"hu"])[1];
+const blogDate = (f,l) => { const [y,m,d]=f.slice(0,10).split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString({hu:"hu-HU",en:"en-GB",ro:"ro-RO"}[l],{year:"numeric",month:"long",day:"numeric"}); };
+function blogParse(name, md){
+  const lines = md.replace(/\r/g,"").split("\n"), ti = lines.findIndex(x=>/^#\s+/.test(x));
+  const title = ti>=0 ? lines[ti].replace(/^#\s+/,"").trim() : name;
+  const body = (ti>=0 ? lines.slice(ti+1) : lines).join("\n");
+  const img = (body.match(/!\[[^\]]*\]\(([^)\s]+)/)||[])[1] || null;
+  const para = body.split(/\n\s*\n/).map(x=>x.trim()).find(x=>x && !/^(!\[|#|>|```|\||-{3,})/.test(x)) || "";
+  const excerpt = para.replace(/!\[[^\]]*\]\([^)]*\)/g,"").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/[*_`#>]/g,"").replace(/\s+/g," ").trim();
+  return {name, slug:blogSlug(name), lang:blogLang(name), title, body, img, excerpt: excerpt.length>260 ? excerpt.slice(0,257).replace(/\s\S*$/,"")+"…" : excerpt};
+}
+const blogSrc = u => /^(https?:|\/|data:)/.test(u) ? u : "blog/" + u.replace(/^\.\//,"");
+function blogLoad(){
+  if(blogPosts) return Promise.resolve(blogPosts);
+  return blogLoading = blogLoading || (async ()=>{
+    let names = null;
+    try{ const c = JSON.parse(sessionStorage.getItem("blogList")||"null"); if(c && Date.now()-c.t < 6e5) names = c.n; }catch(e){}
+    if(!names){
+      try{ const r = await fetch(`https://api.github.com/repos/${BLOG_REPO}/contents/blog`); if(!r.ok) throw 0;
+        names = (await r.json()).map(f=>f.name); }
+      catch(e){ const r = await fetch("blog/index.json",{cache:"no-store"}); if(!r.ok) throw new Error("list"); names = await r.json(); }
+      try{ sessionStorage.setItem("blogList", JSON.stringify({t:Date.now(), n:names})); }catch(e){}
+    }
+    names = names.filter(n=>/^\d{4}-\d{2}-\d{2}-.+\.md$/i.test(n)).sort().reverse();
+    const texts = await Promise.all(names.map(n=>fetch("blog/"+encodeURIComponent(n)).then(r=>r.ok?r.text():"").catch(()=>"")));
+    return blogPosts = names.map((n,i)=>texts[i] ? blogParse(n,texts[i]) : null).filter(Boolean);
+  })().catch(e=>{ blogLoading=null; throw e; });
+}
+const markedLoad = () => markedLib || (markedLib = new Promise((ok,bad)=>{ const sc=document.createElement("script"); sc.src="lib/marked/marked.min.js"; sc.onload=()=>ok(window.marked); sc.onerror=()=>{ markedLib=null; bad(); }; document.head.appendChild(sc); }));
+/* one entry per post (date + short name), with the version for the current language, or a fallback */
+function blogGroups(posts){ const g = new Map();
+  posts.forEach(x=>{ if(!g.has(x.slug)) g.set(x.slug, {}); g.get(x.slug)[x.lang] = x; });
+  return [...g.entries()].map(([slug,v])=>{ const pick = v[lang] || v.hu || v.en || v.ro; return {slug, x:pick, have:Object.keys(v), fallback:!v[lang]}; }); }
+function blogShell(p){ const t=BLOG_T[lang]; return p ? `<p class="crumb"><a href="#blog">${t.back}</a></p><div id="blogBox"><p class="note">${t.load}</p></div>`
+  : `<h2>${t.h}</h2><p>${t.intro}</p><div id="blogBox"><p class="note">${t.load}</p></div>`; }
+async function blogInit(p){ const t=BLOG_T[lang], slug=blogRoute(p), box=()=>document.getElementById("blogBox");
+  let posts; try{ posts = await blogLoad(); }catch(e){ if(box()) box().innerHTML=`<p class="note">${t.err}</p>`; return; }
+  if(location.hash.slice(1)!==p || !box()) return;
+  if(!slug){
+    const groups = blogGroups(posts);
+    box().innerHTML = groups.length ? `<div class="blog-list">${groups.map(({x})=>`<a class="blog-card" href="#blog-${x.slug}">
+${x.img?`<span class="bc-img"><img src="${esc(blogSrc(x.img))}" alt="" loading="lazy"></span>`:""}<span class="bc-txt"><span class="bc-meta">${blogDate(x.name,lang)} · <span class="bl-lang">${x.lang.toUpperCase()}</span></span>
+<b>${esc(x.title)}</b><span class="bc-ex">${esc(x.excerpt)}</span><em>${t.more} →</em></span></a>`).join("")}</div>` : `<p class="note">${t.empty}</p>`;
+    return; }
+  const grp = blogGroups(posts).find(q=>q.slug===slug); if(!grp){ box().innerHTML=`<p class="note">${t.err}</p>`; return; }
+  const x = grp.x;
+  let html; try{ const mk = await markedLoad(); html = mk.parse(x.body); }catch(e){ html = `<pre>${esc(x.body)}</pre>`; }
+  box().innerHTML = `<article class="blog-post" lang="${x.lang}"><p class="bc-meta">${blogDate(x.name,lang)} · <span class="bl-lang">${x.lang.toUpperCase()}</span></p>${grp.fallback?`<p class="bl-note">${t.only}</p>`:""}<h2>${esc(x.title)}</h2>${html}</article>`;
+  box().querySelectorAll("img").forEach(i=>{ const s=i.getAttribute("src"); if(s) i.src=blogSrc(s); i.loading="lazy"; });
+  box().querySelectorAll('a[href^="http"]').forEach(a=>{ a.target="_blank"; a.rel="noopener"; });
+  document.title = x.title + " – WaspBeeScapes"; }
+
 function outreachPage(){ const t=OUT_T[lang], col={waspexpos:"#d35400",beehost:"#2e7d32",popsci:"var(--link)"};
   return `<h2>${t.h}</h2><p>${t.intro}</p><div class="out-cards">${t.c.map(([id,h,d])=>
     `<a class="out-card" href="#${id}" style="--mk:${col[id]}"><b>${h}</b><span>${d}</span><em>${t.go} →</em></a>`).join("")}</div>`; }
@@ -1600,13 +1681,14 @@ function visitChart(){
 
 function route(){
   let p = location.hash.slice(1) || "home";
-  if(!PAGES.includes(p) && !lecRoute(p)) p = "home";
+  if(!PAGES.includes(p) && !lecRoute(p) && !blogRoute(p)) p = "home";
+  document.title = "WaspBeeScapes – László Zoltán";
   const c = $("#content");
-  c.innerHTML = p==="publications" ? pubsPage() : p==="cv" ? cvPage() : p==="rozsagubacsok" ? gallsPage() : p==="szitakotok" ? odoPage() : p==="akacmagdarazsak" ? robPage() : p==="rosefarmlab" ? rflPage() : p==="beehost" ? beePage() : p==="outreach" ? outreachPage() : p==="popsci" ? popsciPage() : p==="waspexpos" ? wexPage() : p==="activities" ? actPage() : p==="teaching"||p==="lectures" ? teachPage() : lecRoute(p) ? lecPage(p) : p==="rambling" ? rgrPage() : p.startsWith("rambling-") ? tripPage(p.slice(9)) : T[lang][p];
+  c.innerHTML = p==="publications" ? pubsPage() : p==="cv" ? cvPage() : p==="rozsagubacsok" ? gallsPage() : p==="szitakotok" ? odoPage() : p==="akacmagdarazsak" ? robPage() : p==="rosefarmlab" ? rflPage() : p==="beehost" ? beePage() : p==="outreach" ? outreachPage() : p==="popsci" ? popsciPage() : p==="blog" ? blogShell() : blogRoute(p) ? blogShell(p) : p==="waspexpos" ? wexPage() : p==="activities" ? actPage() : p==="teaching"||p==="lectures" ? teachPage() : lecRoute(p) ? lecPage(p) : p==="rambling" ? rgrPage() : p.startsWith("rambling-") ? tripPage(p.slice(9)) : T[lang][p];
   let marked = false;          /* a page listed in two groups (e.g. activities) marks only the first */
   document.querySelectorAll("nav.menu > ul > li > a").forEach(a=>{
     const sub = [...a.parentElement.querySelectorAll("a")].map(x=>x.hash.slice(1));
-    const hit = !marked && (sub.includes(p) || (!!lecRoute(p) && sub.includes("teaching")));
+    const hit = !marked && (sub.includes(p) || (!!lecRoute(p) && sub.includes("teaching")) || (!!blogRoute(p) && sub.includes("blog")));
     a.classList.toggle("cur", hit); if(hit) marked = true;
   });
   if(p==="publications"){
@@ -1618,6 +1700,7 @@ function route(){
   if(p.startsWith("rambling-")) loadTrip(p.slice(9));
   if(p==="activities") loadActOrcid();
   if(lecRoute(p)) lecInit(p);
+  if(p==="blog" || blogRoute(p)) blogInit(p);
   countView(p); showViews(p);
   if(p==="contact") visitChart();
   $("#menu").classList.remove("open");
