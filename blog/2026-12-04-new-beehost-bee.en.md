@@ -6,4 +6,4 @@ Unlike mason bees, leafcutter bees construct their brood cells from cut leaf pie
 
 They are particularly fond of rose leaves as nest-building material. So, if you notice neatly cut semicircles missing from your garden roses, you may be hosting one of these beneficial little bees!
 
-![Patchwork leafcutter bee (*Megachile centuncularis*)](images/Megachile_centuncularis.jpg)
+![Patchwork leafcutter bee (*Megachile centuncularis*)](images/Megachile_centuncularis.jpeg)
