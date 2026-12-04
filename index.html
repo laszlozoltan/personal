@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>László Zoltán – Ökológiai modellezés BBTE</title>
-<meta name="description" content="László Zoltán, Babeș-Bolyai Tudományegyetem – kutatás, közlemények, oktatott tantárgyak.">
+<title>WaspBeeScapes – László Zoltán</title>
+<meta name="description" content="Magányos darazsak és méhek ökológiája – László Zoltán (Babeș-Bolyai Tudományegyetem) honlapja: kutatás, közlemények, oktatott tantárgyak és terepi utak.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WaspBeeScapes">
+<meta property="og:title" content="WaspBeeScapes – László Zoltán">
+<meta property="og:description" content="Ecology of solitary wasps and bees – research, publications, courses and field trips of László Zoltán, Babeș-Bolyai University.">
+<meta property="og:url" content="https://laszlozoltan.github.io/personal/">
+<meta property="og:image" content="https://laszlozoltan.github.io/personal/images/logo-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <meta name="theme-color" content="#f0f0f0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,16 +23,19 @@
 :root{
   --page:#f0f0f0; --box:#ffffff; --ink:#2b2b2b; --muted:#767676; --line:#e2e2e2;
   --link:#21759b; --link-hover:#0f4c6b; --nav:#2b2b2b; --nav-ink:#f0f0f0; --nav-hover:#21759b;
+  --brand:#2f6b1f; --brand-2:#a2361a;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --page:#141414; --box:#1e1e1e; --ink:#e6e6e6; --muted:#a0a0a0; --line:#333;
     --link:#6cb4dc; --link-hover:#9fd0ea; --nav:#0c0c0c; --nav-ink:#e6e6e6; --nav-hover:#21759b;
+    --brand:#8fcf74; --brand-2:#e58a62;
   }
 }
 :root[data-theme="dark"]{
   --page:#141414; --box:#1e1e1e; --ink:#e6e6e6; --muted:#a0a0a0; --line:#333;
   --link:#6cb4dc; --link-hover:#9fd0ea; --nav:#0c0c0c; --nav-ink:#e6e6e6; --nav-hover:#21759b;
+  --brand:#8fcf74; --brand-2:#e58a62;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.75 Merriweather,Georgia,serif}
@@ -33,9 +46,13 @@ a{color:var(--link)} a:hover{color:var(--link-hover)}
 
 /* header */
 .masthead{padding:36px 40px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.masthead h1{font:700 30px/1.2 "Open Sans",sans-serif;margin:0;letter-spacing:-.3px}
+.brand{display:flex;align-items:center;gap:18px;min-width:0}
+.brand .logo{flex:none;line-height:0} .brand .logo img{width:84px;height:84px;display:block}
+.masthead h1{font:700 34px/1.1 "Open Sans",sans-serif;margin:0;letter-spacing:-.5px}
 .masthead h1 a{color:var(--ink);text-decoration:none}
-.masthead .tag{font:400 15px "Open Sans",sans-serif;color:var(--muted);margin:4px 0 0}
+.masthead h1 .w1{color:var(--brand-2)} .masthead h1 .w2{color:var(--ink)} .masthead h1 .w3{color:var(--brand);font-weight:400}
+.masthead .tag{font:600 16px/1.35 "Open Sans",sans-serif;color:var(--ink);margin:6px 0 0}
+.masthead .who{font:400 13px/1.4 "Open Sans",sans-serif;color:var(--muted);margin:3px 0 0}
 .langs{font:600 13px "Open Sans",sans-serif;display:flex;gap:4px}
 .langs button{background:none;border:1px solid var(--line);color:var(--muted);padding:3px 9px;cursor:pointer;font:inherit;text-transform:lowercase}
 .langs button[aria-pressed="true"]{border-color:var(--link);color:var(--link)}
@@ -55,11 +72,19 @@ nav.menu ul ul{list-style:none;margin:0;padding:4px 0;position:absolute;left:0;t
 nav.menu li:hover > ul, nav.menu li:focus-within > ul{display:block}
 nav.menu ul ul a{color:var(--ink);font-weight:400;padding:7px 16px}
 nav.menu ul ul a:hover{background:var(--page);color:var(--link)}
-nav.menu > ul > li.wex:hover > a, nav.menu > ul > li.wex:focus-within > a, nav.menu > ul > li.wex > a.cur{background:#d35400;color:#fff}
-nav.menu > ul > li.bee:hover > a, nav.menu > ul > li.bee:focus-within > a, nav.menu > ul > li.bee > a.cur{background:#2e7d32;color:#fff}
-nav.menu > ul > li.rfl:hover > a, nav.menu > ul > li.rfl:focus-within > a, nav.menu > ul > li.rfl > a.cur{background:#c2185b;color:#fff}
 nav.menu li.sub a{padding-left:32px;font-size:13px}
-nav.menu > ul > li.rgr:hover > a, nav.menu > ul > li.rgr:focus-within > a, nav.menu > ul > li.rgr > a.cur{background:#7b1fa2;color:#fff}
+nav.menu li.sub2 > a{padding-left:44px;font-size:13px} nav.menu li.sub3 a{padding-left:60px;font-size:12.5px}
+nav.menu > ul > li{display:flex;align-items:stretch;flex-wrap:wrap}
+nav.menu > ul > li > a{padding-right:6px}
+.sub-tg{background:none;border:0;color:var(--nav-ink);cursor:pointer;padding:0 12px 0 2px;font:inherit;display:flex;align-items:center}
+.sub-tg::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.75;transition:transform .15s}
+nav.menu > ul > li:hover > .sub-tg, nav.menu > ul > li:focus-within > .sub-tg, nav.menu > ul > li > a.cur + .sub-tg{background:var(--nav-hover);color:#fff}
+nav.menu > ul > li.open > ul{display:block}
+nav.menu ul ul li.mk > a{border-left:4px solid var(--mk);padding-left:12px;font-weight:600}
+nav.menu ul ul li.mk.sub2 > a{padding-left:40px}
+nav.menu ul ul li.mk > a:hover{background:var(--mk);color:#fff}
+nav.menu li.rfl{--mk:#c2185b} nav.menu li.rgr{--mk:#7b1fa2} nav.menu li.wex{--mk:#d35400} nav.menu li.bee{--mk:#2e7d32}
+nav.menu ul ul li.sep{border-top:1px solid var(--line);margin:4px 0}
 .rgr-btn{display:inline-block;margin-top:4px;padding:8px 16px;background:#7b1fa2;color:#fff!important;text-decoration:none;font:600 14px "Open Sans",sans-serif;border-radius:3px}
 .rgr-btn:hover{background:#5c1680}
 .trip{border-left:4px solid #7b1fa2;padding:2px 0 2px 16px;margin:0 0 24px}
@@ -135,6 +160,16 @@ h3.lv{margin-top:22px}
 body.pdfv-open{overflow:hidden}
 .htmlv{flex:1;width:100%;border:0;background:#fff}
 @media (max-width:600px){.pdfv-n{display:none}.pdfv-body{padding:6px;gap:6px}}
+.rg-links{font:14px/1.6 "Open Sans",sans-serif;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:-6px 0 18px}
+.rg-links .rgl{font-weight:700;text-decoration:none} .rg-links .rgl.rfl{color:#c2185b} .rg-links .rgl.rgr{color:#7b1fa2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rg-links .rgl.rfl{color:#f06292} :root:not([data-theme="light"]) .rg-links .rgl.rgr{color:#ce93d8}}
+:root[data-theme="dark"] .rg-links .rgl.rfl{color:#f06292} :root[data-theme="dark"] .rg-links .rgl.rgr{color:#ce93d8}
+.out-cards{display:grid;gap:14px;margin:18px 0}
+.out-card{display:block;border:1px solid var(--line);border-left:5px solid var(--mk);padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--box)}
+.out-card:hover{border-color:var(--mk);color:var(--ink)}
+.out-card b{display:block;font:700 17px "Open Sans",sans-serif;margin-bottom:4px}
+.out-card span{display:block;font-size:15px;line-height:1.6}
+.out-card em{display:block;font:600 13px "Open Sans",sans-serif;color:var(--link);font-style:normal;margin-top:6px}
 .lec-tab{border-collapse:collapse;width:100%;margin:6px 0 14px}
 .lec-tab th{text-align:left;font:600 12px "Open Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 10px 6px 0;border-bottom:1px solid var(--line)}
 .lec-tab td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -180,12 +215,28 @@ body.pdfv-open{overflow:hidden}
 #lb p{color:#eee;font:14px "Open Sans",sans-serif;margin:10px 0 0;text-align:center}
 .burger{display:none}
 @media (max-width:700px){
-  .masthead{padding:24px 16px 16px}
+  .masthead{padding:18px 16px 14px;align-items:flex-start}
+  .brand{gap:12px} .brand .logo img{width:58px;height:58px}
+  .masthead h1{font-size:26px} .masthead .tag{font-size:14px} .masthead .who{font-size:12px}
+  .masthead{flex-direction:column;align-items:stretch;gap:10px}
+  .langs{order:-1;align-self:flex-end}
+  nav.menu > ul > li:hover > a, nav.menu > ul > li:focus-within > a, nav.menu > ul > li:hover > .sub-tg, nav.menu > ul > li:focus-within > .sub-tg{background:transparent;color:var(--nav-ink)}
+  nav.menu > ul > li > a.cur, nav.menu > ul > li > a.cur + .sub-tg{background:var(--nav-hover);color:#fff}
   nav.menu > ul{padding:0;flex-direction:column;display:none}
   nav.menu.open > ul{display:flex}
-  nav.menu ul ul{position:static;display:block;border:0;box-shadow:none;background:transparent;padding:0 0 6px}
-  nav.menu ul ul a{color:var(--nav-ink);opacity:.8;padding:5px 28px}
+  nav.menu > ul > li{border-top:1px solid rgba(255,255,255,.08)}
+  nav.menu > ul > li > a{flex:1;padding:14px 16px;font-size:16px}
+  .sub-tg{padding:0 20px;min-width:56px;justify-content:center;border-left:1px solid rgba(255,255,255,.08)}
+  nav.menu > ul > li.open > .sub-tg::after{transform:translateY(2px) rotate(-135deg)}
+  nav.menu ul ul{position:static;display:none;flex-basis:100%;border:0;box-shadow:none;background:rgba(255,255,255,.05);padding:4px 0 8px}
+  nav.menu li:hover > ul, nav.menu li:focus-within > ul{display:none}
+  nav.menu > ul > li.open > ul{display:block}
+  nav.menu ul ul a{color:var(--nav-ink);opacity:.92;padding:10px 28px;font-size:15px}
+  nav.menu li.sub a{padding-left:44px;font-size:14px}
+  nav.menu li.sub2 > a{padding-left:56px;font-size:14px} nav.menu li.sub3 a{padding-left:76px;font-size:13.5px}
   nav.menu ul ul a:hover{background:transparent;color:#fff}
+  nav.menu ul ul li.mk:not(.sub2) > a{padding-left:24px;border-left-width:4px}
+  nav.menu ul ul li.mk.sub2 > a{padding-left:52px}
   .burger{display:block;width:100%;text-align:left;background:none;border:0;color:var(--nav-ink);font:inherit;padding:12px 16px;cursor:pointer}
 }
 
@@ -244,9 +295,13 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
 
 <div class="site">
   <header class="masthead">
-    <div>
-      <h1><a href="#home" data-t="site_title">Ökológiai modellezés BBTE</a></h1>
-      <p class="tag" data-t="site_tag">Kutatás, tantárgyak, egyebek</p>
+    <div class="brand">
+      <a class="logo" href="#home" tabindex="-1" aria-hidden="true"><img src="images/logo-160.png" width="84" height="84" alt=""></a>
+      <div>
+        <h1><a href="#home"><span class="w1">Wasp</span><span class="w2">Bee</span><span class="w3">Scapes</span></a></h1>
+        <p class="tag" data-t="site_tag">Magányos darazsak és méhek ökológiája</p>
+        <p class="who" data-t="site_who">László Zoltán · Babeș-Bolyai Tudományegyetem</p>
+      </div>
     </div>
     <div class="langs" role="group" aria-label="Language">
       <button data-lang="hu">hu</button><button data-lang="en">en</button><button data-lang="ro">ro</button>
@@ -257,36 +312,43 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
   <nav class="menu" id="menu" aria-label="Menu">
     <button class="burger" aria-expanded="false" data-t="menu">☰ Menü</button>
     <ul>
-      <li><a href="#home" data-t="m_home">Főoldal</a>
+      <li><a href="#home" data-t="m_home">Főoldal</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="almenü"></button>
         <ul>
+          <li><a href="#home" data-t="m_home">Főoldal</a></li>
           <li><a href="#cv" data-t="m_cv">Önéletrajz</a></li>
           <li><a href="#publications" data-t="m_pubs">Közlemények</a></li>
-          <li><a href="#activities" data-t="m_act">Projektek, ismeretterjesztés, konferenciák</a></li>
+          <li><a href="#activities" data-t="m_popsci">Projektek és konferenciák</a></li>
         </ul>
       </li>
-      <li class="rgr"><a href="#rambling" data-t="m_rgr">RoseGall Rambling</a>
-        <ul>
-          <li><a href="#rambling" data-t="m_rgr">RoseGall Rambling</a></li>
-          <li class="sub"><a href="#rambling-siberia" data-t="rg_sib">Szibéria-expedíció</a></li>
-          <li class="sub"><a href="#rambling-china" data-t="rg_chn">Kínai látogatás</a></li>
-          <li class="sub"><a href="#rambling-georgia" data-t="rg_geo">Grúziai látogatás</a></li>
-          <li class="sub"><a href="#rambling-turkey" data-t="rg_tur">Törökországi látogatás</a></li>
-          <li class="sub"><a href="#rambling-kazakhstan" data-t="rg_kaz">Kazahsztáni látogatás</a></li>
-        </ul>
-      </li>
-      <li class="rfl"><a href="#rosefarmlab" data-t="m_rfl">RoseFarm Lab</a></li>
-      <li class="wex"><a href="#waspexpos" data-t="m_wex">Wasp Expos</a></li>
-      <li class="bee"><a href="#beehost" data-t="m_bee">BeeHost</a></li>
-      <li><a href="#research" data-t="m_research">Kutatás</a>
+      <li><a href="#research" data-t="m_research">Kutatás</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="almenü"></button>
         <ul>
           <li><a href="#research" data-t="m_topics">Kutatási témák</a></li>
           <li class="sub"><a href="#rozsagubacsok" data-t="tp1">Rózsagubacsok</a></li>
+          <li class="sub2 mk rfl"><a href="#rosefarmlab" data-t="m_rfl">RoseFarm Lab</a></li>
+          <li class="sub2 mk rgr"><a href="#rambling" data-t="m_rgr">RoseGall Rambling</a></li>
+          <li class="sub3"><a href="#rambling-siberia" data-t="rg_sib">Szibéria-expedíció</a></li>
+          <li class="sub3"><a href="#rambling-china" data-t="rg_chn">Kínai látogatás</a></li>
+          <li class="sub3"><a href="#rambling-georgia" data-t="rg_geo">Grúziai látogatás</a></li>
+          <li class="sub3"><a href="#rambling-turkey" data-t="rg_tur">Törökországi látogatás</a></li>
+          <li class="sub3"><a href="#rambling-kazakhstan" data-t="rg_kaz">Kazahsztáni látogatás</a></li>
           <li class="sub"><a href="#akacmagdarazsak" data-t="tp2">Akácmagdarazsak</a></li>
           <li class="sub"><a href="#szitakotok" data-t="tp5">Szitakötők</a></li>
-          <li><a href="#students" data-t="m_students">Szakdolgozóknak</a></li>
         </ul>
       </li>
-      <li><a href="#teaching" data-t="m_courses">Oktatott tantárgyak</a></li>
+      <li><a href="#teaching" data-t="m_teaching">Oktatás</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="almenü"></button>
+        <ul>
+          <li><a href="#teaching" data-t="m_courses">Oktatott tantárgyak</a></li>
+          <li><a href="#students" data-t="m_students">Hallgatóknak</a></li>
+        </ul>
+      </li>
+      <li><a href="#outreach" data-t="m_outreach">Népszerűsítés</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="almenü"></button>
+        <ul>
+          <li><a href="#outreach" data-t="m_overview">Áttekintés</a></li>
+          <li class="mk wex"><a href="#waspexpos" data-t="m_wex">Wasp Expos</a></li>
+          <li class="mk bee"><a href="#beehost" data-t="m_bee">BeeHost</a></li>
+          <li><a href="#popsci" data-t="m_pop">Népszerűsítő cikkek</a></li>
+        </ul>
+      </li>
       <li><a href="#contact" data-t="m_contact">Kapcsolat</a></li>
     </ul>
   </nav>
@@ -356,9 +418,9 @@ const PORTRAIT = '<img class="portrait" src="photo.jpg" alt="László Zoltán" o
 
 const T = {
 hu:{
- skip:"Tovább a tartalomra", site_title:"Ökológiai modellezés BBTE", site_tag:"Kutatás, tantárgyak, egyebek", menu:"☰ Menü",
+ skip:"Tovább a tartalomra", site_title:"WaspBeeScapes", site_tag:"Magányos darazsak és méhek ökológiája", site_who:"László Zoltán · Babeș-Bolyai Tudományegyetem", meta_desc:"Magányos darazsak és méhek ökológiája – László Zoltán (Babeș-Bolyai Tudományegyetem) honlapja: kutatás, közlemények, oktatott tantárgyak és terepi utak.", m_outreach:"Népszerűsítés", m_teaching:"Oktatás", m_overview:"Áttekintés", m_popsci:"Projektek és konferenciák", m_pop:"Népszerűsítő cikkek", m_subtg:"almenü", menu:"☰ Menü",
  m_home:"Főoldal", m_rfl:"RoseFarm Lab", m_bee:"BeeHost", m_wex:"Wasp Expos", m_rgr:"RoseGall Rambling", rg_sib:"Szibéria-expedíció", rg_chn:"Kínai látogatás", rg_kaz:"Kazahsztáni látogatás", rg_tur:"Törökországi látogatás", rg_geo:"Grúziai látogatás", m_cv:"Önéletrajz", m_pubs:"Közlemények", m_act:"Projektek, ismeretterjesztés, konferenciák", m_teach:"Oktatás", m_research:"Kutatás", m_topics:"Kutatási témák",
- m_students:"Szakdolgozóknak", m_courses:"Oktatott tantárgyak", m_contact:"Kapcsolat", m_lect:"Tananyagok hallgatóknak 🔒",
+ m_students:"Hallgatóknak", m_courses:"Oktatott tantárgyak", m_contact:"Kapcsolat", m_lect:"Tananyagok hallgatóknak 🔒",
  w_search:"Keresés a közleményekben", search_ph:"Keresés…", w_recent:"Legutóbbi közlemények", w_topics:"Kutatási témák", w_links:"Linkek",
  tp1:"Rózsagubacsok", tp2:"Akácmagdarazsak", tp3:"Magányos méhek", tp4:"Fémfürkészek és tájhasználat", tp5:"Szitakötők",
  foot:"A közleménylista az ORCID-ból frissül.", views:"Az oldal megtekintései: {n}", vis_h:"Látogatók az elmúlt évben", vis_cap:"Havi látogatószám a teljes honlapon · összesen {n} · frissítve: {d}", loading:"Betöltés…", err:"A lista most nem tölthető be – a teljes lista az ORCID-on: ",
@@ -375,16 +437,16 @@ hu:{
 <h3 class="topic">Magányos méhek</h3><p>A méhek sokféleségének csökkenése mögött álló tájhasználati, genetikai és járványtani tényezők.</p>
 <h3 class="topic"><a href="#szitakotok">Szitakötők</a></h3><p>Vízfolyások szitakötő-együttesei (Odonata) és az őket alakító helyi és tájléptékű tényezők.</p>
 <h3 class="topic">Fémfürkészek és tájhasználat</h3><p>Hogyan befolyásolja a tájhasználat intenzitása és a táj komplexitása a parazitoid közösségek összetételét és stabilitását.</p>`,
- students:`<h2>Szakdolgozóknak</h2>
+ students:`<h2>Hallgatóknak</h2>
 <p>Alapképzési, mesteri és doktori dolgozatok témavezetését vállalom a fenti kutatási témákban. Ha érdekel valamelyik, írj e-mailt.</p>
 <h3>Doktori témák</h3>
 <ul><li>Beporzók ökológiai hálózatai</li><li>Magpredátorok és herbivorok vadrózsákon (köztük <i>Diplolepis</i> és <i>Megastigmus</i>)</li><li>A gazdanövény–gubacs koevolúció globális mintázatai</li></ul>`,
  contact:`<h2>Kapcsolat</h2><address>${ADDR.hu}</address><p>ORCID: <a href="https://orcid.org/0000-0001-5064-4785">0000-0001-5064-4785</a></p>`
 },
 en:{
- skip:"Skip to content", site_title:"Ecological modelling BBU", site_tag:"Research, courses and more", menu:"☰ Menu",
+ skip:"Skip to content", site_title:"WaspBeeScapes", site_tag:"Ecology of solitary wasps and bees", site_who:"László Zoltán · Babeș-Bolyai University", meta_desc:"Ecology of solitary wasps and bees – the website of László Zoltán (Babeș-Bolyai University): research, publications, courses and field trips.", m_outreach:"Outreach", m_teaching:"Teaching", m_overview:"Overview", m_popsci:"Projects and conferences", m_pop:"Popular science articles", m_subtg:"submenu", menu:"☰ Menu",
  m_home:"Home", m_rfl:"RoseFarm Lab", m_bee:"BeeHost", m_wex:"Wasp Expos", m_rgr:"RoseGall Rambling", rg_sib:"Siberia expedition", rg_chn:"China visit", rg_kaz:"Kazakhstan visit", rg_tur:"Turkey visit", rg_geo:"Georgia visit", m_cv:"CV", m_pubs:"Publications", m_act:"Projects, outreach & conferences", m_teach:"Teaching", m_research:"Research", m_topics:"Research topics",
- m_students:"For thesis students", m_courses:"Courses", m_contact:"Contact", m_lect:"Materials for students 🔒",
+ m_students:"For students", m_courses:"Courses", m_contact:"Contact", m_lect:"Materials for students 🔒",
  w_search:"Search publications", search_ph:"Search…", w_recent:"Recent publications", w_topics:"Research topics", w_links:"Links",
  tp1:"Rose galls", tp2:"Black locust seed wasps", tp3:"Solitary bees", tp4:"Chalcids and land use", tp5:"Dragonflies and damselflies",
  foot:"Publication list updates from ORCID.", views:"Page views: {n}", vis_h:"Visitors in the past year", vis_cap:"Monthly visitors, whole site · total {n} · updated {d}", loading:"Loading…", err:"Could not load the list right now – full record on ",
@@ -401,14 +463,14 @@ en:{
 <h3 class="topic">Solitary bees</h3><p>Land-use, genetic and epidemiological factors behind the decline of bee diversity.</p>
 <h3 class="topic"><a href="#szitakotok">Dragonflies and damselflies</a></h3><p>Odonata assemblages of watercourses and the local and landscape-scale factors that shape them.</p>
 <h3 class="topic">Chalcids and land use</h3><p>How land-use intensity and landscape complexity shape the composition and stability of parasitoid communities.</p>`,
- students:`<h2>For thesis students</h2>
+ students:`<h2>For students</h2>
 <p>I supervise BSc, MSc and PhD theses on the research topics above. If one interests you, send me an email.</p>
 <h3>Doctoral topics</h3>
 <ul><li>Pollinator ecological networks</li><li>Seed predators and herbivores on wild roses (including <i>Diplolepis</i> and <i>Megastigmus</i>)</li><li>Global patterns of host plant–gall coevolution</li></ul>`,
  contact:`<h2>Contact</h2><address>${ADDR.en}</address><p>ORCID: <a href="https://orcid.org/0000-0001-5064-4785">0000-0001-5064-4785</a></p>`
 },
 ro:{
- skip:"Salt la conținut", site_title:"Modelare ecologică UBB", site_tag:"Cercetare, discipline și altele", menu:"☰ Meniu",
+ skip:"Salt la conținut", site_title:"WaspBeeScapes", site_tag:"Ecologia viespilor și albinelor solitare", site_who:"László Zoltán · Universitatea Babeș-Bolyai", meta_desc:"Ecologia viespilor și albinelor solitare – site-ul lui László Zoltán (Universitatea Babeș-Bolyai): cercetare, publicații, discipline predate și expediții de teren.", m_outreach:"Popularizare", m_teaching:"Predare", m_overview:"Prezentare", m_popsci:"Proiecte și conferințe", m_pop:"Articole de popularizare", m_subtg:"submeniu", menu:"☰ Meniu",
  m_home:"Acasă", m_rfl:"RoseFarm Lab", m_bee:"BeeHost", m_wex:"Wasp Expos", m_rgr:"RoseGall Rambling", rg_sib:"Expediția în Siberia", rg_chn:"Vizita în China", rg_kaz:"Vizita în Kazahstan", rg_tur:"Vizita în Turcia", rg_geo:"Vizita în Georgia", m_cv:"CV", m_pubs:"Publicații", m_act:"Proiecte, popularizare și conferințe", m_teach:"Predare", m_research:"Cercetare", m_topics:"Teme de cercetare",
  m_students:"Pentru studenți", m_courses:"Discipline predate", m_contact:"Contact", m_lect:"Materiale pentru studenți 🔒",
  w_search:"Caută în publicații", search_ph:"Caută…", w_recent:"Publicații recente", w_topics:"Teme de cercetare", w_links:"Linkuri",
@@ -437,7 +499,7 @@ ro:{
 /* ---------- state ---------- */
 const ORCID = "0000-0001-5064-4785";
 let lang = "hu", works = null, orcidFailed = false, orcidStarted = false;
-const PAGES = ["home","cv","publications","activities","teaching","rosefarmlab","waspexpos","rambling","rambling-siberia","rambling-china","rambling-kazakhstan","rambling-turkey","rambling-georgia","research","rozsagubacsok","akacmagdarazsak","szitakotok","students","contact","lectures","beehost"];
+const PAGES = ["home","cv","publications","activities","teaching","rosefarmlab","waspexpos","rambling","rambling-siberia","rambling-china","rambling-kazakhstan","rambling-turkey","rambling-georgia","research","rozsagubacsok","akacmagdarazsak","szitakotok","students","contact","lectures","beehost","outreach","popsci"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const doiLink = d => d ? ` <a href="https://doi.org/${esc(d)}">doi:${esc(d)}</a>` : "";
@@ -627,7 +689,11 @@ ro:{crumb:'<a href="#research">Teme de cercetare</a> › Gale de trandafir', h:"
 function gallsPage(){
   const g = GT[lang], p = g.p;
   const rel = SELECTED.filter(x=>/Diplolepis|gall/i.test(x.html));
+  const rg = {hu:["A rózsagubacsokhoz kapcsolódik:","Vadrózsa-kert és labor","terepi utak gubacsok nyomában"],
+              en:["Related to rose galls:","wild rose garden and lab","field trips after galls"],
+              ro:["Legat de gubele de trandafir:","grădină și laborator de trandafiri sălbatici","expediții pe urmele gubelor"]}[lang];
   return `<div class="crumb">${g.crumb}</div><h2>${g.h}</h2>
+<p class="rg-links">${rg[0]} <a class="rgl rfl" href="#rosefarmlab">RoseFarm Lab</a> <span>– ${rg[1]}</span> · <a class="rgl rgr" href="#rambling">RoseGall Rambling</a> <span>– ${rg[2]}</span></p>
 <p>${p[0]}</p>
 ${gal("galls1")}
 <p>${p[1]}</p>
@@ -746,6 +812,23 @@ ro:{h:"Wasp Expos", link:"Site-ul Wasp Expos",
     `Expoziții: <b>„Guardian Angels from Hell”</b> (viespi) – o expoziție de zoologie alternativă; <b>„Tiny Heroes of Nature”</b> (albine solitare); <b>„Hidden Architects of Plants”</b> (gale de trandafir).`,
     `Wasp Expos și Universitatea Babeș-Bolyai au organizat <b>al 9-lea Simpozion Internațional despre Gale (9th International Plant Gall Symposium, 9th IPGS)</b>, desfășurat la Cluj-Napoca în perioada 13–19 iulie 2026, prezidat de László Zoltán.`]}
 };
+/* ---------- Outreach overview ---------- */
+const OUT_T = {
+ hu:{h:"Népszerűsítés", intro:"Kiállítások, közösségi tudomány és népszerűsítő cikkek a darazsak, méhek és rokonaik világáról.",
+  c:[["waspexpos","Wasp Expos","Kiállítássorozat a darazsak és rokonaik szinte láthatatlan világáról – művészek és kutatók közösen."],
+     ["beehost","BeeHost Kolozsvár","Fogadj be vadméheket kertedbe vagy erkélyedre! Közösségi felmérés a kolozsvári magányos vadméhekről."],
+     ["popsci","Népszerűsítő cikkek","Tudománynépszerűsítő írásaim a Transindex – Think rovatában, magyarul."]], go:"Tovább"},
+ en:{h:"Outreach", intro:"Exhibitions, citizen science and popular science articles about the world of wasps, bees and their relatives.",
+  c:[["waspexpos","Wasp Expos","A series of exhibitions on the hidden world of wasps and their relatives – artists and researchers together."],
+     ["beehost","BeeHost Kolozsvár","Host wild bees in your garden or on your balcony! A citizen-science survey of the solitary wild bees of Cluj-Napoca."],
+     ["popsci","Popular science articles","My popular science pieces in the Transindex – Think column, in Hungarian."]], go:"Open"},
+ ro:{h:"Popularizare", intro:"Expoziții, știință cetățenească și articole de popularizare despre lumea viespilor, albinelor și a rudelor lor.",
+  c:[["waspexpos","Wasp Expos","O serie de expoziții despre lumea ascunsă a viespilor și a rudelor lor – artiști și cercetători împreună."],
+     ["beehost","BeeHost Cluj","Adoptă albine solitare în grădina sau pe balconul tău! Un studiu de știință cetățenească despre albinele sălbatice solitare din Cluj-Napoca."],
+     ["popsci","Articole de popularizare","Articolele mele de popularizare a științei din rubrica Transindex – Think, în limba maghiară."]], go:"Deschide"}};
+function outreachPage(){ const t=OUT_T[lang], col={waspexpos:"#d35400",beehost:"#2e7d32",popsci:"var(--link)"};
+  return `<h2>${t.h}</h2><p>${t.intro}</p><div class="out-cards">${t.c.map(([id,h,d])=>
+    `<a class="out-card" href="#${id}" style="--mk:${col[id]}"><b>${h}</b><span>${d}</span><em>${t.go} →</em></a>`).join("")}</div>`; }
 function wexPage(){
   const r = WEXT[lang];
   return `<h2>${r.h}</h2>
@@ -1080,17 +1163,17 @@ ${heads.length>3?`<label>${r.jump} <select id="tripJump"><option value=""></opti
 /* Sources: ecolmodelling.wordpress.com/oldalak/zoltan-laszlo/pulications/, UBB CV (25.06.2025), project details supplied by Z. László,
    and ORCID (loaded live). Original titles are kept; on the other two language versions a translation is shown under them. */
 const ACT_T = {
-hu:{h:"Projektek, ismeretterjesztés, konferenciák", coord:"Általam vezetett projektek", part:"Projektek, amelyekben részt vettem",
+hu:{h:"Projektek és konferenciák", coord:"Általam vezetett projektek", part:"Projektek, amelyekben részt vettem",
  pop:"Tudománynépszerűsítő cikkek", conf:"Konferencia-részvételek", star:"* előadó / bemutató szerző. Az előadások címe az elhangzás nyelvén szerepel.",
  popnote:"magyar nyelvű", orcid:"További tételek az ORCID-on",
  role:{lead:"projektvezető",coord:"projektkoordinátor",postdoc:"posztdoktori kutató",ento:"entomológus",bio:"biológus",data:"adatelemző",mus:"muzeológus",member:"résztvevő",
   modauth:"a 3. modul képzési csomagjának szerzője",team:"kutatócsoport-tag",practice:"gyakorlati szakértő",beehome:"entomológiai szakértő (zoológus szakértő)",lendulet:"entomológus és csoportkoordinátor"}},
-en:{h:"Projects, outreach & conferences", coord:"Projects I coordinated", part:"Projects I took part in",
+en:{h:"Projects and conferences", coord:"Projects I coordinated", part:"Projects I took part in",
  pop:"Science popularisation articles", conf:"Conference participations", star:"* presenting author. Titles are given in the language of the presentation.",
  popnote:"in Hungarian", orcid:"Further items on ORCID",
  role:{lead:"project leader",coord:"project coordinator",postdoc:"postdoctoral researcher",ento:"entomologist",bio:"biologist",data:"data analyst",mus:"museologist",member:"participant",
   modauth:"author of the Module 3 training package",team:"research team member",practice:"practice expert",beehome:"entomology specialist (zoologist expert)",lendulet:"entomologist and group coordinator"}},
-ro:{h:"Proiecte, popularizare și conferințe", coord:"Proiecte coordonate", part:"Proiecte la care am participat",
+ro:{h:"Proiecte și conferințe", coord:"Proiecte coordonate", part:"Proiecte la care am participat",
  pop:"Articole de popularizare a științei", conf:"Participări la conferințe", star:"* autor prezentator. Titlurile sunt redate în limba prezentării.",
  popnote:"în limba maghiară", orcid:"Alte înregistrări pe ORCID",
  role:{lead:"director de proiect",coord:"coordonator de proiect",postdoc:"cercetător postdoctoral",ento:"entomolog",bio:"biolog",data:"analist de date",mus:"muzeograf",member:"participant",
@@ -1259,6 +1342,9 @@ const CONFS = [
 const CONF_TYPE = {hu:{oral:"előadás",poster:"poszter","speed talk":"villámelőadás",symposium:"szimpóziumi előadás"}, en:{oral:"oral",poster:"poster","speed talk":"speed talk",symposium:"symposium talk"}, ro:{oral:"prezentare orală",poster:"poster","speed talk":"prezentare scurtă",symposium:"prezentare în simpozion"}};
 let actOrcid = null;
 const normT = s => String(s||"").toLowerCase().replace(/[^a-z0-9áéíóöőúüű]+/g," ").trim().slice(0,40);
+/* popular science articles: their own page under Népszerűsítés / Outreach */
+function popsciPage(){ const t = ACT_T[lang];
+  return `<h2>${t.pop}</h2><ul class="pubs act">${POPSCI.map(p=>`<li><b>${p.d.slice(0,4)}</b> · ${esc(p.a)}: <a href="${p.u}" target="_blank" rel="noopener"><span class="ti">${esc(p.t)}</span></a><br><span class="jr">Transindex – Think · ${fmtRange(p.d,lang)} · ${t.popnote}</span></li>`).join("")}</ul>`; }
 function actPage(){
   const t = ACT_T[lang];
   const proj = p => {
@@ -1270,7 +1356,6 @@ function actPage(){
   return `<h2>${t.h}</h2>
 <h3>${t.coord}</h3><ul class="pubs act">${PROJ_COORD.map(proj).join("")}</ul>
 <h3>${t.part}</h3><ul class="pubs act">${PROJ_PART.map(proj).join("")}</ul>
-<h3>${t.pop}</h3><ul class="pubs act">${POPSCI.map(p=>`<li><b>${p.d.slice(0,4)}</b> · ${esc(p.a)}: <a href="${p.u}" target="_blank" rel="noopener"><span class="ti">${esc(p.t)}</span></a><br><span class="jr">Transindex – Think · ${fmtRange(p.d,lang)} · ${t.popnote}</span></li>`).join("")}</ul>
 <h3>${t.conf} <span class="note" style="font-weight:400">(${CONFS.length})</span></h3>
 <p class="note">${t.star}</p>
 ${years.map(y=>`<h4 class="yr-h">${y}</h4><ul class="pubs act">${CONFS.filter(c=>c[0]===y).map(c=>`<li>${esc(c[1]).replace(/\*/g,"<sup>*</sup>")}: <span class="ti">${esc(c[2])}</span> <span class="role">${CONF_TYPE[lang][c[3]]}</span><br><span class="jr">${esc(c[4])} · ${fmtRange(c[5],lang)} · <b>${PLACES[c[6]][lang]}</b>${c[7]?` · ${c[7][lang]}`:""}</span></li>`).join("")}</ul>`).join("")}
@@ -1517,10 +1602,12 @@ function route(){
   let p = location.hash.slice(1) || "home";
   if(!PAGES.includes(p) && !lecRoute(p)) p = "home";
   const c = $("#content");
-  c.innerHTML = p==="publications" ? pubsPage() : p==="cv" ? cvPage() : p==="rozsagubacsok" ? gallsPage() : p==="szitakotok" ? odoPage() : p==="akacmagdarazsak" ? robPage() : p==="rosefarmlab" ? rflPage() : p==="beehost" ? beePage() : p==="waspexpos" ? wexPage() : p==="activities" ? actPage() : p==="teaching"||p==="lectures" ? teachPage() : lecRoute(p) ? lecPage(p) : p==="rambling" ? rgrPage() : p.startsWith("rambling-") ? tripPage(p.slice(9)) : T[lang][p];
+  c.innerHTML = p==="publications" ? pubsPage() : p==="cv" ? cvPage() : p==="rozsagubacsok" ? gallsPage() : p==="szitakotok" ? odoPage() : p==="akacmagdarazsak" ? robPage() : p==="rosefarmlab" ? rflPage() : p==="beehost" ? beePage() : p==="outreach" ? outreachPage() : p==="popsci" ? popsciPage() : p==="waspexpos" ? wexPage() : p==="activities" ? actPage() : p==="teaching"||p==="lectures" ? teachPage() : lecRoute(p) ? lecPage(p) : p==="rambling" ? rgrPage() : p.startsWith("rambling-") ? tripPage(p.slice(9)) : T[lang][p];
+  let marked = false;          /* a page listed in two groups (e.g. activities) marks only the first */
   document.querySelectorAll("nav.menu > ul > li > a").forEach(a=>{
     const sub = [...a.parentElement.querySelectorAll("a")].map(x=>x.hash.slice(1));
-    a.classList.toggle("cur", sub.includes(p) || (!!lecRoute(p) && sub.includes("teaching")));
+    const hit = !marked && (sub.includes(p) || (!!lecRoute(p) && sub.includes("teaching")));
+    a.classList.toggle("cur", hit); if(hit) marked = true;
   });
   if(p==="publications"){
     const f = $("#pubFilter");
@@ -1534,6 +1621,7 @@ function route(){
   countView(p); showViews(p);
   if(p==="contact") visitChart();
   $("#menu").classList.remove("open");
+  document.querySelectorAll("nav.menu > ul > li.open").forEach(x=>{ x.classList.remove("open"); const t=x.querySelector(".sub-tg"); if(t) t.setAttribute("aria-expanded","false"); });
 }
 
 function setLang(l){
@@ -1542,7 +1630,9 @@ function setLang(l){
   document.querySelectorAll("[data-t]").forEach(el=>{ const v=T[l][el.dataset.t]; if(v!==undefined) el.innerHTML=v; });
   document.querySelectorAll("[data-tp]").forEach(el=>{ el.placeholder=T[l][el.dataset.tp]; });
   document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===l));
-  document.title = "László Zoltán – " + T[l].site_title;
+  document.title = "WaspBeeScapes – László Zoltán";
+  const md = document.querySelector('meta[name="description"]'); if(md) md.content = T[l].meta_desc;
+  document.querySelectorAll(".sub-tg").forEach(b=>b.setAttribute("aria-label", T[l].m_subtg));
   try{ localStorage.setItem("lang", l); }catch(e){}
   route(); renderRecent();
 }
@@ -1589,6 +1679,11 @@ $("#sideSearch").addEventListener("keydown", e=>{
   else location.hash = "publications";
 });
 
+document.querySelectorAll(".sub-tg").forEach(b=>b.addEventListener("click", e=>{ e.stopPropagation();
+  const li=b.parentElement, on=!li.classList.contains("open");
+  document.querySelectorAll("nav.menu > ul > li.open").forEach(x=>{ if(x!==li){ x.classList.remove("open"); x.querySelector(".sub-tg").setAttribute("aria-expanded","false"); } });
+  li.classList.toggle("open", on); b.setAttribute("aria-expanded", on); }));
+document.addEventListener("click", e=>{ if(!e.target.closest("nav.menu")) document.querySelectorAll("nav.menu > ul > li.open").forEach(x=>{ x.classList.remove("open"); x.querySelector(".sub-tg").setAttribute("aria-expanded","false"); }); });
 $(".burger").addEventListener("click", e=>{ const m=$("#menu"); m.classList.toggle("open"); e.target.setAttribute("aria-expanded", m.classList.contains("open")); });
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 window.addEventListener("hashchange", ()=>{ route(); window.scrollTo(0,0); });
