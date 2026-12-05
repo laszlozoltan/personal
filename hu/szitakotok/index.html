@@ -247,7 +247,8 @@ h3.mk-h{border-left:5px solid var(--mk);padding-left:10px}
 .rfl-btn:hover{background:#9c1149}
 .bee-btn{display:inline-block;margin-top:6px;padding:9px 18px;background:#2e7d32;color:#fff!important;text-decoration:none;font:600 14px "Open Sans",sans-serif;border-radius:3px}
 .bee-btn:hover{background:#1b5e20}
-.bee-h{color:#2e7d32}
+.bee-h{color:#2e7d32;display:flex;align-items:center;gap:12px}
+.bee-logo{width:56px;height:56px;flex:none;background:#fff;border-radius:50%;padding:3px;box-sizing:border-box}
 .wex-btn{display:inline-block;margin-top:6px;padding:9px 18px;background:#d35400;color:#fff!important;text-decoration:none;font:600 14px "Open Sans",sans-serif;border-radius:3px}
 .wex-btn:hover{background:#a84300}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 24px}
@@ -998,15 +999,15 @@ ro:{h:"Wasp Expos", link:"Site-ul Wasp Expos",
 const OUT_T = {
  hu:{h:"Népszerűsítés", intro:"Kiállítások, közösségi tudomány és népszerűsítő cikkek a darazsak, méhek és rokonaik világáról.",
   c:[["waspexpos","Wasp Expos","Kiállítássorozat a darazsak és rokonaik szinte láthatatlan világáról – művészek és kutatók közösen."],
-     ["beehost","BeeHost Kolozsvár","Fogadj be vadméheket kertedbe vagy erkélyedre! Közösségi felmérés a kolozsvári magányos vadméhekről."],
+     ["beehost","BeeHost Cluj/Kolozsvár","Fogadj be vadméheket kertedbe vagy erkélyedre! Közösségi felmérés a kolozsvári magányos vadméhekről."],
      ["popsci","Népszerűsítő cikkek","Tudománynépszerűsítő írásaim a Transindex – Think rovatában, magyarul."]], go:"Tovább"},
  en:{h:"Outreach", intro:"Exhibitions, citizen science and popular science articles about the world of wasps, bees and their relatives.",
   c:[["waspexpos","Wasp Expos","A series of exhibitions on the hidden world of wasps and their relatives – artists and researchers together."],
-     ["beehost","BeeHost Kolozsvár","Host wild bees in your garden or on your balcony! A citizen-science survey of the solitary wild bees of Cluj-Napoca."],
+     ["beehost","BeeHost Cluj/Kolozsvár","Host wild bees in your garden or on your balcony! A citizen-science survey of the solitary wild bees of Cluj-Napoca."],
      ["popsci","Popular science articles","My popular science pieces in the Transindex – Think column, in Hungarian."]], go:"Open"},
  ro:{h:"Popularizare", intro:"Expoziții, știință cetățenească și articole de popularizare despre lumea viespilor, albinelor și a rudelor lor.",
   c:[["waspexpos","Wasp Expos","O serie de expoziții despre lumea ascunsă a viespilor și a rudelor lor – artiști și cercetători împreună."],
-     ["beehost","BeeHost Cluj","Adoptă albine solitare în grădina sau pe balconul tău! Un studiu de știință cetățenească despre albinele sălbatice solitare din Cluj-Napoca."],
+     ["beehost","BeeHost Cluj/Kolozsvár","Adoptă albine solitare în grădina sau pe balconul tău! Un studiu de știință cetățenească despre albinele sălbatice solitare din Cluj-Napoca."],
      ["popsci","Articole de popularizare","Articolele mele de popularizare a științei din rubrica Transindex – Think, în limba maghiară."]], go:"Deschide"}};
 /* ---------- Blog ----------
    A post is one Markdown file per language in the repository's blog/ folder, named YYYY-MM-DD-short-name.hu.md,
@@ -1108,26 +1109,26 @@ ${r.p.map(t=>`<p>${t}</p>`).join("")}
 <p><a class="rfl-btn" href="${RFL_URL}" target="_blank" rel="noopener">${r.link} →</a></p>`;
 }
 
-/* ---------- BeeHost Kolozsvár (citizen-science survey of solitary wild bees) ---------- */
+/* ---------- BeeHost Cluj/Kolozsvár (citizen-science survey of solitary wild bees) ---------- */
 const BEE_URL = "https://laszlozoltan.github.io/BeeHost/";
 const BEET = {
- hu:{h:"BeeHost Kolozsvár", tag:"Fogadj be vadméheket kertedbe vagy erkélyedre!",
+ hu:{h:"BeeHost Cluj/Kolozsvár", tag:"Fogadj be vadméheket kertedbe vagy erkélyedre!",
   p:["A BeeHost a BBTE Biológia és Geológia Karának kutatása, amely a Kolozsváron élő magányos vadméheket méri fel. Ilyen felmérés a városban még nem készült.",
      "Azt is vizsgáljuk, mennyire szívesen telepednek meg ezek a méhek a lakások erkélyein és a családi házak kertjeiben.",
      "Önkéntes házigazdákat keresünk: helyezz ki egy rovarhotelt, fényképezd le a látogató rovarokat, kövesd a lezárt járatokat, és küldd el nekünk a megfigyeléseidet."],
   link:"Tovább a BeeHost oldalára"},
- en:{h:"BeeHost Kolozsvár", tag:"Host wild bees in your garden or on your balcony!",
+ en:{h:"BeeHost Cluj/Kolozsvár", tag:"Host wild bees in your garden or on your balcony!",
   p:["BeeHost is a research project of the Faculty of Biology and Geology, Babeș-Bolyai University, surveying the solitary wild bees of Cluj-Napoca. No such survey has been done in the city before.",
      "We also study how readily these bees settle on apartment balconies and in house gardens.",
      "We are looking for volunteer hosts: set up an insect hotel, photograph the visiting insects, keep track of the sealed tubes and send us your observations."],
   link:"Go to the BeeHost website"},
- ro:{h:"BeeHost Cluj", tag:"Adoptă albine solitare în grădina sau pe balconul tău!",
+ ro:{h:"BeeHost Cluj/Kolozsvár", tag:"Adoptă albine solitare în grădina sau pe balconul tău!",
   p:["BeeHost este un proiect de cercetare al Facultății de Biologie și Geologie a Universității Babeș-Bolyai, care inventariază albinele sălbatice solitare din Cluj-Napoca. Un astfel de studiu nu a mai fost realizat în oraș.",
      "Urmărim și cât de ușor se instalează aceste albine pe balcoanele apartamentelor și în grădinile caselor.",
      "Căutăm gazde voluntare: instalează un hotel pentru insecte, fotografiază insectele care îl vizitează, urmărește tuburile sigilate și trimite-ne observațiile tale."],
   link:"Mergi la site-ul BeeHost"}};
 function beePage(){ const r = BEET[lang];
-  return `<h2 class="bee-h">🐝 ${r.h}</h2>
+  return `<h2 class="bee-h"><img class="bee-logo" src="images/beehost-logo.svg" alt="" width="56" height="56">${r.h}</h2>
 <p class="note" style="margin-top:-10px"><i>${r.tag}</i></p>
 ${r.p.map(t=>`<p>${t}</p>`).join("")}
 <p><a class="bee-btn" href="${BEE_URL}" target="_blank" rel="noopener">${r.link} →</a></p>`;
