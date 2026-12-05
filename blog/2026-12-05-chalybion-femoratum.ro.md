@@ -13,3 +13,5 @@ Pentru oameni este inofensivă. Ce se petrece printre tufișurile încâlcite ș
 Mulțumiri lui Marcell Kárpáti, care a găsit-o pe balconul clădirii de Zoologie.
 
 ![Chalybion femoratum](images/Chalybion_femoratum.jpeg)
+
+![Chalybion femoratum, vedere laterală](images/Chalybion_femoratum_2.jpeg)

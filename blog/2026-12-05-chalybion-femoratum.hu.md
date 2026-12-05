@@ -13,3 +13,5 @@ Az emberre ártalmatlan. Hogy mi történik a Mikó-kert kusza bokrai között �
 Köszönet Kárpáti Marcellnek, aki az Állattani épület erkélyén találta meg.
 
 ![Chalybion femoratum](images/Chalybion_femoratum.jpeg)
+
+![Chalybion femoratum oldalnézetből](images/Chalybion_femoratum_2.jpeg)

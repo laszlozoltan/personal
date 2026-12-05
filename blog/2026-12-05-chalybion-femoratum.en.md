@@ -13,3 +13,5 @@ To humans it is harmless. What happens among the tangled shrubs and forgotten co
 Many thanks to Marcell Kárpáti, who found it on the balcony of the Zoology Building.
 
 ![Chalybion femoratum](images/Chalybion_femoratum.jpeg)
+
+![Chalybion femoratum, side view](images/Chalybion_femoratum_2.jpeg)
