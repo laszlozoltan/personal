@@ -331,7 +331,9 @@ ul.pubs .jr{font-style:italic}
 @media (max-width:520px){.cvt{grid-template-columns:1fr}.cvt .d{border-bottom:0;padding-bottom:0}}
 .topic{border-bottom:1px solid var(--line);padding-bottom:6px}
 .note{font-size:14px;color:var(--muted)}
-#content .visits{width:80%;margin:28px auto 0}
+#content .visits{width:80%;margin:28px 0 0}
+#content.is-contact{display:flex;flex-direction:column}
+#content.is-contact .visits{margin-top:auto;padding-top:28px}
 #content .visits h3{margin:0 0 6px}
 #content .visits svg{width:100%;height:auto;display:block}
 #content .visits .bar{fill:url(#visGrad)} #content .visits .bar.cur{opacity:.6}
@@ -424,14 +426,14 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
 <h3>Selected publications</h3>
 <ul class="pubs"><li><b>2024</b> · <span class="me">László Z.</span>, Looney C., Prázsmári H., Poor E., Shorthouse J.D. <span class="ti">The cynipid gall wasp <i>Diplolepis rosae</i> is more successful in North America than in Europe because of enemy release.</span> <span class="jr">Insect Conservation and Diversity</span> 17(5): 800–810. <a href="https://doi.org/10.1111/icad.12745">doi:10.1111/icad.12745</a></li><li><b>2024</b> · <span class="me">László Z.</span>, Szilágyi B., Macalik B., Biró M., Iordache C.-T., Nicula M., Podar D. <span class="ti">Successful gall induction on wild roses by gall wasps under lab conditions.</span> <span class="jr">Ecological Entomology</span> 49(6): 979–982. <a href="https://doi.org/10.1111/een.13366">doi:10.1111/een.13366</a></li><li><b>2021</b> · <span class="me">László Z.</span>, Lakatos K.T., Dénes A.-L. <span class="ti">A new species of <i>Mesopolobus</i> (Hymenoptera, Pteromalidae) from black locust crops.</span> <span class="jr">European Journal of Taxonomy</span> 740: 118–137. <a href="https://doi.org/10.5852/ejt.2021.740.1285">doi:10.5852/ejt.2021.740.1285</a></li><li><b>2020</b> · Pujade-Villar J., Wang Y., Zhang W., Mata-Casanova N., Lobato-Vila I., Dénes A.-L., <span class="me">László Z.</span> <span class="ti">A new <i>Diplolepis</i> Geoffroy (Hymenoptera, Cynipidae, Diplolepidini) species from China: a rare example of a rose gall-inducer of economic significance.</span> <span class="jr">ZooKeys</span> 904: 131–146. <a href="https://doi.org/10.3897/zookeys.904.46547">doi:10.3897/zookeys.904.46547</a></li><li><b>2019</b> · Nagy H.B., <span class="me">László Z.</span>, Szabó F., Szőcs L., Dévai G., Tóthmérész B. <span class="ti">Landscape-scale terrestrial factors are also vital in shaping Odonata assemblages of watercourses.</span> <span class="jr">Scientific Reports</span> 9: 18196. <a href="https://doi.org/10.1038/s41598-019-54628-7">doi:10.1038/s41598-019-54628-7</a></li><li><b>2018</b> · <span class="me">László Z.</span>, Rákosy L., Tóthmérész B. <span class="ti">The simpler the better: when decreasing landscape complexity increases community stability.</span> <span class="jr">Ecological Indicators</span> 84: 828–836. <a href="https://doi.org/10.1016/j.ecolind.2017.09.054">doi:10.1016/j.ecolind.2017.09.054</a></li><li><b>2017</b> · <span class="me">László Z.</span> <span class="ti">A study on <i>Diplolepis rosae</i> (Hymenoptera, Cynipidae) and its community</span> [in Hungarian, English summary]. <span class="jr">Presa Universitară Clujeană</span>, 108 pp. <a href="http://www.editura.ubbcluj.ro/bd/ebooks/pdf/2067.pdf">PDF</a></li><li><b>2014</b> · <span class="me">László Z.</span>, Sólyom K., Prázsmári H., Tóthmérész B., Barta Z. <span class="ti">Predation on rose galls: parasitoids and predators determine gall size through directional selection.</span> <span class="jr">PLoS ONE</span> 9(6): e99806. <a href="https://doi.org/10.1371/journal.pone.0099806">doi:10.1371/journal.pone.0099806</a></li><li><b>2013</b> · <span class="me">László Z.</span>, Tóthmérész B. <span class="ti">The enemy hypothesis: correlates of gall morphology with parasitoid attack rates in two closely related rose cynipid galls.</span> <span class="jr">Bulletin of Entomological Research</span> 103(3): 326–335. <a href="https://doi.org/10.1017/S0007485312000764">doi:10.1017/S0007485312000764</a></li></ul>
 <h3>All publications (ORCID)</h3>
-<input class="filter" id="pubFilter" type="search" placeholder="Filter by title, journal or year…">
+<input class="filter" id="pubFilter" type="search" placeholder="Filter by title, journal or year…" aria-label="Filter by title, journal or year…">
 <ul class="pubs" id="orcidList"></ul>
 </main>
 
     <aside>
       <div id="sideMember" hidden></div>
       <div class="widget w-site">
-        <h4 data-t="w_search">Search publications</h4>
+        <h4><label for="sideSearch" data-t="w_search">Search publications</label></h4>
         <input type="search" id="sideSearch" data-tp="search_ph" placeholder="Search…">
       </div>
       <div class="widget w-site">
@@ -1666,7 +1668,7 @@ function pubsPage(){
 <h3>${t.sel}</h3>
 <ul class="pubs">${SELECTED.map(p=>`<li><b>${p.y}</b> · ${p.html}${doiLink(p.doi)}</li>`).join("")}</ul>
 <h3>${t.all}</h3>
-<input class="filter" id="pubFilter" type="search" placeholder="${t.filter}">
+<input class="filter" id="pubFilter" type="search" placeholder="${t.filter}" aria-label="${t.filter}">
 <ul class="pubs" id="orcidList"></ul>
 <p class="note" id="orcidStatus"></p>`;
 }
@@ -1987,7 +1989,7 @@ function homePage(){ const t=HOME_T[lang], col={rosefarmlab:"#c2185b",rambling:"
 <div id="homeBlog"></div>
 <p class="home-cta">${t.cta}</p>
 `;
-  return T[lang].home.replace(/<h2>(.*?)<\/h2>/, `<p class="hero-lead">${t.lead}</p><h2>$1</h2>`).replace("<address>", extra+"<address>"); }
+  return T[lang].home.replace(/<h2>(.*?)<\/h2>/, `<p class="hero-lead">${t.lead}</p><h2>$1</h2>`).replace(/<address>[\s\S]*?<\/address>/, extra); }
 async function homeBlog(){ let posts; try{ posts = await blogLoad(); }catch(e){ return; }
   const el = document.getElementById("homeBlog"); if(!el || !posts.length) return;
   const g = blogGroups(posts)[0]; if(!g) return; const x = g.x, t = HOME_T[lang];
@@ -2019,14 +2021,19 @@ function route(){
   if(lecRoute(p)) lecInit(p);
   if(p==="blog" || blogRoute(p)) blogInit(p);
   countView(p); showViews(p);
+  c.classList.toggle("is-contact", p==="contact");
   if(p==="contact") visitChart();
   $("#menu").classList.remove("open");
   document.querySelectorAll("nav.menu > ul > li.open").forEach(x=>{ x.classList.remove("open"); const t=x.querySelector(".sub-tg"); if(t) t.setAttribute("aria-expanded","false"); });
 }
 
+/* footer site-map row: links to the static pages in the current language */
+function seoLinks(l){ const n=document.querySelector(".seo-links"); if(!n) return;
+  const R=[["home","m_home"],["publications","m_pubs"],["research","m_research"],["team","m_team"],["highlights","m_high"],["teaching","m_teaching"],["students","m_students"],["outreach","m_outreach"],["blog","m_blog"],["contact","m_contact"]];
+  n.innerHTML = R.map(([r,k])=>`<a href="${r==="home"?(l==="hu"?"./":l+"/"):l+"/"+r+"/"}">${T[l][k]}</a>`).join(""); }
 function setLang(l){
   if(!T[l]) l = "hu";
-  lang = l; document.documentElement.lang = l;
+  lang = l; seoLinks(l); document.documentElement.lang = l;
   document.querySelectorAll("[data-t]").forEach(el=>{ const v=T[l][el.dataset.t]; if(v!==undefined) el.innerHTML=v; });
   document.querySelectorAll("[data-tp]").forEach(el=>{ el.placeholder=T[l][el.dataset.tp]; });
   document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===l));
