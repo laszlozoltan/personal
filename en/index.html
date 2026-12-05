@@ -195,6 +195,12 @@ body.pdfv-open{overflow:hidden}
 .home-h{margin-top:28px}
 .home-cta{margin-top:24px;padding:12px 16px;border-left:4px solid var(--brand);background:var(--box)}
 h3.mk-h{border-left:5px solid var(--mk);padding-left:10px}
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:10px 0 6px}
+.tm-card{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--box);padding:12px}
+.tm-card img,.tm-card .tm-ini{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover}
+.tm-card .tm-ini{display:grid;place-items:center;background:var(--page);color:var(--muted);font:700 22px "Open Sans",sans-serif;border:1px solid var(--line)}
+.tm-card b{display:block;font:700 16px "Open Sans",sans-serif}
+.tm-card span{display:block;font-size:14px;color:var(--muted)}
 .out-card{display:block;border:1px solid var(--line);border-left:5px solid var(--mk);padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--box)}
 .out-card:hover{border-color:var(--mk);color:var(--ink)}
 .out-card b{display:block;font:700 17px "Open Sans",sans-serif;margin-bottom:4px}
@@ -347,13 +353,14 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
         <ul>
           <li><a href="#home" data-t="m_home">Főoldal</a></li>
           <li><a href="#cv" data-t="m_cv">Önéletrajz</a></li>
-          <li><a href="#publications" data-t="m_pubs">Közlemények</a></li>
           <li><a href="#activities" data-t="m_popsci">Projektek és konferenciák</a></li>
         </ul>
       </li>
+      <li><a href="#publications" data-t="m_pubs">Közlemények</a></li>
       <li><a href="#research" data-t="m_research">Kutatás</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="almenü"></button>
         <ul>
           <li><a href="#highlights" data-t="m_high">Eredmények</a></li>
+          <li><a href="#team" data-t="m_team">Kutatócsoport</a></li>
           <li><a href="#research" data-t="m_topics">Kutatási témák</a></li>
           <li class="sub"><a href="#rozsagubacsok" data-t="tp1">Rózsagubacsok</a></li>
           <li class="sub2 mk rfl"><a href="#rosefarmlab" data-t="m_rfl">RoseFarm Lab</a></li>
@@ -388,15 +395,14 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
 
   <div class="cols">
     <main id="content" tabindex="-1"><p class="hero-lead">Exploring the hidden worlds of wasps and bees</p><h2>Zoltán László</h2><img class="portrait" src="photo.jpg" alt="László Zoltán" onerror="this.outerHTML='&lt;div class=&quot;portrait initials&quot; aria-hidden=&quot;true&quot;&gt;LZ&lt;/div&gt;'">
-<p>Insects make up a large share of Earth's organisms, and Hymenoptera – wasps, bees, ants and parasitoid wasps – is one of the largest insect orders. My research focuses on these insects and their interactions: gall wasps, chalcid wasps and solitary bees.</p>
-<p>My long-term work is on <i>Diplolepis</i> and <i>Liebelia</i> gall wasps on wild roses (<i>Rosa</i> spp.) and their parasitoid communities in Romania and across the Palearctic: how gall architecture shapes parasitoid attack and the structure of food webs.</p>
-<p>Chalcid wasps (Chalcidoidea) are parasitoids with an important regulatory role in food webs; I study how intensifying land use affects their communities. Bee diversity has measurably declined in recent decades, and I aim to identify the land-use, genetic and epidemiological factors behind it.</p>
-<p>Methods: landscape ecology, molecular, community ecology and modelling approaches.</p>
+<p>My research asks how ecological interactions, evolution and landscape change shape the diversity of wasps and bees.</p>
+<p>My main model systems are wild roses with the <i>Diplolepis</i> gall wasps that develop on them and the parasitoids that attack their galls, and the communities of solitary bees and wasps living in urban bee hotels. These let me study insect–plant interactions, host specialisation, food webs spanning several trophic levels, urban ecology and the effects of land use.</p>
+<p>With my team, I rear gall wasps in the lab over several generations, collect galls across Eurasia, and combine experiments with molecular methods, community ecology and modelling. The results feed into biodiversity conservation and citizen science.</p>
 <h3 class="home-h">Research programmes</h3><div class="out-cards prog-cards"><a class="out-card" href="#rosefarmlab" style="--mk:#c2185b"><b>RoseFarm Lab</b><span>Experimental ecology: wild roses and gall wasps reared in the lab.</span></a><a class="out-card" href="#rambling" style="--mk:#7b1fa2"><b>RoseGall Rambling</b><span>Field research: rose gall collecting trips across Eurasia.</span></a><a class="out-card" href="#beehost" style="--mk:#2e7d32"><b>BeeHost</b><span>Citizen science: solitary bees and wasps in urban bee hotels.</span></a><a class="out-card" href="#waspexpos" style="--mk:#d35400"><b>Wasp Expos</b><span>Science communication: exhibitions on little-known insect groups.</span></a></div>
 <p><a href="#highlights">Our research highlights →</a></p>
 <h3 class="home-h">Selected publications</h3><ul class="pubs"><li><b>2024</b> · <span class="me">László Z.</span>, Looney C., Prázsmári H., Poor E., Shorthouse J.D. <span class="ti">The cynipid gall wasp <i>Diplolepis rosae</i> is more successful in North America than in Europe because of enemy release.</span> <span class="jr">Insect Conservation and Diversity</span> 17(5): 800–810. <a href="https://doi.org/10.1111/icad.12745">doi:10.1111/icad.12745</a></li><li><b>2024</b> · <span class="me">László Z.</span>, Szilágyi B., Macalik B., Biró M., Iordache C.T., Nicula M., Podar D. <span class="ti">Successful gall induction on wild roses by gall wasps under lab conditions.</span> <span class="jr">Ecological Entomology</span>. <a href="https://doi.org/10.1111/een.13366">doi:10.1111/een.13366</a></li><li><b>2021</b> · <span class="me">László Z.</span>, Lakatos K.T., Dénes A.-L. <span class="ti">A new species of <i>Mesopolobus</i> (Hymenoptera, Pteromalidae) from black locust crops.</span> <span class="jr">European Journal of Taxonomy</span> 740: 118–137. <a href="https://doi.org/10.5852/ejt.2021.740.1285">doi:10.5852/ejt.2021.740.1285</a></li></ul>
 <p><a href="#publications">All publications →</a></p>
-<div id="homeBlog"><h3 class="home-h">Latest from the blog</h3><p><a href="#blog-2026-12-04-new-beehost-bee">One more little architect and pollinator added to our growing inventory of Cluj's urban biodiversity</a> <span class="yr">(4 December 2026)</span></p></div>
+<div id="homeBlog"><h3 class="home-h">Latest from the blog</h3><p><a href="#blog-2026-12-05-chalybion-femoratum">The most striking wasp of the Mikó Garden, in the heart of Kolozsvár/Cluj</a> <span class="yr">(5 December 2026)</span></p></div>
 <p class="home-cta">Looking for a collaboration, or would you like to do research with us as a student? See <a href="#students">For students</a> or <a href="#contact">get in touch</a>.</p>
 <address>Zoltán László, PhD<br>Hungarian Department of Biology and Ecology<br>Babeș-Bolyai University<br>400006 Cluj-Napoca, str. Clinicilor nr. 5–7, Romania<br><a href="mailto:zoltan.laszlo@ubbcluj.ro">zoltan.laszlo@ubbcluj.ro</a></address></main>
 
@@ -469,17 +475,16 @@ const PORTRAIT = '<img class="portrait" src="photo.jpg" alt="László Zoltán" o
 const T = {
 hu:{
  skip:"Tovább a tartalomra", site_title:"WaspBeeScapes", site_tag:"Magányos darazsak és méhek ökológiája", site_who:"László Zoltán · Babeș-Bolyai Tudományegyetem", meta_desc:"Magányos darazsak és méhek ökológiája – László Zoltán (Babeș-Bolyai Tudományegyetem) honlapja: kutatás, közlemények, oktatott tantárgyak és terepi utak.", m_outreach:"Népszerűsítés", m_blog:"Blog", m_teaching:"Oktatás", m_overview:"Áttekintés", m_popsci:"Projektek és konferenciák", m_pop:"Népszerűsítő cikkek", m_subtg:"almenü", menu:"☰ Menü",
- m_home:"Főoldal", m_rfl:"RoseFarm Lab", m_bee:"BeeHost", m_wex:"Wasp Expos", m_rgr:"RoseGall Rambling", rg_sib:"Szibéria-expedíció", rg_chn:"Kínai látogatás", rg_kaz:"Kazahsztáni látogatás", rg_tur:"Törökországi látogatás", rg_geo:"Grúziai látogatás", m_cv:"Önéletrajz", m_pubs:"Közlemények", m_act:"Projektek, ismeretterjesztés, konferenciák", m_teach:"Oktatás", m_research:"Kutatás", m_high:"Eredmények", m_topics:"Kutatási témák",
+ m_home:"Főoldal", m_rfl:"RoseFarm Lab", m_bee:"BeeHost", m_wex:"Wasp Expos", m_rgr:"RoseGall Rambling", rg_sib:"Szibéria-expedíció", rg_chn:"Kínai látogatás", rg_kaz:"Kazahsztáni látogatás", rg_tur:"Törökországi látogatás", rg_geo:"Grúziai látogatás", m_cv:"Önéletrajz", m_pubs:"Közlemények", m_act:"Projektek, ismeretterjesztés, konferenciák", m_teach:"Oktatás", m_research:"Kutatás", m_high:"Eredmények", m_team:"Kutatócsoport", m_topics:"Kutatási témák",
  m_students:"Hallgatóknak", m_courses:"Oktatott tantárgyak", m_contact:"Kapcsolat", m_lect:"Tananyagok hallgatóknak 🔒",
  w_search:"Keresés a közleményekben", search_ph:"Keresés…", w_recent:"Legutóbbi közlemények", w_topics:"Kutatási témák", w_links:"Linkek",
  tp1:"Rózsagubacsok", tp2:"Akácmagdarazsak", tp3:"Magányos méhek", tp4:"Fémfürkészek és tájhasználat", tp5:"Szitakötők",
  foot:"A közleménylista az ORCID-ból frissül.", views:"Az oldal megtekintései: {n}", vis_h:"Látogatók az elmúlt évben", vis_cap:"Havi látogatószám a teljes honlapon · összesen {n} · frissítve: {d}", loading:"Betöltés…", err:"A lista most nem tölthető be – a teljes lista az ORCID-on: ",
  n:"{n} közlemény az ORCID-on.", sel:"Válogatott közlemények", all:"Összes közlemény (ORCID)", filter:"Szűrés cím, folyóirat vagy év szerint…",
  home:`<h2>László Zoltán</h2>${PORTRAIT}
-<p>A Föld élőlényeinek jelentős részét a rovarok teszik ki, ezen belül a hártyásszárnyúak (darazsak, méhek, hangyák és parazitoid darazsak) az egyik legnagyobb rend. Kutatásaim középpontjában ezek a rovarok és kapcsolataik állnak: a gubacsképző darazsak, a fémfürkészek és a magányos méhek.</p>
-<p>Hosszú ideje vizsgálom a vadrózsákon (<i>Rosa</i> spp.) élő <i>Diplolepis</i> és <i>Liebelia</i> gubacsdarazsakat és parazitoid közösségeiket Romániában és a Palearktikumban: a gubacsok felépítése hogyan befolyásolja a parazitoidok támadását és a táplálékhálózatok szerkezetét.</p>
-<p>A fémfürkészek (Chalcidoidea) parazitoidként fontos szabályozó szerepet töltenek be a táplálékhálózatokban. Azt vizsgálom, hogyan hat a tájhasználat intenzívebbé válása ezekre a közösségekre. A méhek sokfélesége az elmúlt évtizedekben mérhetően csökkent; célom a háttérben álló – tájhasználati, genetikai vagy járványtani – tényezők feltárása.</p>
-<p>Módszereim: tájökológiai, molekuláris, közösségökológiai és modellezési megközelítések.</p>
+<p>Kutatásaimban azt vizsgálom, hogyan alakítják az ökológiai kölcsönhatások, az evolúció és a tájhasználat változása a darazsak és méhek sokféleségét.</p>
+<p>Fő modellrendszereim a vadrózsák a rajtuk fejlődő <i>Diplolepis</i>-gubacsdarazsakkal és a gubacsokat támadó parazitoidokkal, valamint a városi méhhotelekben élő magányos méhek és darazsak közösségei. Ezeken keresztül vizsgálom a növény–rovar kölcsönhatásokat, a gazdaspecializációt, a több trofikus szintet átfogó táplálékhálózatokat, a városi ökológiát és a tájhasználat hatásait.</p>
+<p>Kutatócsoportommal gubacsdarazsakat tenyésztünk laboratóriumban több generáción át, Eurázsia-szerte gyűjtünk gubacsokat, és a kísérleteket molekuláris, közösségökológiai és modellezési módszerekkel kapcsoljuk össze. Eredményeink a biodiverzitás védelmét és a közösségi tudományt is szolgálják.</p>
 <address>${ADDR.hu}</address>`,
  research:`<h2>Kutatási témák</h2>
 <h3 class="topic"><a href="#rozsagubacsok">Rózsagubacsok</a></h3><p>A vadrózsák <i>Diplolepis</i> és <i>Liebelia</i> gubacsdarazsai, parazitoidjaik és inkvilinusaik: a gubacs mérete, falvastagsága és kamraszáma hogyan alakítja a parazitoidok támadását és a hálózatok topológiáját. Ide tartozik a fajhatárok és a filogenetika molekuláris vizsgálata (COI, ITS2, matK, rbcL), a gubacs-mikrobiom és a laboratóriumi gubacsindukció is.</p>
@@ -504,7 +509,8 @@ hu:{
 <p>Ha valamelyik kutatási irány felkeltette az érdeklődésedet, keress meg <a href="mailto:zoltan.laszlo@ubbcluj.ro">e-mailben</a>! Röviden mutatkozz be, írd meg, milyen képzésben veszel részt, mely témák érdekelnek, és milyen jellegű kutatási munkában szeretnél részt venni.</p>
 <p>Nem szükséges minden módszert előzetesen ismerned. A kíváncsiság, a megbízhatóság, az önálló gondolkodás és a tanulás iránti nyitottság fontosabb, mint a már megszerzett technikai ismeretek.</p>
 <p>Saját kutatási ötletekkel is bátran jelentkezhetsz. A kutatási témát közösen alakítjuk ki, az érdeklődésed és a rendelkezésre álló lehetőségek alapján.</p>
-<p>A kutatás nem csupán egy szakdolgozat vagy disszertáció elkészítését jelenti, hanem lehetőséget arra, hogy új kérdéseket fogalmazzunk meg, és együtt fedezzünk fel valamit az élővilág működéséből.</p>`,
+<p>A kutatás nem csupán egy szakdolgozat vagy disszertáció elkészítését jelenti, hanem lehetőséget arra, hogy új kérdéseket fogalmazzunk meg, és együtt fedezzünk fel valamit az élővilág működéséből.</p>
+<p>Ismerd meg a <a href="#team">kutatócsoportot</a>.</p>`,
  highlights:`<h2>Eredmények</h2>
 <p>A tudományos munka eredményessége nem kizárólag publikációkban és idézettségi mutatókban mérhető. Legalább ilyen fontosnak tartom az új kutatási lehetőségek megteremtését, a nemzetközi együttműködések kialakítását, a tudományos közösség építését, a fiatal kutatók képzését és a tudományos ismeretek társadalmi hasznosítását.</p>
 <h3>Nemzetközi konferenciaszervezés – 9IPGS</h3>
@@ -533,17 +539,16 @@ hu:{
 },
 en:{
  skip:"Skip to content", site_title:"WaspBeeScapes", site_tag:"Ecology of solitary wasps and bees", site_who:"László Zoltán · Babeș-Bolyai University", meta_desc:"Ecology of solitary wasps and bees – the website of László Zoltán (Babeș-Bolyai University): research, publications, courses and field trips.", m_outreach:"Outreach", m_blog:"Blog", m_teaching:"Teaching", m_overview:"Overview", m_popsci:"Projects and conferences", m_pop:"Popular science articles", m_subtg:"submenu", menu:"☰ Menu",
- m_home:"Home", m_rfl:"RoseFarm Lab", m_bee:"BeeHost", m_wex:"Wasp Expos", m_rgr:"RoseGall Rambling", rg_sib:"Siberia expedition", rg_chn:"China visit", rg_kaz:"Kazakhstan visit", rg_tur:"Turkey visit", rg_geo:"Georgia visit", m_cv:"CV", m_pubs:"Publications", m_act:"Projects, outreach & conferences", m_teach:"Teaching", m_research:"Research", m_high:"Research Highlights", m_topics:"Research topics",
+ m_home:"Home", m_rfl:"RoseFarm Lab", m_bee:"BeeHost", m_wex:"Wasp Expos", m_rgr:"RoseGall Rambling", rg_sib:"Siberia expedition", rg_chn:"China visit", rg_kaz:"Kazakhstan visit", rg_tur:"Turkey visit", rg_geo:"Georgia visit", m_cv:"CV", m_pubs:"Publications", m_act:"Projects, outreach & conferences", m_teach:"Teaching", m_research:"Research", m_high:"Research Highlights", m_team:"Team", m_topics:"Research topics",
  m_students:"For students", m_courses:"Courses", m_contact:"Contact", m_lect:"Materials for students 🔒",
  w_search:"Search publications", search_ph:"Search…", w_recent:"Recent publications", w_topics:"Research topics", w_links:"Links",
  tp1:"Rose galls", tp2:"Black locust seed wasps", tp3:"Solitary bees", tp4:"Chalcids and land use", tp5:"Dragonflies and damselflies",
  foot:"Publication list updates from ORCID.", views:"Page views: {n}", vis_h:"Visitors in the past year", vis_cap:"Monthly visitors, whole site · total {n} · updated {d}", loading:"Loading…", err:"Could not load the list right now – full record on ",
  n:"{n} works listed on ORCID.", sel:"Selected publications", all:"All publications (ORCID)", filter:"Filter by title, journal or year…",
  home:`<h2>Zoltán László</h2>${PORTRAIT}
-<p>Insects make up a large share of Earth's organisms, and Hymenoptera – wasps, bees, ants and parasitoid wasps – is one of the largest insect orders. My research focuses on these insects and their interactions: gall wasps, chalcid wasps and solitary bees.</p>
-<p>My long-term work is on <i>Diplolepis</i> and <i>Liebelia</i> gall wasps on wild roses (<i>Rosa</i> spp.) and their parasitoid communities in Romania and across the Palearctic: how gall architecture shapes parasitoid attack and the structure of food webs.</p>
-<p>Chalcid wasps (Chalcidoidea) are parasitoids with an important regulatory role in food webs; I study how intensifying land use affects their communities. Bee diversity has measurably declined in recent decades, and I aim to identify the land-use, genetic and epidemiological factors behind it.</p>
-<p>Methods: landscape ecology, molecular, community ecology and modelling approaches.</p>
+<p>My research asks how ecological interactions, evolution and landscape change shape the diversity of wasps and bees.</p>
+<p>My main model systems are wild roses with the <i>Diplolepis</i> gall wasps that develop on them and the parasitoids that attack their galls, and the communities of solitary bees and wasps living in urban bee hotels. These let me study insect–plant interactions, host specialisation, food webs spanning several trophic levels, urban ecology and the effects of land use.</p>
+<p>With my team, I rear gall wasps in the lab over several generations, collect galls across Eurasia, and combine experiments with molecular methods, community ecology and modelling. The results feed into biodiversity conservation and citizen science.</p>
 <address>${ADDR.en}</address>`,
  research:`<h2>Research topics</h2>
 <h3 class="topic"><a href="#rozsagubacsok">Rose galls</a></h3><p><i>Diplolepis</i> and <i>Liebelia</i> gall wasps on wild roses, their parasitoids and inquilines: how gall size, wall thickness and chamber number shape parasitoid attack and network topology. This includes molecular work on species boundaries and phylogenies (COI, ITS2, matK, rbcL), gall microbiomes and gall induction under lab conditions.</p>
@@ -568,7 +573,8 @@ en:{
 <p>If one of these research directions interests you, <a href="mailto:zoltan.laszlo@ubbcluj.ro">send me an e-mail</a>. Briefly introduce yourself and tell me which programme you are enrolled in, which topics interest you and what kind of research work you would like to do.</p>
 <p>You do not need to know every method in advance. Curiosity, reliability, independent thinking and openness to learning matter more than the technical skills you already have.</p>
 <p>You are welcome to come with your own research ideas, too. We shape the topic together, based on your interests and the opportunities available.</p>
-<p>Research is not only about writing a thesis or dissertation. It is a chance to ask new questions and to discover together something about how the living world works.</p>`,
+<p>Research is not only about writing a thesis or dissertation. It is a chance to ask new questions and to discover together something about how the living world works.</p>
+<p>Meet the <a href="#team">team</a>.</p>`,
  highlights:`<h2>Research Highlights</h2>
 <p>The success of scientific work cannot be measured by publications and citation metrics alone. I consider it at least as important to create new research opportunities, to build international collaborations and the scientific community, to train young researchers, and to make scientific knowledge useful to society.</p>
 <h3>International conference – 9IPGS</h3>
@@ -597,17 +603,16 @@ en:{
 },
 ro:{
  skip:"Salt la conținut", site_title:"WaspBeeScapes", site_tag:"Ecologia viespilor și albinelor solitare", site_who:"László Zoltán · Universitatea Babeș-Bolyai", meta_desc:"Ecologia viespilor și albinelor solitare – site-ul lui László Zoltán (Universitatea Babeș-Bolyai): cercetare, publicații, discipline predate și expediții de teren.", m_outreach:"Popularizare", m_blog:"Blog", m_teaching:"Predare", m_overview:"Prezentare", m_popsci:"Proiecte și conferințe", m_pop:"Articole de popularizare", m_subtg:"submeniu", menu:"☰ Meniu",
- m_home:"Acasă", m_rfl:"RoseFarm Lab", m_bee:"BeeHost", m_wex:"Wasp Expos", m_rgr:"RoseGall Rambling", rg_sib:"Expediția în Siberia", rg_chn:"Vizita în China", rg_kaz:"Vizita în Kazahstan", rg_tur:"Vizita în Turcia", rg_geo:"Vizita în Georgia", m_cv:"CV", m_pubs:"Publicații", m_act:"Proiecte, popularizare și conferințe", m_teach:"Predare", m_research:"Cercetare", m_high:"Repere ale cercetării", m_topics:"Teme de cercetare",
+ m_home:"Acasă", m_rfl:"RoseFarm Lab", m_bee:"BeeHost", m_wex:"Wasp Expos", m_rgr:"RoseGall Rambling", rg_sib:"Expediția în Siberia", rg_chn:"Vizita în China", rg_kaz:"Vizita în Kazahstan", rg_tur:"Vizita în Turcia", rg_geo:"Vizita în Georgia", m_cv:"CV", m_pubs:"Publicații", m_act:"Proiecte, popularizare și conferințe", m_teach:"Predare", m_research:"Cercetare", m_high:"Repere ale cercetării", m_team:"Echipa", m_topics:"Teme de cercetare",
  m_students:"Pentru studenți", m_courses:"Discipline predate", m_contact:"Contact", m_lect:"Materiale pentru studenți 🔒",
  w_search:"Caută în publicații", search_ph:"Caută…", w_recent:"Publicații recente", w_topics:"Teme de cercetare", w_links:"Linkuri",
  tp1:"Gale de trandafir", tp2:"Viespi ale semințelor de salcâm", tp3:"Albine solitare", tp4:"Calcidoide și utilizarea terenului", tp5:"Odonate",
  foot:"Lista de publicații se actualizează din ORCID.", views:"Vizualizări ale paginii: {n}", vis_h:"Vizitatori în ultimul an", vis_cap:"Vizitatori lunari, întregul site · total {n} · actualizat: {d}", loading:"Se încarcă…", err:"Lista nu poate fi încărcată acum – lista completă pe ",
  n:"{n} lucrări listate pe ORCID.", sel:"Publicații selectate", all:"Toate publicațiile (ORCID)", filter:"Filtrează după titlu, revistă sau an…",
  home:`<h2>László Zoltán</h2>${PORTRAIT}
-<p>Insectele reprezintă o parte importantă a organismelor de pe Pământ, iar himenopterele – viespi, albine, furnici și viespi parazitoide – formează unul dintre cele mai mari ordine de insecte. Cercetarea mea se concentrează asupra acestor insecte și a interacțiunilor lor: viespi galicole, calcidoide și albine solitare.</p>
-<p>Studiez de mult timp viespile galicole <i>Diplolepis</i> și <i>Liebelia</i> de pe trandafirii sălbatici (<i>Rosa</i> spp.) și comunitățile lor de parazitoizi din România și din regiunea palearctică: cum influențează arhitectura galelor atacul parazitoizilor și structura rețelelor trofice.</p>
-<p>Calcidoidele (Chalcidoidea) sunt parazitoizi cu un rol reglator important în rețelele trofice; studiez efectul intensificării utilizării terenului asupra comunităților lor. Diversitatea albinelor a scăzut măsurabil în ultimele decenii, iar scopul meu este identificarea factorilor – de utilizare a terenului, genetici sau epidemiologici – din spatele acestui declin.</p>
-<p>Metode: abordări de ecologia peisajului, moleculare, de ecologia comunităților și de modelare.</p>
+<p>Cercetările mele urmăresc modul în care interacțiunile ecologice, evoluția și schimbările de peisaj modelează diversitatea viespilor și albinelor.</p>
+<p>Principalele mele sisteme model sunt trandafirii sălbatici, cu viespile galicole <i>Diplolepis</i> care se dezvoltă pe ei și parazitoizii care le atacă galele, precum și comunitățile de albine și viespi solitare din hotelurile pentru albine din oraș. Prin ele studiez interacțiunile plantă–insectă, specializarea față de gazdă, rețelele trofice care cuprind mai multe niveluri, ecologia urbană și efectele utilizării terenului.</p>
+<p>Împreună cu echipa mea creștem viespi galicole în laborator de-a lungul mai multor generații, colectăm gale în toată Eurasia și combinăm experimentele cu metode moleculare, ecologia comunităților și modelarea. Rezultatele contribuie la conservarea biodiversității și la știința cetățenească.</p>
 <address>${ADDR.ro}</address>`,
  research:`<h2>Teme de cercetare</h2>
 <h3 class="topic"><a href="#rozsagubacsok">Gale de trandafir</a></h3><p>Viespile galicole <i>Diplolepis</i> și <i>Liebelia</i> de pe trandafirii sălbatici, parazitoizii și inchilinii lor: cum influențează mărimea galei, grosimea peretelui și numărul de camere atacul parazitoizilor și topologia rețelelor. Include studii moleculare asupra limitelor de specie și filogeniei (COI, ITS2, matK, rbcL), microbiomul galelor și inducerea galelor în laborator.</p>
@@ -632,7 +637,8 @@ ro:{
 <p>Dacă una dintre aceste direcții de cercetare ți-a stârnit interesul, <a href="mailto:zoltan.laszlo@ubbcluj.ro">scrie-mi un e-mail</a>. Prezintă-te pe scurt, spune-mi la ce program de studii ești înscris(ă), ce teme te interesează și în ce fel de activitate de cercetare ai dori să te implici.</p>
 <p>Nu este necesar să cunoști dinainte toate metodele. Curiozitatea, seriozitatea, gândirea independentă și deschiderea spre învățare sunt mai importante decât cunoștințele tehnice deja dobândite.</p>
 <p>Poți veni cu încredere și cu propriile idei de cercetare. Tema o stabilim împreună, pe baza intereselor tale și a posibilităților existente.</p>
-<p>Cercetarea nu înseamnă doar elaborarea unei lucrări de licență sau a unei teze, ci și ocazia de a formula întrebări noi și de a descoperi împreună ceva din modul în care funcționează lumea vie.</p>`,
+<p>Cercetarea nu înseamnă doar elaborarea unei lucrări de licență sau a unei teze, ci și ocazia de a formula întrebări noi și de a descoperi împreună ceva din modul în care funcționează lumea vie.</p>
+<p>Cunoaște <a href="#team">echipa</a>.</p>`,
  highlights:`<h2>Repere ale cercetării</h2>
 <p>Succesul activității științifice nu se măsoară doar prin publicații și indicatori de citare. Consider la fel de importante crearea de noi oportunități de cercetare, dezvoltarea colaborărilor internaționale, construirea comunității științifice, formarea tinerilor cercetători și valorificarea cunoștințelor științifice în societate.</p>
 <h3>Organizarea unei conferințe internaționale – 9IPGS</h3>
@@ -663,7 +669,7 @@ ro:{
 /* ---------- state ---------- */
 const ORCID = "0000-0001-5064-4785";
 let lang = "hu", works = null, orcidFailed = false, orcidStarted = false;
-const PAGES = ["home","cv","publications","activities","teaching","rosefarmlab","waspexpos","rambling","rambling-siberia","rambling-china","rambling-kazakhstan","rambling-turkey","rambling-georgia","research","rozsagubacsok","akacmagdarazsak","szitakotok","students","contact","lectures","beehost","outreach","popsci","blog","highlights"];
+const PAGES = ["home","cv","publications","activities","teaching","rosefarmlab","waspexpos","rambling","rambling-siberia","rambling-china","rambling-kazakhstan","rambling-turkey","rambling-georgia","research","rozsagubacsok","akacmagdarazsak","szitakotok","students","contact","lectures","beehost","outreach","popsci","blog","highlights","team"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const doiLink = d => d ? ` <a href="https://doi.org/${esc(d)}">doi:${esc(d)}</a>` : "";
@@ -1828,6 +1834,28 @@ function visitChart(){
   }).catch(()=>{});
 }
 
+/* ---------- team page ---------- */
+/* name order: Hungarian on hu/ro pages, given name first on en. photo: put a file name here when there is a picture (images/team/...) */
+const TEAM = [
+ {g:"lead", hu:"László Zoltán", en:"Zoltán László", img:"photo.jpg", role:{hu:"csoportvezető, egyetemi docens",en:"group leader, associate professor",ro:"coordonator, conferențiar universitar"}, link:"#cv"},
+ {g:"phd", hu:"Veres Róbert", en:"Róbert Veres", img:"images/team/veres-robert.jpg"},
+ {g:"phd", hu:"Kassay Mátyás", en:"Mátyás Kassay", img:"images/team/kassay-matyas.jpg"},
+ {g:"phd", hu:"Kencse Zsuzsa", en:"Zsuzsa Kencse", img:"images/team/kencse-zsuzsa.jpg"},
+ {g:"col", hu:"Dénes Avar-Lehel", en:"Avar-Lehel Dénes", img:"images/team/denes-avar-lehel.jpg", pre:{hu:"dr. ",en:"Dr ",ro:"Dr. "}},
+ {g:"col", hu:"Mátis Attila", en:"Attila Mátis", img:"images/team/matis-attila.jpg", role:{hu:"PhD-hallgató",en:"PhD student",ro:"doctorand"}}
+];
+const TEAM_T = {
+ hu:{h:"Kutatócsoport", intro:"A csoport tagjai és állandó együttműködő partnereink.", g:{lead:"Csoportvezető",phd:"Doktoranduszok",col:"Együttműködő kutatók"}, phd:"PhD-hallgató", join:'Szívesen dolgoznál velünk? Nézd meg a <a href="#students">Hallgatóknak</a> szóló oldalt.'},
+ en:{h:"Team", intro:"Members of the group and our regular collaborators.", g:{lead:"Group leader",phd:"PhD students",col:"Collaborating researchers"}, phd:"PhD student", join:'Would you like to work with us? See <a href="#students">For students</a>.'},
+ ro:{h:"Echipa", intro:"Membrii grupului și colaboratorii noștri permanenți.", g:{lead:"Coordonator",phd:"Doctoranzi",col:"Cercetători colaboratori"}, phd:"doctorand", join:'Ți-ar plăcea să lucrezi cu noi? Vezi pagina <a href="#students">Pentru studenți</a>.'}};
+function teamPage(){ const t=TEAM_T[lang];
+  const card = m => { const n = (m.pre ? m.pre[lang] : "") + (lang==="en" ? m.en : m.hu), ini = m.hu.split(/[ -]/).map(w=>w[0]).slice(0,2).join("");
+    const role = m.role ? m.role[lang] : (m.g==="phd" ? t.phd : "");
+    const pic = m.img ? `<img src="${m.img}" alt="${esc(n)}" loading="lazy">` : `<span class="tm-ini" aria-hidden="true">${ini}</span>`;
+    const name = m.link ? `<a href="${m.link}">${esc(n)}</a>` : esc(n);
+    return `<div class="tm-card">${pic}<div><b>${name}</b>${role?`<span>${role}</span>`:""}</div></div>`; };
+  return `<h2>${t.h}</h2><p>${t.intro}</p>` + ["lead","phd","col"].map(g=>`<h3>${t.g[g]}</h3><div class="tm-grid">${TEAM.filter(m=>m.g===g).map(card).join("")}</div>`).join("") + `<p class="home-cta">${t.join}</p>`; }
+
 /* ---------- home page extras: lead, programme cards, selected papers, latest post ---------- */
 const HOME_T = {
 hu:{lead:"Darazsak és méhek rejtett világa nyomában", prog:"Kutatási programok", high:"Kutatási eredményeink", sel:"Válogatott közlemények", allp:"Összes közlemény", blog:"Legfrissebb a blogból",
@@ -1859,7 +1887,7 @@ function route(){
   if(!PAGES.includes(p) && !lecRoute(p) && !blogRoute(p)) p = "home";
   document.title = onStatic() ? SSR.title : "WaspBeeScapes – László Zoltán";
   const c = $("#content");
-  c.innerHTML = p==="home" ? homePage() : p==="publications" ? pubsPage() : p==="cv" ? cvPage() : p==="rozsagubacsok" ? gallsPage() : p==="szitakotok" ? odoPage() : p==="akacmagdarazsak" ? robPage() : p==="rosefarmlab" ? rflPage() : p==="beehost" ? beePage() : p==="outreach" ? outreachPage() : p==="popsci" ? popsciPage() : p==="blog" ? blogShell() : blogRoute(p) ? blogShell(p) : p==="waspexpos" ? wexPage() : p==="activities" ? actPage() : p==="teaching"||p==="lectures" ? teachPage() : lecRoute(p) ? lecPage(p) : p==="rambling" ? rgrPage() : p.startsWith("rambling-") ? tripPage(p.slice(9)) : T[lang][p];
+  c.innerHTML = p==="home" ? homePage() : p==="team" ? teamPage() : p==="publications" ? pubsPage() : p==="cv" ? cvPage() : p==="rozsagubacsok" ? gallsPage() : p==="szitakotok" ? odoPage() : p==="akacmagdarazsak" ? robPage() : p==="rosefarmlab" ? rflPage() : p==="beehost" ? beePage() : p==="outreach" ? outreachPage() : p==="popsci" ? popsciPage() : p==="blog" ? blogShell() : blogRoute(p) ? blogShell(p) : p==="waspexpos" ? wexPage() : p==="activities" ? actPage() : p==="teaching"||p==="lectures" ? teachPage() : lecRoute(p) ? lecPage(p) : p==="rambling" ? rgrPage() : p.startsWith("rambling-") ? tripPage(p.slice(9)) : T[lang][p];
   let marked = false;          /* a page listed in two groups (e.g. activities) marks only the first */
   document.querySelectorAll("nav.menu > ul > li > a").forEach(a=>{
     const sub = [...a.parentElement.querySelectorAll("a")].map(x=>x.hash.slice(1));
