@@ -1,24 +1,29 @@
-# László Zoltán — personal academic website
+# WaspBeeScapes – László Zoltán
 
-Single-page site (English / Hungarian / Romanian) for GitHub Pages.
+Personal academic website of László Zoltán (Babeș-Bolyai University, Cluj-Napoca): ecology of solitary wasps and bees.
+Live at <https://laszlozoltan.github.io/personal/>. Hungarian, English and Romanian. Served by GitHub Pages from the `main` branch, root folder.
 
-## Files
-- `index.html` — the whole site (styles and scripts inline)
-- `.nojekyll` — tells GitHub Pages to serve the files as they are
-- `photo.jpg` — optional portrait; add it next to `index.html` (initials "LZ" show until then)
+## Structure
 
-## Publish on GitHub Pages
-1. Create a repository named `<your-username>.github.io` (gives the address `https://<your-username>.github.io`), or any other name (gives `https://<your-username>.github.io/<repo>`).
-2. Upload `index.html`, `.nojekyll` and, optionally, `photo.jpg` to the repository root.
-3. Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)` → Save.
-4. The site is live within a minute or two.
+| Path | What it is |
+|---|---|
+| `index.html` | The whole site: styles, texts (`T` object, one block per language) and scripts in one file. Pages are routes such as `#research`, `#team`, `#publications`. Also the Hungarian home page. |
+| `hu/`, `en/`, `ro/` | Generated automatically: static copies of `index.html`, one per page and language (e.g. `en/research/index.html`). Each has its own title, description, canonical URL, `hreflang` links and the page text already in the HTML, so search engines can index it without running JavaScript. **Do not edit by hand.** |
+| `sitemap.xml` | Generated list of all static addresses with their language alternates. Submit it in Google Search Console. |
+| `blog/` | Blog posts as Markdown: `YYYY-MM-DD-slug.hu.md`, `.en.md`, `.ro.md` (first line `# Title`). Pictures in `blog/images/`. See `blog/README.md`. |
+| `images/` | Logo, favicon, header, species photos; `images/team/` portraits. |
+| `rambling/` | RoseGall Rambling trip diaries, photos, maps and GPX files. |
+| `lectures/` | Password-protected course materials, encrypted (PBKDF2-SHA256 → AES-256-GCM). Only encrypted `.enc`/`.bin` files are in the repository; sources and passwords are kept offline. |
+| `lib/` | Self-hosted libraries: PDF.js (course viewer), marked (blog Markdown). |
+| `stats/` | Visit statistics, updated by a scheduled GitHub Action from GoatCounter. |
 
-## Pages and languages
-Layout follows okologiamodell.com: title header, dropdown menu, main column with sidebar.
-Pages are sections of the same file, reached by links such as `#cv`, `#publications`, `#teaching`, `#research`, `#students`, `#contact`.
-Hungarian is the default; hu / en / ro buttons switch language (remembered in the browser). Direct links: `?lang=en`, `?lang=ro`.
-All page texts are in the `T` object in the script at the end of `index.html`.
+## How a change is published
 
-## Publications
-- "Selected publications" is a static list with confirmed DOIs — edit it in the `<ol class="pubs">` block.
-- "All publications" loads live from the public ORCID API (ORCID 0000-0001-5064-4785) when the section is opened, so it stays current as you update ORCID.
+- **Blog post:** upload the three `.md` files to `blog/` and the picture to `blog/images/`. Nothing else needs rebuilding; the blog list is read from the GitHub API.
+- **Anything in `index.html`** (texts, menu, pages): upload only `index.html`. The GitHub Action **Build static pages** (`.github/workflows/build-static.yml`) then regenerates `hu/`, `en/`, `ro/`, the prerendered home page and `sitemap.xml` with `.github/scripts/build_static.py` (headless browser) and commits them as "Rebuild static pages". It takes a few minutes; progress and errors are on the repository's **Actions** tab, where it can also be started by hand ("Run workflow").
+
+## Notes
+
+- The publication list loads from the public ORCID API. The last successful list is kept in the visitor's browser; if ORCID cannot be reached, the saved list (with its date) or the static selection is shown with a note.
+- Language: `?lang=en` / `?lang=ro`, or the static addresses `/en/…`, `/ro/…`. The choice is remembered in the browser.
+- A `robots.txt` only works at the domain root (`laszlozoltan.github.io/robots.txt`), not under `/personal/`, so none is kept here.
