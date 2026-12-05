@@ -224,9 +224,8 @@ h3.mk-h{border-left:5px solid var(--mk);padding-left:10px}
 @media (max-width:520px){.mem-head{flex-direction:column;align-items:flex-start}}
 .gal.sketches figcaption{font:13px "Open Sans",sans-serif;color:var(--muted);margin-top:4px}
 .tm-ext{margin:8px 0 6px;padding-left:20px} .tm-ext li{margin:4px 0}
-.tm-card{position:relative}
-.tm-card > div{padding-right:44px}
-.tm-badge{position:absolute;top:6px;right:6px;width:44px;height:44px;background:#fff;border-radius:8px;padding:2px;box-sizing:border-box}
+.tm-left{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.tm-badge{width:48px;height:48px;background:#fff;border-radius:8px;padding:2px;box-sizing:border-box}
 .tm-card .tm-orcid{display:inline-block;margin-top:3px;font:12px "Open Sans",sans-serif}
 .out-card{display:block;border:1px solid var(--line);border-left:5px solid var(--mk);padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--box)}
 .out-card:hover{border-color:var(--mk);color:var(--ink)}
@@ -1905,7 +1904,7 @@ function teamPage(){ const t=TEAM_T[lang];
     const pic = m.img ? `<img src="${m.img}" alt="${esc(n)}" loading="lazy">` : `<span class="tm-ini" aria-hidden="true">${ini}</span>`;
     const name = `<a href="${m.link || "#team-"+m.id}">${esc(n)}</a>`;
     const orc = m.orcid ? `<a class="tm-orcid" href="https://orcid.org/${m.orcid}" target="_blank" rel="noopener" aria-label="ORCID: ${esc(n)}">ORCID ${m.orcid}</a>` : "";
-    return `<div class="tm-card">${badgeImg(m)}${pic}<div><b>${name}</b>${role?`<span>${role}</span>`:""}${m.topic?`<span class="tm-topic">${m.topic[lang]}</span>`:""}${orc}</div></div>`; };
+    return `<div class="tm-card"><div class="tm-left">${pic}${badgeImg(m)}</div><div><b>${name}</b>${role?`<span>${role}</span>`:""}${m.topic?`<span class="tm-topic">${m.topic[lang]}</span>`:""}${orc}</div></div>`; };
   return `<h2>${t.h}</h2><p>${t.intro}</p>` + ["lead","phd","col"].map(g=>`<h3>${t.g[g]}</h3><div class="tm-grid">${TEAM.filter(m=>m.g===g).map(card).join("")}</div>`).join("") + `<h3>${EXT_T[lang]}</h3><ul class="tm-ext">${EXT.map(x=>`<li><b>${x.n}</b> – ${x.inst}, ${x.c[lang]}${x.note?` (${x.note[lang]})`:""}${x.orcid?` · <a href="https://orcid.org/${x.orcid}" target="_blank" rel="noopener">ORCID</a>`:""}</li>`).join("")}</ul>` + sketchesHtml() + `<p class="home-cta">${t.join}</p>`; }
 
 /* ---------- Lab and Field Moments (team page). Add drawings here: f = image path, cap = caption per language ---------- */
