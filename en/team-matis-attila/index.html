@@ -426,16 +426,17 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
 <h3>Publications (ORCID)</h3><p class="note" id="memStatus">11 works listed on ORCID.</p><ul class="pubs" id="memPubs"><li><b>2026</b> · <span class="ti">Ecology, population structure, and habitat vulnerability of Trachomitum venetum s. l. in the Danube Delta Biosphere Reserve, Romania</span> <span class="jr">Scientific Reports</span> <a href="https://doi.org/10.1038/s41598-026-75543-8">doi:10.1038/s41598-026-75543-8</a></li><li><b>2026</b> · <span class="ti">A multiverse of trophic networks and coevolutionary trajectories among holoparasitic Orobanchaceae and their animal associates: a global perspective</span> <span class="jr">PHYTOKEYS</span> <a href="https://doi.org/10.3897/PHYTOKEYS.275.192014">doi:10.3897/PHYTOKEYS.275.192014</a></li><li><b>2026</b> · <span class="ti">Ecology, population structure, and habitat vulnerability of Trachomitum venetum s. l. in the Danube Delta, Romania</span> <a href="https://doi.org/10.2139/ssrn.6545360">doi:10.2139/ssrn.6545360</a></li><li><b>2025</b> · <span class="ti">Ecology, biogeography, and distribution of the rare species Iris brandzae in Romania</span> <span class="jr">Biologia</span> <a href="https://doi.org/10.1007/s11756-025-01992-7">doi:10.1007/s11756-025-01992-7</a></li><li><b>2025</b> · <span class="ti">CONSERVATION CHALLENGES FOR&lt;i&gt; LIPARIS&lt;/i&gt;&lt;i&gt; LOESELII&lt;/i&gt; (L.) RICH.: A CRITICALLY ENDANGERED ORCHID IN ROMANIA</span> <span class="jr">SCIENTIFIC PAPERS-SERIES B-HORTICULTURE</span></li><li><b>2025</b> · <span class="ti">Native and alien plant species respond differently to landscape and local factors shaping spontaneous herbaceous vegetation in villages</span> <span class="jr">BASIC AND APPLIED ECOLOGY</span> <a href="https://doi.org/10.1016/J.BAAE.2025.10.006">doi:10.1016/J.BAAE.2025.10.006</a></li><li><b>2025</b> · <span class="ti">RESTORATION ACTIVITIES AND BIODIVERSITY SURVEY OF WEST STUPINI MIRE IN THE BAcirc;RSA DEPRESSION: BASELINE FOR NATURA 2000 CONSERVATION</span> <span class="jr">SCIENTIFIC PAPERS-SERIES E-LAND RECLAMATION EARTH OBSERVATION &amp; SURVEYING ENVIRONMENTAL ENGINEERING</span></li><li><b>2024</b> · <span class="ti">Alien plant species distribution in Romania: anationwide survey following the implementation of the EU Regulation on Invasive Alien Species</span> <span class="jr">BIODIVERSITY DATA JOURNAL</span> <a href="https://doi.org/10.3897/BDJ.12.E119539">doi:10.3897/BDJ.12.E119539</a></li><li><b>2023</b> · <span class="ti">Hiding in plain sight: Integrative analyses uncover a cryptic &lt;i&gt;Salvia&lt;/i&gt; species in Europe</span> <span class="jr">TAXON</span> <a href="https://doi.org/10.1002/TAX.12818">doi:10.1002/TAX.12818</a></li><li><b>2023</b> · <span class="ti">The taxonomic status, synonymy and nomenclature of Buglossoides rochelii comb. nov. (Boraginaceae), a neglected plant of south-eastern Europe</span> <span class="jr">NORDIC JOURNAL OF BOTANY</span> <a href="https://doi.org/10.1111/NJB.04096">doi:10.1111/NJB.04096</a></li><li><b>2017</b> · <span class="ti">Validating the systematic placement of &lt;i&gt;Eriosynaphe&lt;/i&gt; in the genus Ferula (Apiaceae: Scandiceae: Ferulinae) linked with the description of &lt;i&gt;Ferula mikraskythiana&lt;/i&gt; sp nov from Romania</span> <span class="jr">PHYTOTAXA</span> <a href="https://doi.org/10.11646/PHYTOTAXA.298.3.3">doi:10.11646/PHYTOTAXA.298.3.3</a></li></ul></main>
 
     <aside>
-      <div class="widget">
+      <div id="sideMember" hidden></div>
+      <div class="widget w-site">
         <h4 data-t="w_search">Search publications</h4>
         <input type="search" id="sideSearch" data-tp="search_ph" placeholder="Search…">
       </div>
-      <div class="widget">
+      <div class="widget w-site">
         <h4 data-t="w_recent">Recent publications</h4>
         <ul id="recentPubs"></ul>
         <p class="note" id="recentFb" hidden></p>
       </div>
-      <div class="widget">
+      <div class="widget w-site">
         <h4 data-t="w_topics">Research topics</h4>
         <ul>
           <li><a href="#rozsagubacsok" data-t="tp1">Rose galls</a></li>
@@ -445,7 +446,7 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
           <li><a href="#szitakotok" data-t="tp5">Dragonflies and damselflies</a></li>
         </ul>
       </div>
-      <div class="widget">
+      <div class="widget w-site">
         <h4 data-t="w_links">Links</h4>
         <ul>
           <li><a href="https://orcid.org/0000-0001-5064-4785">ORCID</a></li>
@@ -1922,6 +1923,14 @@ function memberPage(p){ const m=memRoute(p), t=TEAM_T[lang], mt=MEM_T[lang];
 <div class="mem-head">${pic}<div><h2>${esc(n)}</h2>${role?`<p class="mem-role">${role}</p>`:""}${m.orcid?`<p class="mem-orcid"><a href="https://orcid.org/${m.orcid}" target="_blank" rel="noopener">ORCID ${m.orcid}</a></p>`:""}</div></div>
 ${(()=>{ const pr=PROFILE[m.id]; if(!pr) return m.topic?`<p>${m.topic[lang]}</p>`:""; const f=pr.f[lang]||[]; return `<p>${pr.bio[lang]}</p>${f.length?`<dl class="mem-facts">${f.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`:""}`; })()}
 <h3>${mt.pubs}</h3><p class="note" id="memStatus">${m.orcid?mt.load:mt.noorcid}</p><ul class="pubs" id="memPubs"></ul>`; }
+/* right column on member pages: team list, the member's latest works, links */
+function memberSide(p){ const box=$("#sideMember"), m=memRoute(p);
+  document.querySelectorAll("aside .w-site").forEach(w=>w.hidden=!!m); box.hidden=!m;
+  if(!m){ box.innerHTML=""; return; }
+  const mt=MEM_T[lang], nm=x=>(x.pre?x.pre[lang]:"")+(lang==="en"?x.en:x.hu);
+  box.innerHTML = `<div class="widget"><h4>${TEAM_T[lang].h}</h4><ul>${TEAM.map(x=>x.id===m.id?`<li><b>${esc(nm(x))}</b></li>`:`<li><a href="${x.link||"#team-"+x.id}">${esc(nm(x))}</a></li>`).join("")}</ul></div>`
+   + (m.orcid?`<div class="widget"><h4>${T[lang].w_recent}</h4><ul id="memRecent"><li class="note">${mt.load}</li></ul></div>`:"")
+   + `<div class="widget"><h4>${T[lang].w_links}</h4><ul>${m.orcid?`<li><a href="https://orcid.org/${m.orcid}" target="_blank" rel="noopener">ORCID</a></li>`:""}<li><a href="#team">${mt.back}</a></li></ul></div>`; }
 const memWorks = {};
 async function orcidWorksOf(id){
   if(memWorks[id]) return memWorks[id];
@@ -1940,8 +1949,9 @@ async function orcidWorksOf(id){
 async function memberInit(p){ const m=memRoute(p), mt=MEM_T[lang]; if(!m || !m.orcid) return;
   const res = await orcidWorksOf(m.orcid);
   if(curRoute()!==p) return; const st=$("#memStatus"), ul=$("#memPubs"); if(!st || !ul) return;
-  if(!res){ st.innerHTML = mt.err + `<a href="https://orcid.org/${m.orcid}" target="_blank" rel="noopener">ORCID</a>.`; return; }
+  if(!res){ const sr=$("#memRecent"); if(sr) sr.closest(".widget").hidden=true; st.innerHTML = mt.err + `<a href="https://orcid.org/${m.orcid}" target="_blank" rel="noopener">ORCID</a>.`; return; }
   st.textContent = !res.w.length ? mt.none : res.t ? mt.cached.replace("{n}",res.w.length).replace("{d}",new Date(res.t).toLocaleDateString(lang)) : mt.n.replace("{n}",res.w.length);
+  const sr=$("#memRecent"); if(sr) sr.innerHTML = res.w.length ? res.w.slice(0,5).map(w=>`<li>${w.doi?`<a href="https://doi.org/${esc(w.doi)}">${esc(w.title)}</a>`:esc(w.title)} <span class="yr">(${w.year||""})</span></li>`).join("") : `<li class="note">${mt.none}</li>`;
   ul.innerHTML = res.w.map(w=>`<li><b>${w.year||""}</b> · <span class="ti">${esc(w.title)}</span>${w.journal?` <span class="jr">${esc(w.journal)}</span>`:""}${doiLink(w.doi)}</li>`).join(""); }
 
 /* international collaborators: plain list, no photos (institution names kept in English) */
@@ -2001,6 +2011,7 @@ function route(){
   if(p.startsWith("rambling-")) loadTrip(p.slice(9));
   if(p==="activities") loadActOrcid();
   if(p==="home") homeBlog();
+  memberSide(p);
   if(memRoute(p)) memberInit(p);
   if(lecRoute(p)) lecInit(p);
   if(p==="blog" || blogRoute(p)) blogInit(p);
