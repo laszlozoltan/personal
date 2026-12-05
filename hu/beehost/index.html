@@ -4,11 +4,11 @@
 <base href="../../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🐝 BeeHost Kolozsvár – WaspBeeScapes</title>
+<title>BeeHost Kolozsvár – WaspBeeScapes (magyar)</title>
 <meta name="description" content="A BeeHost a BBTE Biológia és Geológia Karának kutatása, amely a Kolozsváron élő magányos vadméheket méri fel. Ilyen felmérés a városban még nem készült.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WaspBeeScapes">
-<meta property="og:title" content="🐝 BeeHost Kolozsvár – WaspBeeScapes">
+<meta property="og:title" content="BeeHost Kolozsvár – WaspBeeScapes (magyar)">
 <meta property="og:description" content="A BeeHost a BBTE Biológia és Geológia Karának kutatása, amely a Kolozsváron élő magányos vadméheket méri fel. Ilyen felmérés a városban még nem készült.">
 <meta property="og:url" content="https://laszlozoltan.github.io/personal/hu/beehost/">
 <meta property="og:image" content="https://laszlozoltan.github.io/personal/images/logo-512.png">
@@ -49,6 +49,13 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.75 Merriweather,Georgia,serif}
 a{color:var(--link)} a:hover{color:var(--link-hover)}
+nav.menu li.esc > ul{display:none!important}
+#diary section > h3{color:var(--ink)!important}
+.diary-tools button{color:var(--ink)!important}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+nav.menu :focus-visible{outline:2px solid #f2c94c;outline-offset:-2px}
+.seo-links{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%;font-size:13px}
+.seo-links a{color:var(--muted)}
 .skip{position:absolute;left:-999px} .skip:focus{left:16px;top:8px;background:var(--box);padding:6px 10px;z-index:99}
 .site{max-width:1040px;margin:32px auto;background:var(--box);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 @media (max-width:1072px){.site{margin:0}}
@@ -93,6 +100,7 @@ nav.menu > ul > li.blog-tab > a{min-width:96px;justify-content:center;text-align
 nav.menu > ul > li.blog-tab:hover > a, nav.menu > ul > li.blog-tab:focus-within > a, nav.menu > ul > li.blog-tab > a.cur{background:#f2c94c;color:#2b2b2b}
 nav.menu ul ul li.mk > a{border-left:4px solid var(--mk);padding-left:12px;font-weight:600}
 nav.menu ul ul li.mk.sub2 > a{padding-left:40px}
+nav.menu ul ul li.mk.sub > a{padding-left:28px}
 nav.menu ul ul li.mk > a:hover{background:var(--mk);color:#fff}
 nav.menu li.rfl{--mk:#c2185b} nav.menu li.rgr{--mk:#7b1fa2} nav.menu li.wex{--mk:#d35400} nav.menu li.bee{--mk:#2e7d32}
 nav.menu ul ul li.sep{border-top:1px solid var(--line);margin:4px 0}
@@ -201,6 +209,10 @@ h3.mk-h{border-left:5px solid var(--mk);padding-left:10px}
 .tm-card .tm-ini{display:grid;place-items:center;background:var(--page);color:var(--muted);font:700 22px "Open Sans",sans-serif;border:1px solid var(--line)}
 .tm-card b{display:block;font:700 16px "Open Sans",sans-serif}
 .tm-card span{display:block;font-size:14px;color:var(--muted)}
+.tm-card .tm-topic{color:var(--ink);font-size:13.5px;line-height:1.45;margin-top:3px}
+.tm-card{align-items:flex-start}
+.tm-ext{margin:8px 0 6px;padding-left:20px} .tm-ext li{margin:4px 0}
+.tm-card .tm-orcid{display:inline-block;margin-top:3px;font:12px "Open Sans",sans-serif}
 .out-card{display:block;border:1px solid var(--line);border-left:5px solid var(--mk);padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--box)}
 .out-card:hover{border-color:var(--mk);color:var(--ink)}
 .out-card b{display:block;font:700 17px "Open Sans",sans-serif;margin-bottom:4px}
@@ -272,7 +284,8 @@ h3.mk-h{border-left:5px solid var(--mk);padding-left:10px}
   nav.menu li.sub a{padding-left:44px;font-size:14px}
   nav.menu li.sub2 > a{padding-left:56px;font-size:14px} nav.menu li.sub3 a{padding-left:76px;font-size:13.5px}
   nav.menu ul ul a:hover{background:transparent;color:#fff}
-  nav.menu ul ul li.mk:not(.sub2) > a{padding-left:24px;border-left-width:4px}
+  nav.menu ul ul li.mk:not(.sub2):not(.sub) > a{padding-left:24px;border-left-width:4px}
+  nav.menu ul ul li.mk.sub > a{padding-left:40px;border-left-width:4px}
   nav.menu ul ul li.mk.sub2 > a{padding-left:52px}
   .burger{display:block;width:100%;text-align:left;background:none;border:0;color:var(--nav-ink);font:inherit;padding:12px 16px;cursor:pointer}
 }
@@ -369,13 +382,9 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
           <li class="sub"><a href="#rozsagubacsok" data-t="tp1">Rózsagubacsok</a></li>
           <li class="sub2 mk rfl"><a href="#rosefarmlab" data-t="m_rfl">RoseFarm Lab</a></li>
           <li class="sub2 mk rgr"><a href="#rambling" data-t="m_rgr">RoseGall Rambling</a></li>
-          <li class="sub3"><a href="#rambling-siberia" data-t="rg_sib">Szibéria-expedíció</a></li>
-          <li class="sub3"><a href="#rambling-china" data-t="rg_chn">Kínai látogatás</a></li>
-          <li class="sub3"><a href="#rambling-georgia" data-t="rg_geo">Grúziai látogatás</a></li>
-          <li class="sub3"><a href="#rambling-turkey" data-t="rg_tur">Törökországi látogatás</a></li>
-          <li class="sub3"><a href="#rambling-kazakhstan" data-t="rg_kaz">Kazahsztáni látogatás</a></li>
           <li class="sub"><a href="#akacmagdarazsak" data-t="tp2">Akácmagdarazsak</a></li>
           <li class="sub"><a href="#szitakotok" data-t="tp5">Szitakötők</a></li>
+          <li class="sub mk bee"><a href="#beehost" data-t="m_bee">BeeHost</a></li>
         </ul>
       </li>
       <li><a href="#teaching" data-t="m_teaching">Oktatás</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="almenü"></button>
@@ -411,6 +420,7 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
       <div class="widget">
         <h4 data-t="w_recent">Legutóbbi közlemények</h4>
         <ul id="recentPubs"></ul>
+        <p class="note" id="recentFb" hidden></p>
       </div>
       <div class="widget">
         <h4 data-t="w_topics">Kutatási témák</h4>
@@ -435,18 +445,18 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
 
   <footer>
     <span>© <span id="yr"></span> László Zoltán</span>
-    <span data-t="foot">A közleménylista az ORCID-ból frissül.</span>
+    <span data-t="foot">A közleménylista az ORCID-ból frissül.</span><nav class="seo-links" aria-label="Oldaltérkép"><a href="./">Főoldal</a><a href="hu/publications/">Közlemények</a><a href="hu/research/">Kutatás</a><a href="hu/team/">Kutatócsoport</a><a href="hu/highlights/">Eredmények</a><a href="hu/teaching/">Oktatás</a><a href="hu/students/">Hallgatóknak</a><a href="hu/outreach/">Népszerűsítés</a><a href="hu/blog/">Blog</a><a href="hu/contact/">Kapcsolat</a></nav>
   </footer>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true"><img alt=""><p></p></div>
 
-<script>window.__SSR={"route": "beehost", "lang": "hu", "title": "🐝 BeeHost Kolozsvár – WaspBeeScapes"};</script>
+<script>window.__SSR={"route": "beehost", "lang": "hu", "title": "BeeHost Kolozsvár – WaspBeeScapes (magyar)"};</script>
 <script>
 /* ---------- confirmed publications (static) ---------- */
 const SELECTED = [
  {y:2024,html:'<span class="me">László Z.</span>, Looney C., Prázsmári H., Poor E., Shorthouse J.D. <span class="ti">The cynipid gall wasp <i>Diplolepis rosae</i> is more successful in North America than in Europe because of enemy release.</span> <span class="jr">Insect Conservation and Diversity</span> 17(5): 800–810.',doi:'10.1111/icad.12745'},
- {y:2024,html:'<span class="me">László Z.</span>, Szilágyi B., Macalik B., Biró M., Iordache C.T., Nicula M., Podar D. <span class="ti">Successful gall induction on wild roses by gall wasps under lab conditions.</span> <span class="jr">Ecological Entomology</span>.',doi:'10.1111/een.13366'},
+ {y:2024,html:'<span class="me">László Z.</span>, Szilágyi B., Macalik B., Biró M., Iordache C.-T., Nicula M., Podar D. <span class="ti">Successful gall induction on wild roses by gall wasps under lab conditions.</span> <span class="jr">Ecological Entomology</span> 49(6): 979–982.',doi:'10.1111/een.13366'},
  {y:2021,html:'<span class="me">László Z.</span>, Lakatos K.T., Dénes A.-L. <span class="ti">A new species of <i>Mesopolobus</i> (Hymenoptera, Pteromalidae) from black locust crops.</span> <span class="jr">European Journal of Taxonomy</span> 740: 118–137.',doi:'10.5852/ejt.2021.740.1285'},
  {y:2020,html:'Pujade-Villar J., Wang Y., Zhang W., Mata-Casanova N., Lobato-Vila I., Dénes A.-L., <span class="me">László Z.</span> <span class="ti">A new <i>Diplolepis</i> Geoffroy (Hymenoptera, Cynipidae, Diplolepidini) species from China: a rare example of a rose gall-inducer of economic significance.</span> <span class="jr">ZooKeys</span> 904: 131–146.',doi:'10.3897/zookeys.904.46547'},
  {y:2019,html:'Nagy H.B., <span class="me">László Z.</span>, Szabó F., Szőcs L., Dévai G., Tóthmérész B. <span class="ti">Landscape-scale terrestrial factors are also vital in shaping Odonata assemblages of watercourses.</span> <span class="jr">Scientific Reports</span> 9: 18196.',doi:'10.1038/s41598-019-54628-7'},
@@ -477,7 +487,7 @@ hu:{
  w_search:"Keresés a közleményekben", search_ph:"Keresés…", w_recent:"Legutóbbi közlemények", w_topics:"Kutatási témák", w_links:"Linkek",
  tp1:"Rózsagubacsok", tp2:"Akácmagdarazsak", tp3:"Magányos méhek", tp4:"Fémfürkészek és tájhasználat", tp5:"Szitakötők",
  foot:"A közleménylista az ORCID-ból frissül.", views:"Az oldal megtekintései: {n}", vis_h:"Látogatók az elmúlt évben", vis_cap:"Havi látogatószám a teljes honlapon · összesen {n} · frissítve: {d}", loading:"Betöltés…", err:"A lista most nem tölthető be – a teljes lista az ORCID-on: ",
- n:"{n} közlemény az ORCID-on.", sel:"Válogatott közlemények", all:"Összes közlemény (ORCID)", filter:"Szűrés cím, folyóirat vagy év szerint…",
+ n:"{n} közlemény az ORCID-on.", cached:"{n} közlemény – mentett ORCID-lista ({d}); az ORCID most nem érhető el.", fb:"Válogatás – az ORCID most nem érhető el.", sel:"Válogatott közlemények", all:"Összes közlemény (ORCID)", filter:"Szűrés cím, folyóirat vagy év szerint…",
  home:`<h2>László Zoltán</h2>${PORTRAIT}
 <p>Kutatásaimban azt vizsgálom, hogyan alakítják az ökológiai kölcsönhatások, az evolúció és a tájhasználat változása a darazsak és méhek sokféleségét.</p>
 <p>Fő modellrendszereim a vadrózsák a rajtuk fejlődő <i>Diplolepis</i>-gubacsdarazsakkal és a gubacsokat támadó parazitoidokkal, valamint a városi méhhotelekben élő magányos méhek és darazsak közösségei. Ezeken keresztül vizsgálom a növény–rovar kölcsönhatásokat, a gazdaspecializációt, a több trofikus szintet átfogó táplálékhálózatokat, a városi ökológiát és a tájhasználat hatásait.</p>
@@ -541,7 +551,7 @@ en:{
  w_search:"Search publications", search_ph:"Search…", w_recent:"Recent publications", w_topics:"Research topics", w_links:"Links",
  tp1:"Rose galls", tp2:"Black locust seed wasps", tp3:"Solitary bees", tp4:"Chalcids and land use", tp5:"Dragonflies and damselflies",
  foot:"Publication list updates from ORCID.", views:"Page views: {n}", vis_h:"Visitors in the past year", vis_cap:"Monthly visitors, whole site · total {n} · updated {d}", loading:"Loading…", err:"Could not load the list right now – full record on ",
- n:"{n} works listed on ORCID.", sel:"Selected publications", all:"All publications (ORCID)", filter:"Filter by title, journal or year…",
+ n:"{n} works listed on ORCID.", cached:"{n} works – saved ORCID list ({d}); ORCID cannot be reached right now.", fb:"Selection – ORCID cannot be reached right now.", sel:"Selected publications", all:"All publications (ORCID)", filter:"Filter by title, journal or year…",
  home:`<h2>Zoltán László</h2>${PORTRAIT}
 <p>My research asks how ecological interactions, evolution and landscape change shape the diversity of wasps and bees.</p>
 <p>My main model systems are wild roses with the <i>Diplolepis</i> gall wasps that develop on them and the parasitoids that attack their galls, and the communities of solitary bees and wasps living in urban bee hotels. These let me study insect–plant interactions, host specialisation, food webs spanning several trophic levels, urban ecology and the effects of land use.</p>
@@ -605,7 +615,7 @@ ro:{
  w_search:"Caută în publicații", search_ph:"Caută…", w_recent:"Publicații recente", w_topics:"Teme de cercetare", w_links:"Linkuri",
  tp1:"Gale de trandafir", tp2:"Viespi ale semințelor de salcâm", tp3:"Albine solitare", tp4:"Calcidoide și utilizarea terenului", tp5:"Odonate",
  foot:"Lista de publicații se actualizează din ORCID.", views:"Vizualizări ale paginii: {n}", vis_h:"Vizitatori în ultimul an", vis_cap:"Vizitatori lunari, întregul site · total {n} · actualizat: {d}", loading:"Se încarcă…", err:"Lista nu poate fi încărcată acum – lista completă pe ",
- n:"{n} lucrări listate pe ORCID.", sel:"Publicații selectate", all:"Toate publicațiile (ORCID)", filter:"Filtrează după titlu, revistă sau an…",
+ n:"{n} lucrări listate pe ORCID.", cached:"{n} lucrări – listă ORCID salvată ({d}); ORCID nu poate fi accesat acum.", fb:"Selecție – ORCID nu poate fi accesat acum.", sel:"Publicații selectate", all:"Toate publicațiile (ORCID)", filter:"Filtrează după titlu, revistă sau an…",
  home:`<h2>László Zoltán</h2>${PORTRAIT}
 <p>Cercetările mele urmăresc modul în care interacțiunile ecologice, evoluția și schimbările de peisaj modelează diversitatea viespilor și albinelor.</p>
 <p>Principalele mele sisteme model sunt trandafirii sălbatici, cu viespile galicole <i>Diplolepis</i> care se dezvoltă pe ei și parazitoizii care le atacă galele, precum și comunitățile de albine și viespi solitare din hotelurile pentru albine din oraș. Prin ele studiez interacțiunile plantă–insectă, specializarea față de gazdă, rețelele trofice care cuprind mai multe niveluri, ecologia urbană și efectele utilizării terenului.</p>
@@ -665,7 +675,7 @@ ro:{
 
 /* ---------- state ---------- */
 const ORCID = "0000-0001-5064-4785";
-let lang = "hu", works = null, orcidFailed = false, orcidStarted = false;
+let lang = "hu", works = null, orcidFailed = false, orcidStarted = false, orcidCached = 0;
 const PAGES = ["home","cv","publications","activities","teaching","rosefarmlab","waspexpos","rambling","rambling-siberia","rambling-china","rambling-kazakhstan","rambling-turkey","rambling-georgia","research","rozsagubacsok","akacmagdarazsak","szitakotok","students","contact","lectures","beehost","outreach","popsci","blog","highlights","team"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1620,6 +1630,13 @@ document.addEventListener("click", e=>{
   else if(e.target.closest("#lb")) lb.classList.remove("on");
 });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") document.getElementById("lb").classList.remove("on"); });
+/* Escape inside the menu closes the open submenu (and the phone menu) and returns focus to its top item */
+document.addEventListener("keydown", e=>{ if(e.key!=="Escape") return;
+  const li = e.target.closest && e.target.closest("nav.menu > ul > li"); const nav = $("#menu");
+  if(li){ li.classList.remove("open"); li.classList.add("esc"); const t=li.querySelector(".sub-tg"); if(t) t.setAttribute("aria-expanded","false"); li.querySelector("a").focus(); }
+  if(nav.classList.contains("open") && e.target.closest && e.target.closest("nav.menu")){ nav.classList.remove("open"); const b=$(".burger"); b.setAttribute("aria-expanded","false"); if(!li) b.focus(); } });
+document.querySelectorAll("nav.menu > ul > li").forEach(li=>{ li.addEventListener("mouseleave",()=>li.classList.remove("esc"));
+  li.addEventListener("focusout",e=>{ if(!li.contains(e.relatedTarget)) li.classList.remove("esc"); }); });
 
 function pubsPage(){
   const t = T[lang];
@@ -1834,12 +1851,12 @@ function visitChart(){
 /* ---------- team page ---------- */
 /* name order: Hungarian on hu/ro pages, given name first on en. photo: put a file name here when there is a picture (images/team/...) */
 const TEAM = [
- {g:"lead", hu:"László Zoltán", en:"Zoltán László", img:"photo.jpg", role:{hu:"csoportvezető, egyetemi docens",en:"group leader, associate professor",ro:"coordonator, conferențiar universitar"}, link:"#cv"},
- {g:"phd", hu:"Veres Róbert", en:"Róbert Veres", img:"images/team/veres-robert.jpg"},
+ {g:"lead", hu:"László Zoltán", en:"Zoltán László", img:"photo.jpg", orcid:"0000-0001-5064-4785", role:{hu:"csoportvezető, egyetemi docens",en:"group leader, associate professor",ro:"coordonator, conferențiar universitar"}, link:"#cv"},
+ {g:"phd", hu:"Veres Róbert", en:"Róbert Veres", orcid:"0000-0001-8032-4328", topic:{hu:"Táplálékhálózatok stabilitása, a <i>Diplolepis rosae</i> globális elterjedése, gubacsdarázs-genomika és bioinformatika.",en:"Food-web stability, the global distribution of <i>Diplolepis rosae</i>, gall wasp genomics and bioinformatics.",ro:"Stabilitatea rețelelor trofice, distribuția globală a <i>Diplolepis rosae</i>, genomica viespilor galicole și bioinformatică."}, img:"images/team/veres-robert.jpg"},
  {g:"phd", hu:"Kassay Mátyás", en:"Mátyás Kassay", img:"images/team/kassay-matyas.jpg"},
- {g:"phd", hu:"Kencse Zsuzsa", en:"Zsuzsa Kencse", img:"images/team/kencse-zsuzsa.jpg"},
- {g:"col", hu:"Dénes Avar-Lehel", en:"Avar-Lehel Dénes", img:"images/team/denes-avar-lehel.jpg", pre:{hu:"dr. ",en:"Dr ",ro:"Dr. "}},
- {g:"col", hu:"Mátis Attila", en:"Attila Mátis", img:"images/team/matis-attila.jpg", role:{hu:"PhD-hallgató",en:"PhD student",ro:"doctorand"}}
+ {g:"phd", hu:"Kencse Zsuzsa", en:"Zsuzsa Kencse", topic:{hu:"Az urbanizáció és az élőhely-zavarás hatása a vadméh-közösségekre: ökológiai monitorozás és közösségi tudomány.",en:"Effects of urbanisation and habitat disturbance on wild bee communities, combining ecological monitoring and citizen science.",ro:"Efectele urbanizării și ale perturbării habitatului asupra comunităților de albine sălbatice: monitorizare ecologică și știință participativă."}, img:"images/team/kencse-zsuzsa.jpg"},
+ {g:"col", hu:"Dénes Avar-Lehel", en:"Avar-Lehel Dénes", orcid:"0000-0001-8753-7190", role:{hu:"tudományos kutató, Babeș-Bolyai Tudományegyetem",en:"researcher, Babeș-Bolyai University",ro:"cercetător științific, Universitatea Babeș-Bolyai"}, topic:{hu:"Rovarok molekuláris taxonómiája, DNS-vonalkódolása és filogeográfiája.",en:"Molecular taxonomy, DNA barcoding and phylogeography of insects.",ro:"Taxonomia moleculară, ADN barcoding și filogeografia insectelor."}, img:"images/team/denes-avar-lehel.jpg", pre:{hu:"dr. ",en:"Dr ",ro:"Dr. "}},
+ {g:"col", hu:"Mátis Attila", en:"Attila Mátis", orcid:"0009-0007-6853-8308", img:"images/team/matis-attila.jpg", role:{hu:"PhD-hallgató",en:"PhD student",ro:"doctorand"}}
 ];
 const TEAM_T = {
  hu:{h:"Kutatócsoport", intro:"A csoport tagjai és állandó együttműködő partnereink.", g:{lead:"Csoportvezető",phd:"Doktoranduszok",col:"Együttműködő kutatók"}, phd:"PhD-hallgató", join:'Szívesen dolgoznál velünk? Nézd meg a <a href="#students">Hallgatóknak</a> szóló oldalt.'},
@@ -1850,8 +1867,19 @@ function teamPage(){ const t=TEAM_T[lang];
     const role = m.role ? m.role[lang] : (m.g==="phd" ? t.phd : "");
     const pic = m.img ? `<img src="${m.img}" alt="${esc(n)}" loading="lazy">` : `<span class="tm-ini" aria-hidden="true">${ini}</span>`;
     const name = m.link ? `<a href="${m.link}">${esc(n)}</a>` : esc(n);
-    return `<div class="tm-card">${pic}<div><b>${name}</b>${role?`<span>${role}</span>`:""}</div></div>`; };
-  return `<h2>${t.h}</h2><p>${t.intro}</p>` + ["lead","phd","col"].map(g=>`<h3>${t.g[g]}</h3><div class="tm-grid">${TEAM.filter(m=>m.g===g).map(card).join("")}</div>`).join("") + `<p class="home-cta">${t.join}</p>`; }
+    const orc = m.orcid ? `<a class="tm-orcid" href="https://orcid.org/${m.orcid}" target="_blank" rel="noopener" aria-label="ORCID: ${esc(n)}">ORCID ${m.orcid}</a>` : "";
+    return `<div class="tm-card">${pic}<div><b>${name}</b>${role?`<span>${role}</span>`:""}${m.topic?`<span class="tm-topic">${m.topic[lang]}</span>`:""}${orc}</div></div>`; };
+  return `<h2>${t.h}</h2><p>${t.intro}</p>` + ["lead","phd","col"].map(g=>`<h3>${t.g[g]}</h3><div class="tm-grid">${TEAM.filter(m=>m.g===g).map(card).join("")}</div>`).join("") + `<h3>${EXT_T[lang]}</h3><ul class="tm-ext">${EXT.map(x=>`<li><b>${x.n}</b> – ${x.inst}, ${x.c[lang]}${x.note?` (${x.note[lang]})`:""}${x.orcid?` · <a href="https://orcid.org/${x.orcid}" target="_blank" rel="noopener">ORCID</a>`:""}</li>`).join("")}</ul>` + `<p class="home-cta">${t.join}</p>`; }
+
+/* international collaborators: plain list, no photos (institution names kept in English) */
+const EXT = [
+ {n:"George Japoshvili", orcid:"0000-0002-9901-4554", inst:"Institute of Entomology, Agricultural University of Georgia, Tbilisi", c:{hu:"Grúzia",en:"Georgia",ro:"Georgia"}},
+ {n:"Chris Looney", orcid:"0000-0003-4523-337X", inst:"Washington State Department of Agriculture, Olympia", c:{hu:"Egyesült Államok",en:"USA",ro:"SUA"}},
+ {n:"Ebru Özdemir Nath", orcid:"0000-0002-0250-9084", inst:"Department of Pharmacognosy & Pharmaceutical Botany, Altınbaş University", c:{hu:"Törökország",en:"Türkiye",ro:"Turcia"}},
+ {n:"Sarah Witiak", orcid:"0000-0002-5666-6309", inst:"Department of Biology, Virginia State University", c:{hu:"Egyesült Államok",en:"USA",ro:"SUA"}, note:{hu:"Fulbright-ösztöndíjas a Babeș-Bolyai Tudományegyetemen, 2025–2026",en:"Fulbright U.S. Scholar at Babeș-Bolyai University, 2025–26",ro:"bursier Fulbright la Universitatea Babeș-Bolyai, 2025–2026"}},
+ {n:"Alibek Ydyrys", orcid:"0000-0002-5561-0856", inst:"Biomedical Research Center, Al-Farabi Kazakh National University, Almaty", c:{hu:"Kazahsztán",en:"Kazakhstan",ro:"Kazahstan"}, note:{hu:"a központ igazgatója",en:"director of the centre",ro:"directorul centrului"}}
+];
+const EXT_T = {hu:"Nemzetközi együttműködő partnerek", en:"International collaborators", ro:"Colaboratori internaționali"};
 
 /* ---------- home page extras: lead, programme cards, selected papers, latest post ---------- */
 const HOME_T = {
@@ -1882,13 +1910,13 @@ async function homeBlog(){ let posts; try{ posts = await blogLoad(); }catch(e){ 
 function route(){
   let p = curRoute();
   if(!PAGES.includes(p) && !lecRoute(p) && !blogRoute(p)) p = "home";
-  document.title = onStatic() ? SSR.title : "WaspBeeScapes – László Zoltán";
+  document.title = onStatic() ? SSR.title : p==="home" ? `WaspBeeScapes – László Zoltán | ${T[lang].site_tag}` : "WaspBeeScapes – László Zoltán";
   const c = $("#content");
   c.innerHTML = p==="home" ? homePage() : p==="team" ? teamPage() : p==="publications" ? pubsPage() : p==="cv" ? cvPage() : p==="rozsagubacsok" ? gallsPage() : p==="szitakotok" ? odoPage() : p==="akacmagdarazsak" ? robPage() : p==="rosefarmlab" ? rflPage() : p==="beehost" ? beePage() : p==="outreach" ? outreachPage() : p==="popsci" ? popsciPage() : p==="blog" ? blogShell() : blogRoute(p) ? blogShell(p) : p==="waspexpos" ? wexPage() : p==="activities" ? actPage() : p==="teaching"||p==="lectures" ? teachPage() : lecRoute(p) ? lecPage(p) : p==="rambling" ? rgrPage() : p.startsWith("rambling-") ? tripPage(p.slice(9)) : T[lang][p];
   let marked = false;          /* a page listed in two groups (e.g. activities) marks only the first */
   document.querySelectorAll("nav.menu > ul > li > a").forEach(a=>{
     const sub = [...a.parentElement.querySelectorAll("a")].map(x=>x.hash.slice(1));
-    const hit = !marked && (sub.includes(p) || (!!lecRoute(p) && sub.includes("teaching")) || (!!blogRoute(p) && sub.includes("blog")));
+    const hit = !marked && (sub.includes(p) || (!!lecRoute(p) && sub.includes("teaching")) || (!!blogRoute(p) && sub.includes("blog")) || (p.startsWith("rambling-") && sub.includes("rambling")));
     a.classList.toggle("cur", hit); if(hit) marked = true;
   });
   if(p==="publications"){
@@ -1933,7 +1961,10 @@ async function loadOrcid(){
       const doi = (g["external-ids"]?.["external-id"]||[]).find(i=>i["external-id-type"]==="doi")?.["external-id-value"];
       return {title:w.title?.title?.value||"", year:+(w["publication-date"]?.year?.value||0), journal:w["journal-title"]?.value||"", doi};
     }).sort((a,b)=>b.year-a.year);
-  }catch(e){ orcidFailed = true; }
+    try{ localStorage.setItem("orcidCache", JSON.stringify({t:Date.now(), w:works})); }catch(e){}
+  }catch(e){
+    try{ const c = JSON.parse(localStorage.getItem("orcidCache")||"null"); if(c && c.w && c.w.length){ works = c.w; orcidCached = c.t; } }catch(e2){}
+    if(!works) orcidFailed = true; }
   renderWorks(); renderStatus(); renderRecent();
 }
 function renderWorks(){
@@ -1945,12 +1976,14 @@ function renderWorks(){
 function renderStatus(){
   const s = $("#orcidStatus"); if(!s) return;
   if(orcidFailed) s.innerHTML = T[lang].err + `<a href="https://orcid.org/${ORCID}">ORCID</a>.`;
+  else if(works && orcidCached) s.textContent = T[lang].cached.replace("{n}", works.length).replace("{d}", new Date(orcidCached).toLocaleDateString(lang));
   else if(works) s.textContent = T[lang].n.replace("{n}", works.length);
   else s.textContent = T[lang].loading;
 }
 function renderRecent(){
   const list = works ? works.slice(0,5).map(w=>({y:w.year,t:w.title,d:w.doi}))
                      : SELECTED.slice(0,5).map(p=>({y:p.y,t:p.html.match(/class="ti">(.*?)<\/span>/)?.[1].replace(/<[^>]+>/g,"")||"",d:p.doi}));
+  const fb = $("#recentFb"); if(fb){ fb.textContent = orcidFailed ? T[lang].fb : ""; fb.hidden = !orcidFailed; }
   $("#recentPubs").innerHTML = list.map(p=>`<li>${p.d?`<a href="https://doi.org/${esc(p.d)}">${esc(p.t)}</a>`:esc(p.t)} <span class="yr">(${p.y})</span></li>`).join("");
 }
 

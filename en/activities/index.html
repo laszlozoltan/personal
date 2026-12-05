@@ -49,6 +49,13 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.75 Merriweather,Georgia,serif}
 a{color:var(--link)} a:hover{color:var(--link-hover)}
+nav.menu li.esc > ul{display:none!important}
+#diary section > h3{color:var(--ink)!important}
+.diary-tools button{color:var(--ink)!important}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+nav.menu :focus-visible{outline:2px solid #f2c94c;outline-offset:-2px}
+.seo-links{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%;font-size:13px}
+.seo-links a{color:var(--muted)}
 .skip{position:absolute;left:-999px} .skip:focus{left:16px;top:8px;background:var(--box);padding:6px 10px;z-index:99}
 .site{max-width:1040px;margin:32px auto;background:var(--box);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 @media (max-width:1072px){.site{margin:0}}
@@ -93,6 +100,7 @@ nav.menu > ul > li.blog-tab > a{min-width:96px;justify-content:center;text-align
 nav.menu > ul > li.blog-tab:hover > a, nav.menu > ul > li.blog-tab:focus-within > a, nav.menu > ul > li.blog-tab > a.cur{background:#f2c94c;color:#2b2b2b}
 nav.menu ul ul li.mk > a{border-left:4px solid var(--mk);padding-left:12px;font-weight:600}
 nav.menu ul ul li.mk.sub2 > a{padding-left:40px}
+nav.menu ul ul li.mk.sub > a{padding-left:28px}
 nav.menu ul ul li.mk > a:hover{background:var(--mk);color:#fff}
 nav.menu li.rfl{--mk:#c2185b} nav.menu li.rgr{--mk:#7b1fa2} nav.menu li.wex{--mk:#d35400} nav.menu li.bee{--mk:#2e7d32}
 nav.menu ul ul li.sep{border-top:1px solid var(--line);margin:4px 0}
@@ -201,6 +209,10 @@ h3.mk-h{border-left:5px solid var(--mk);padding-left:10px}
 .tm-card .tm-ini{display:grid;place-items:center;background:var(--page);color:var(--muted);font:700 22px "Open Sans",sans-serif;border:1px solid var(--line)}
 .tm-card b{display:block;font:700 16px "Open Sans",sans-serif}
 .tm-card span{display:block;font-size:14px;color:var(--muted)}
+.tm-card .tm-topic{color:var(--ink);font-size:13.5px;line-height:1.45;margin-top:3px}
+.tm-card{align-items:flex-start}
+.tm-ext{margin:8px 0 6px;padding-left:20px} .tm-ext li{margin:4px 0}
+.tm-card .tm-orcid{display:inline-block;margin-top:3px;font:12px "Open Sans",sans-serif}
 .out-card{display:block;border:1px solid var(--line);border-left:5px solid var(--mk);padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--box)}
 .out-card:hover{border-color:var(--mk);color:var(--ink)}
 .out-card b{display:block;font:700 17px "Open Sans",sans-serif;margin-bottom:4px}
@@ -272,7 +284,8 @@ h3.mk-h{border-left:5px solid var(--mk);padding-left:10px}
   nav.menu li.sub a{padding-left:44px;font-size:14px}
   nav.menu li.sub2 > a{padding-left:56px;font-size:14px} nav.menu li.sub3 a{padding-left:76px;font-size:13.5px}
   nav.menu ul ul a:hover{background:transparent;color:#fff}
-  nav.menu ul ul li.mk:not(.sub2) > a{padding-left:24px;border-left-width:4px}
+  nav.menu ul ul li.mk:not(.sub2):not(.sub) > a{padding-left:24px;border-left-width:4px}
+  nav.menu ul ul li.mk.sub > a{padding-left:40px;border-left-width:4px}
   nav.menu ul ul li.mk.sub2 > a{padding-left:52px}
   .burger{display:block;width:100%;text-align:left;background:none;border:0;color:var(--nav-ink);font:inherit;padding:12px 16px;cursor:pointer}
 }
@@ -328,7 +341,7 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
 </style>
 </head>
 <body>
-<a class="skip" href="#content" data-t="skip">Tovább a tartalomra</a>
+<a class="skip" href="#content" data-t="skip">Skip to content</a>
 
 <div class="site">
   <header class="masthead">
@@ -336,8 +349,8 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
       <a class="logo" href="#home" tabindex="-1" aria-hidden="true"><img src="images/logo-160.png" width="84" height="84" alt=""></a>
       <div>
         <h1><a href="#home"><span class="w1">Wasp</span><span class="w2">Bee</span><span class="w3">Scapes</span></a></h1>
-        <p class="tag" data-t="site_tag">Magányos darazsak és méhek ökológiája</p>
-        <p class="who" data-t="site_who">László Zoltán · Babeș-Bolyai Tudományegyetem</p>
+        <p class="tag" data-t="site_tag">Ecology of solitary wasps and bees</p>
+        <p class="who" data-t="site_who">László Zoltán · Babeș-Bolyai University</p>
       </div>
     </div>
     <div class="langs" role="group" aria-label="Language">
@@ -347,53 +360,49 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
 
   <a href="#home" class="banner"><img src="images/header.jpg" alt="Diplolepis rosae (bedeguar) gall on wild rose" width="1500" height="204"></a>
   <nav class="menu" id="menu" aria-label="Menu">
-    <button class="burger" aria-expanded="false" data-t="menu">☰ Menü</button>
+    <button class="burger" aria-expanded="false" data-t="menu">☰ Menu</button>
     <ul>
-      <li><a href="#home" data-t="m_home">Főoldal</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="almenü"></button>
+      <li><a href="#home" data-t="m_home">Home</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="submenu"></button>
         <ul>
-          <li><a href="#home" data-t="m_home">Főoldal</a></li>
-          <li><a href="#cv" data-t="m_cv">Önéletrajz</a></li>
-          <li><a href="#team" data-t="m_team">Kutatócsoport</a></li>
-          <li><a href="#highlights" data-t="m_high">Eredmények</a></li>
+          <li><a href="#home" data-t="m_home">Home</a></li>
+          <li><a href="#cv" data-t="m_cv">CV</a></li>
+          <li><a href="#team" data-t="m_team">Team</a></li>
+          <li><a href="#highlights" data-t="m_high">Research Highlights</a></li>
         </ul>
       </li>
-      <li><a href="#publications" data-t="m_pubs">Közlemények</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="almenü"></button>
+      <li><a href="#publications" data-t="m_pubs">Publications</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="submenu"></button>
         <ul>
-          <li><a href="#publications" data-t="m_pubs">Közlemények</a></li>
-          <li><a href="#activities" data-t="m_popsci">Projektek és konferenciák</a></li>
+          <li><a href="#publications" data-t="m_pubs">Publications</a></li>
+          <li><a href="#activities" data-t="m_popsci">Projects and conferences</a></li>
         </ul>
       </li>
-      <li><a href="#research" data-t="m_research">Kutatás</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="almenü"></button>
+      <li><a href="#research" data-t="m_research">Research</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="submenu"></button>
         <ul>
-          <li><a href="#research" data-t="m_topics">Kutatási témák</a></li>
-          <li class="sub"><a href="#rozsagubacsok" data-t="tp1">Rózsagubacsok</a></li>
+          <li><a href="#research" data-t="m_topics">Research topics</a></li>
+          <li class="sub"><a href="#rozsagubacsok" data-t="tp1">Rose galls</a></li>
           <li class="sub2 mk rfl"><a href="#rosefarmlab" data-t="m_rfl">RoseFarm Lab</a></li>
           <li class="sub2 mk rgr"><a href="#rambling" data-t="m_rgr">RoseGall Rambling</a></li>
-          <li class="sub3"><a href="#rambling-siberia" data-t="rg_sib">Szibéria-expedíció</a></li>
-          <li class="sub3"><a href="#rambling-china" data-t="rg_chn">Kínai látogatás</a></li>
-          <li class="sub3"><a href="#rambling-georgia" data-t="rg_geo">Grúziai látogatás</a></li>
-          <li class="sub3"><a href="#rambling-turkey" data-t="rg_tur">Törökországi látogatás</a></li>
-          <li class="sub3"><a href="#rambling-kazakhstan" data-t="rg_kaz">Kazahsztáni látogatás</a></li>
-          <li class="sub"><a href="#akacmagdarazsak" data-t="tp2">Akácmagdarazsak</a></li>
-          <li class="sub"><a href="#szitakotok" data-t="tp5">Szitakötők</a></li>
+          <li class="sub"><a href="#akacmagdarazsak" data-t="tp2">Black locust seed wasps</a></li>
+          <li class="sub"><a href="#szitakotok" data-t="tp5">Dragonflies and damselflies</a></li>
+          <li class="sub mk bee"><a href="#beehost" data-t="m_bee">BeeHost</a></li>
         </ul>
       </li>
-      <li><a href="#teaching" data-t="m_teaching">Oktatás</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="almenü"></button>
+      <li><a href="#teaching" data-t="m_teaching">Teaching</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="submenu"></button>
         <ul>
-          <li><a href="#teaching" data-t="m_courses">Oktatott tantárgyak</a></li>
-          <li><a href="#students" data-t="m_students">Hallgatóknak</a></li>
+          <li><a href="#teaching" data-t="m_courses">Courses</a></li>
+          <li><a href="#students" data-t="m_students">For students</a></li>
         </ul>
       </li>
-      <li><a href="#outreach" data-t="m_outreach">Népszerűsítés</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="almenü"></button>
+      <li><a href="#outreach" data-t="m_outreach">Outreach</a><button type="button" class="sub-tg" aria-expanded="false" aria-label="submenu"></button>
         <ul>
-          <li><a href="#outreach" data-t="m_overview">Áttekintés</a></li>
+          <li><a href="#outreach" data-t="m_overview">Overview</a></li>
           <li class="mk wex"><a href="#waspexpos" data-t="m_wex">Wasp Expos</a></li>
           <li class="mk bee"><a href="#beehost" data-t="m_bee">BeeHost</a></li>
-          <li><a href="#popsci" data-t="m_pop">Népszerűsítő cikkek</a></li>
+          <li><a href="#popsci" data-t="m_pop">Popular science articles</a></li>
         </ul>
       </li>
       <li class="blog-tab"><a href="#blog" data-t="m_blog">Blog</a></li>
-      <li><a href="#contact" data-t="m_contact">Kapcsolat</a></li>
+      <li><a href="#contact" data-t="m_contact">Contact</a></li>
     </ul>
   </nav>
 
@@ -404,29 +413,30 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
 <h3>Conference participations <span class="note" style="font-weight:400">(43)</span></h3>
 <p class="note">* presenting author. Titles are given in the language of the presentation.</p>
 <h4 class="yr-h">2025</h4><ul class="pubs act"><li>Mátis A, Veres R, Kassay M, Withiak SM, László Z<sup>*</sup>: <span class="ti">Distribution and prevalence of Diplolepis (Hymenoptera: Diplolepididae) induced galls on wild roses in Romania: insights from a four-year survey</span> <span class="role">oral</span><br><span class="jr">#HYMATHON2025 virtual symposium – International Society of Hymenopterists · 4–5 December 2025 · <b>online</b> · co-chair of Session 4, member of the organising committee</span></li></ul><h4 class="yr-h">2024</h4><ul class="pubs act"><li>Zhang M, Sinclair F, Tang CT, Reiss A, Shorthouse J, László Z, Sun M, Stone G: <span class="ti">Modelling ecological links of rose gall wasps (Hymenoptera: Diplolepididae) using phylogenomic data</span> <span class="role">symposium talk</span><br><span class="jr">ICE2024 – XXVII International Congress of Entomology, symposium [7-8] Ecology, evolution and biodiversity of gall-inducing insects · 27 August 2024 · <b>Kyoto, Japan</b></span></li></ul><h4 class="yr-h">2022</h4><ul class="pubs act"><li>László Z<sup>*</sup>, Dénes AL, Szabó E: <span class="ti">Diplolepis species (Cynipidae) found in Siberia, Kazakhstan and the Caucasus region</span> <span class="role">oral</span><br><span class="jr">XXVI International Congress of Entomology · 17–22 July 2022 · <b>Helsinki, Finland</b></span></li><li>Zhu Q<sup>*</sup>, Dénes AL, Szabó E, Wang Y, László Z: <span class="ti">The parasitoid community of Diplolepis abei Pujade-Villar &amp; Wang, 2020</span> <span class="role">oral</span><br><span class="jr">XXVI International Congress of Entomology · 17–22 July 2022 · <b>Helsinki, Finland</b></span></li><li>Veres R<sup>*</sup>, László Z: <span class="ti">Co-occurrence models for global distribution of Robin's pincushion (Diplolepis rosae) based on citizen science and open-source environmental data</span> <span class="role">oral</span><br><span class="jr">XXVI International Congress of Entomology · 17–22 July 2022 · <b>Helsinki, Finland</b></span></li><li>Balint M<sup>*</sup>, Mátis A, Szabó E, Denas AL, Schardt L, Veres R, László Z: <span class="ti">Two high-quality de novo genomes of the gall inducing Diplolepis rosae and D. eglanteriae (Hymenoptera: Cynipidae)</span> <span class="role">oral</span><br><span class="jr">XXVI International Congress of Entomology · 17–22 July 2022 · <b>Helsinki, Finland</b></span></li><li>Zhang YM<sup>*</sup>, Lucky A, Looney C, Shorthouse J, Buffington M, Ide T, László Z: <span class="ti">Where the wild rose galls grow: the phylogenomics and biogeographic history of Diplolepis (Hymenoptera: Cynipidae)</span> <span class="role">oral</span><br><span class="jr">XXVI International Congress of Entomology · 17–22 July 2022 · <b>Helsinki, Finland</b></span></li><li>László Z<sup>*</sup>: <span class="ti">Morphometry of Western Palearctic rose gall inducers – a first look</span> <span class="role">oral</span><br><span class="jr">#Hymathon2022 virtual symposium – International Society of Hymenopterists, Europe, Middle East and Africa Session · 31 March – 1 April 2022 · <b>online</b></span></li></ul><h4 class="yr-h">2021</h4><ul class="pubs act"><li>László Z<sup>*</sup>, Looney C, Shorthouse J: <span class="ti">Diplolepis rosae is more successful in North America than in Europe because of enemy release</span> <span class="role">oral</span><br><span class="jr">#Hymathon2021 virtual symposium – International Society of Hymenopterists, Americas Session · 6–7 May 2021 · <b>online</b></span></li></ul><h4 class="yr-h">2020</h4><ul class="pubs act"><li>Zhang YM<sup>*</sup>, Buffington M, László Z, Looney C, Shorthouse J, Ide T, Lucky A: <span class="ti">UCE data reveal multiple origins of rose gallers in North America: Global phylogeny of Diplolepis (Hymenoptera: Cynipidae)</span> <span class="role">oral</span><br><span class="jr">“Entomology for All”, Entomology Virtual Annual Meeting, Entomological Society of America · 11–25 November 2020 · <b>online</b></span></li><li>Nagy HB, László Z<sup>*</sup>, Dénes AL, Dénes A, Antal O, Tóthmérész B: <span class="ti">A combined measure of specialization and phylogenetic diversity with an Odonata case study</span> <span class="role">speed talk</span><br><span class="jr">vISEC2020 – virtual International Statistical Ecology Conference, University of New South Wales · 22–26 June 2020 · <b>Sydney, Australia (online)</b></span></li></ul><h4 class="yr-h">2019</h4><ul class="pubs act"><li>László Z, Dénes AL, Szabó E: <span class="ti">Diplolepis species (Cynipidae) found in Siberia (Виды рода Diplolepis (Cynipidae) найденные в Сибири)</span> <span class="role">poster</span><br><span class="jr">IV. Eurasian Symposium on Hymenoptera, Federal Scientific Center of the East Asia Terrestrial Biodiversity, FEB RAS · 9–15 September 2019 · <b>Vladivostok, Russia</b></span></li></ul><h4 class="yr-h">2018</h4><ul class="pubs act"><li>László Z<sup>*</sup>, Prázsmári H, Dénes AL: <span class="ti">Species richness and the enemy hypothesis: correlates of gall morphology with parasitoid attack rates in multi- and unilocular Diplolepis galls</span> <span class="role">oral</span><br><span class="jr">7th International Symposium on Cecidology · 3–8 March 2018 · <b>Huisun Experimental Forest, Nantou County, Taiwan</b></span></li><li>Prázsmári H, László Z<sup>*</sup>, Rákosy L: <span class="ti">Rose gall communities in Transylvanian (Romania) managed grasslands: factors influencing gall abundance and parasitoid diversity</span> <span class="role">poster</span><br><span class="jr">7th International Symposium on Cecidology · 3–8 March 2018 · <b>Huisun Experimental Forest, Nantou County, Taiwan</b></span></li></ul><h4 class="yr-h">2017</h4><ul class="pubs act"><li>Lakatos TK<sup>*</sup>, László Z, Tóthmérész B: <span class="ti">The effect of local and landscape level characteristics on the seed predator-parasitoid system of black locust in East-Central Europe</span> <span class="role">oral</span><br><span class="jr">US-IALE 2017 Annual Meeting · 9–13 April 2017 · <b>Baltimore, Maryland, USA</b></span></li></ul><h4 class="yr-h">2016</h4><ul class="pubs act"><li>László Z<sup>*</sup>, Prázsmári H, Rákosy L: <span class="ti">Repeated clear-cuts in encroached shrublands affects herbivore colonisation and reveals niche segregation</span> <span class="role">oral</span><br><span class="jr">British Ecological Society Annual Meeting 2016 · 11–14 December 2016 · <b>Liverpool, UK</b></span></li><li>László Z<sup>*</sup>, Prázsmári H, Kelemen TI, Sólyom K, Tóthmérész B: <span class="ti">Appearance of a new species increases community stability</span> <span class="role">oral</span><br><span class="jr">25th International Congress of Entomology · 25–30 September 2016 · <b>Orlando, Florida, USA</b></span></li><li>László Z<sup>*</sup>, Dénes AL, Király L, Tóthmérész B: <span class="ti">Female biased sex-ratios of a Wolbachia infected parasitoid community: local and landscape effects</span> <span class="role">oral</span><br><span class="jr">46th GfÖ Annual Meeting · 5–9 September 2016 · <b>Marburg, Germany</b></span></li><li>Nagy HB<sup>*</sup>, László Z, Dévai G, Tóthmérész B: <span class="ti">Effect of terrestrial cover types on occurrence of odonates along lowland creeks</span> <span class="role">oral</span><br><span class="jr">46th GfÖ Annual Meeting · 5–9 September 2016 · <b>Marburg, Germany</b></span></li></ul><h4 class="yr-h">2015</h4><ul class="pubs act"><li>László Z<sup>*</sup>, Tóthmérész B: <span class="ti">Female biased sex-ratios: scale effects reveal the importance of rarity</span> <span class="role">oral</span><br><span class="jr">GfÖ Annual Meeting 2015 · 31 August – 4 September 2015 · <b>Göttingen, Germany</b></span></li><li>Nagy HB<sup>*</sup>, Szállassy N, László Z, Dévai G, Tóthmérész B: <span class="ti">Effect of landscape composition and configuration on morphometric variability in Libellula fulva (Odonata, Libellulidae)</span> <span class="role">oral</span><br><span class="jr">GfÖ Annual Meeting 2015 · 31 August – 4 September 2015 · <b>Göttingen, Germany</b></span></li><li>László Z, Prázsmári H<sup>*</sup>: <span class="ti">Efectul defrişării tufărişurilor de măceş asupra comunităţilor galicole din pajişti mezoxerofile – relatări finale</span> <span class="role">oral</span><br><span class="jr">Al XXV-lea Simpozion Național al Societății Lepidopterologice Române · 25 April 2015 · <b>Cluj-Napoca, Romania</b></span></li></ul><h4 class="yr-h">2014</h4><ul class="pubs act"><li>László Z<sup>*</sup>, Rákosy L, Tóthmérész B: <span class="ti">Habitat networks and parasitoid webs: a landscape scale approach</span> <span class="role">oral</span><br><span class="jr">8th International Congress of Hymenopterists · 20–25 July 2014 · <b>Cusco, Peru</b></span></li></ul><h4 class="yr-h">2013</h4><ul class="pubs act"><li>László Z, Prázsmári H<sup>*</sup>, Tóthmérész B, Rákosy L: <span class="ti">Efectul defrişării tufărişurilor de măceş asupra comunităţilor galicole din pajişti mezoxerofile</span> <span class="role">oral</span><br><span class="jr">Simpozionul SLR 2013 · 20 April 2013 · <b>Cluj-Napoca, Romania</b></span></li></ul><h4 class="yr-h">2012</h4><ul class="pubs act"><li>László Z<sup>*</sup> et al.: <span class="ti">Amilyen a rózsa, annyi a gubacsa: rózsagubacsok (Diplolepis sp.) gazdafüggő fertőzése</span> <span class="role">oral</span><br><span class="jr">XIII. Kolozsvári Biológus Napok · 30–31 March 2012 · <b>Cluj-Napoca, Romania</b></span></li></ul><h4 class="yr-h">2011</h4><ul class="pubs act"><li>Nagy HB<sup>*</sup>, László Z: <span class="ti">Két védett bogárfaj elterjedésének vizsgálata a Túrmenti Természetvédelmi Területen</span> <span class="role">poster</span><br><span class="jr">VII. Magyar Természetvédelmi Biológiai Konferencia · 3–6 November 2011 · <b>Debrecen, Hungary</b></span></li><li>László Z<sup>*</sup>, Tóthmérész B: <span class="ti">Testing the enemy hypothesis: the case rose galls</span> <span class="role">oral</span><br><span class="jr">Annual Zoological Congress of “Grigore Antipa” Museum · 23–25 November 2011 · <b>Bucharest, Romania</b></span></li></ul><h4 class="yr-h">2010</h4><ul class="pubs act"><li>Peleski M<sup>*</sup>, Papp É, László Z: <span class="ti">A Diplolepis mayri gubacsának parazitáltsága a gubacsok és a kamrafalak átmérőjének függvényében: előzetes eredmények / Preliminary results in the study of the parasitization of Diplolepis mayri galls in the function of gall and gall chamber wall diameter</span> <span class="role">oral</span><br><span class="jr">XI. Kolozsvári Biológus Napok / 11th Biology Days · 3–4 April 2010 · <b>Cluj-Napoca, Romania</b></span></li></ul><h4 class="yr-h">2009</h4><ul class="pubs act"><li>Sólyom K<sup>*</sup>, László Z: <span class="ti">Előzetes tanulmány a Diplolepis rosae gubacsainak madarak általi predációjáról / Preliminary research on the bird predation on Diplolepis rosae galls</span> <span class="role">oral</span><br><span class="jr">X. Kolozsvári Biológus Napok / Xth Biology Days · 3–4 April 2009 · <b>Cluj-Napoca, Romania</b></span></li></ul><h4 class="yr-h">2007</h4><ul class="pubs act"><li>Nagy HB<sup>*</sup>, Kövér Sz, Peregovits L, Szállassy N, László Z: <span class="ti">The impact of population size on behaviour of males of Libellula fulva (Odonata: Libellulidae)</span> <span class="role">oral</span><br><span class="jr">8th Behavioral Ecology Meeting · 8–11 November 2007 · <b>Cluj-Napoca, Romania</b></span></li><li>Nagy HB<sup>*</sup>, Varga Z, László Z, Szállassy N, Dévai G: <span class="ti">Impact of different population size on male behaviour in Libellula fulva (Odonata: Libellulidae)</span> <span class="role">poster</span><br><span class="jr">30th Congress of the International Association of Theoretical and Applied Limnology · 12–18 August 2007 · <b>Montreal, Canada</b></span></li></ul><h4 class="yr-h">2006</h4><ul class="pubs act"><li>László Z<sup>*</sup>, Tóthmérész B: <span class="ti">Optimal clutch size of the gall wasp Diplolepis rosae (Hymenoptera: Cynipidae)</span> <span class="role">poster</span><br><span class="jr">1st European Congress of Conservation Biology – “Diversity for Europe” · 22–26 August 2006 · <b>Eger, Hungary</b></span></li><li>László Z<sup>*</sup>, Tóthmérész B: <span class="ti">Gazdanövények térbeli mintázatának hatása a rózsagubacsdarázs parazitáltságára</span> <span class="role">oral</span><br><span class="jr">7. Magyar Ökológus Kongresszus – Ökológia: XXI. század értékőrző tudománya (ELTE TTK Biológiai Intézet) · 4–6 September 2006 · <b>Budapest, Hungary</b></span></li></ul><h4 class="yr-h">2005</h4><ul class="pubs act"><li>Nagy HB<sup>*</sup>, László Z, Szállassy N, Székely A, Dévai Gy: <span class="ti">Site fidelity, mating success and reproductive strategies in males of Libellula fulva (Odonata, Libellulidae)</span> <span class="role">poster</span><br><span class="jr">4th WDA International Symposium of Odonatology · 25–31 July 2005 · <b>Pontevedra, Spain</b></span></li><li>Nagy HB<sup>*</sup>, Tóth G, László Z, Székely A, Dévai Gy: <span class="ti">Populációbiológiai jellemzők összehasonlítása a mocsári szitakötő (Libellula fulva, Odonata: Libellulidae) két állományánál</span> <span class="role">oral</span><br><span class="jr">XLVII. Hidrobiológus Napok · 5–7 October 2005 · <b>Tihany, Hungary</b></span></li><li>László Z<sup>*</sup>, Tóthmérész B: <span class="ti">Rózsabokrok (Rosa spp.) térbeli eloszlásának hatása a Diplolepis rosae L. általi parazitáltságra száraz gyepeken</span> <span class="role">poster</span><br><span class="jr">III. MTBK – „Az élőhelyek védelmében” · 3–6 November 2005 · <b>Eger, Hungary</b></span></li><li>László Z<sup>*</sup>, Tóthmérész B: <span class="ti">A nagyobb gubacsméret, mint negatív tényező?</span> <span class="role">oral</span><br><span class="jr">VII. Magyar Biometriai és Biomatematikai Konferencia (Budapesti Corvinus Egyetem) · 5–6 July 2005 · <b>Budapest, Hungary</b></span></li></ul><h4 class="yr-h">2004</h4><ul class="pubs act"><li>László Z<sup>*</sup>, Tóthmérész B: <span class="ti">Az albérlő hatása a Diplolepis rosae gubacsának közösségére</span> <span class="role">oral</span><br><span class="jr">Szegedi Ökológiai Napok (SZTE Ökológiai Tanszék) · 25–26 November 2004 · <b>Szeged, Hungary</b></span></li><li>László Z<sup>*</sup>, Tóthmérész B: <span class="ti">Gubacsméret-hipotézisek és albérlőhatás Diplolepis gubacsokban</span> <span class="role">oral</span><br><span class="jr">„Paraziták és más patogének evolúciója és ökológiája” – MÖTE, Magyar Parazitológusok Társasága és MTA Zoológiai Bizottság előadóülése · 22 November 2004 · <b>Budapest, Hungary</b></span></li><li>Nagy B<sup>*</sup>, Székely A, Szállassy N, László Z, Dévai Gy: <span class="ti">A kondíció hatása a stressztűrésre a mocsári szitakötő (Libellula fulva Müller, 1764) hímjeinél</span> <span class="role">oral</span><br><span class="jr">XLVI. Hidrobiológus Napok · 6–8 October 2004 · <b>Tihany, Hungary</b></span></li></ul><h4 class="yr-h">2003</h4><ul class="pubs act"><li>László Z<sup>*</sup>: <span class="ti">Xilofág bogarakban élősködő sugaras fémfürkészek (Chalc., Pteromalidae) a Kárpát-medencéből és egy morfometriai esettanulmány</span> <span class="role">oral</span><br><span class="jr">Erdélyi Múzeum-Egyesület Természettudományi és Matematikai Szakosztályának 2003. évi Tudományos Ülésszaka · 26 October 2003 · <b>Cluj-Napoca, Romania</b></span></li><li>László Z<sup>*</sup>, Melika G, Popescu O: <span class="ti">Cynipidae gubacsokban fejlődő Eupelmus Dalman 1820 fajok 28S rDNS szekvenciájának resztrikciós enzimes emésztése és morfometriai vizsgálata</span> <span class="role">oral</span><br><span class="jr">Romániai Doktoranduszok Szövetségének Konferenciája · 11–12 April 2003 · <b>Cluj-Napoca, Romania</b></span></li></ul><h4 class="yr-h">2002</h4><ul class="pubs act"><li>László Z<sup>*</sup>: <span class="ti">A rózsagubacsdarázs (Diplolepis rosae L.) gubacsából ki nem repülő egyedek és a közösségen belüli interspecifikus kapcsolatok (Hym., Cynipoidea, Chalcidoidea)</span> <span class="role">oral</span><br><span class="jr">Erdélyi Múzeum-Egyesület Természettudományi és Matematikai Szakosztályának 2002. évi Tudományos Ülésszaka · 26 October 2002 · <b>Târgu Mureș, Romania</b></span></li></ul>
-<div id="actOrcid"></div></main>
+<div id="actOrcid"><h3>Further items on ORCID</h3><h4 class="yr-h">Projects I took part in</h4><ul class="pubs act"><li><b>2010–2012</b> · <span class="ti">Rose gall spatial distribution</span> <span class="jr">CNCSIS</span></li><li><b>2013–2016</b> · <span class="ti">Dynamics and landscape ecology of rose galls</span> <span class="jr">UEFISCDI</span></li><li><b>2011–2012</b> · <span class="ti">Participatory planning of conservation management of the River Tur protected areas (ROSCI 0241 Râul Tur, ROSPA 0068 Lunca Inferioară a Turului şi Rezervaţia Naturală Râul Tur)</span> <span class="jr">POS Mediu (Priority Axes 4. Project financed by the European Regional Development Fund)</span></li><li><b>2015–2016</b> · <span class="ti">Hotels for insects – an economic and ecological method for sustainable agriculture</span> <span class="jr">NGO Fund in Romania – Sustainable Development</span></li></ul></div></main>
 
     <aside>
       <div class="widget">
-        <h4 data-t="w_search">Keresés a közleményekben</h4>
-        <input type="search" id="sideSearch" data-tp="search_ph" placeholder="Keresés…">
+        <h4 data-t="w_search">Search publications</h4>
+        <input type="search" id="sideSearch" data-tp="search_ph" placeholder="Search…">
       </div>
       <div class="widget">
-        <h4 data-t="w_recent">Legutóbbi közlemények</h4>
+        <h4 data-t="w_recent">Recent publications</h4>
         <ul id="recentPubs"></ul>
+        <p class="note" id="recentFb" hidden></p>
       </div>
       <div class="widget">
-        <h4 data-t="w_topics">Kutatási témák</h4>
+        <h4 data-t="w_topics">Research topics</h4>
         <ul>
-          <li><a href="#rozsagubacsok" data-t="tp1">Rózsagubacsok</a></li>
-          <li><a href="#akacmagdarazsak" data-t="tp2">Akácmagdarazsak</a></li>
-          <li><a href="#research" data-t="tp3">Magányos méhek</a></li>
-          <li><a href="#research" data-t="tp4">Fémfürkészek és tájhasználat</a></li>
-          <li><a href="#szitakotok" data-t="tp5">Szitakötők</a></li>
+          <li><a href="#rozsagubacsok" data-t="tp1">Rose galls</a></li>
+          <li><a href="#akacmagdarazsak" data-t="tp2">Black locust seed wasps</a></li>
+          <li><a href="#research" data-t="tp3">Solitary bees</a></li>
+          <li><a href="#research" data-t="tp4">Chalcids and land use</a></li>
+          <li><a href="#szitakotok" data-t="tp5">Dragonflies and damselflies</a></li>
         </ul>
       </div>
       <div class="widget">
-        <h4 data-t="w_links">Linkek</h4>
+        <h4 data-t="w_links">Links</h4>
         <ul>
           <li><a href="https://orcid.org/0000-0001-5064-4785">ORCID</a></li>
           <li><a href="https://www.ubbcluj.ro">Babeș-Bolyai</a></li>
@@ -438,7 +448,7 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
 
   <footer>
     <span>© <span id="yr"></span> László Zoltán</span>
-    <span data-t="foot">A közleménylista az ORCID-ból frissül.</span>
+    <span data-t="foot">Publication list updates from ORCID.</span><nav class="seo-links" aria-label="Site map"><a href="en/">Home</a><a href="en/publications/">Publications</a><a href="en/research/">Research</a><a href="en/team/">Team</a><a href="en/highlights/">Research Highlights</a><a href="en/teaching/">Teaching</a><a href="en/students/">For students</a><a href="en/outreach/">Outreach</a><a href="en/blog/">Blog</a><a href="en/contact/">Contact</a></nav>
   </footer>
 </div>
 
@@ -449,7 +459,7 @@ footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",
 /* ---------- confirmed publications (static) ---------- */
 const SELECTED = [
  {y:2024,html:'<span class="me">László Z.</span>, Looney C., Prázsmári H., Poor E., Shorthouse J.D. <span class="ti">The cynipid gall wasp <i>Diplolepis rosae</i> is more successful in North America than in Europe because of enemy release.</span> <span class="jr">Insect Conservation and Diversity</span> 17(5): 800–810.',doi:'10.1111/icad.12745'},
- {y:2024,html:'<span class="me">László Z.</span>, Szilágyi B., Macalik B., Biró M., Iordache C.T., Nicula M., Podar D. <span class="ti">Successful gall induction on wild roses by gall wasps under lab conditions.</span> <span class="jr">Ecological Entomology</span>.',doi:'10.1111/een.13366'},
+ {y:2024,html:'<span class="me">László Z.</span>, Szilágyi B., Macalik B., Biró M., Iordache C.-T., Nicula M., Podar D. <span class="ti">Successful gall induction on wild roses by gall wasps under lab conditions.</span> <span class="jr">Ecological Entomology</span> 49(6): 979–982.',doi:'10.1111/een.13366'},
  {y:2021,html:'<span class="me">László Z.</span>, Lakatos K.T., Dénes A.-L. <span class="ti">A new species of <i>Mesopolobus</i> (Hymenoptera, Pteromalidae) from black locust crops.</span> <span class="jr">European Journal of Taxonomy</span> 740: 118–137.',doi:'10.5852/ejt.2021.740.1285'},
  {y:2020,html:'Pujade-Villar J., Wang Y., Zhang W., Mata-Casanova N., Lobato-Vila I., Dénes A.-L., <span class="me">László Z.</span> <span class="ti">A new <i>Diplolepis</i> Geoffroy (Hymenoptera, Cynipidae, Diplolepidini) species from China: a rare example of a rose gall-inducer of economic significance.</span> <span class="jr">ZooKeys</span> 904: 131–146.',doi:'10.3897/zookeys.904.46547'},
  {y:2019,html:'Nagy H.B., <span class="me">László Z.</span>, Szabó F., Szőcs L., Dévai G., Tóthmérész B. <span class="ti">Landscape-scale terrestrial factors are also vital in shaping Odonata assemblages of watercourses.</span> <span class="jr">Scientific Reports</span> 9: 18196.',doi:'10.1038/s41598-019-54628-7'},
@@ -480,7 +490,7 @@ hu:{
  w_search:"Keresés a közleményekben", search_ph:"Keresés…", w_recent:"Legutóbbi közlemények", w_topics:"Kutatási témák", w_links:"Linkek",
  tp1:"Rózsagubacsok", tp2:"Akácmagdarazsak", tp3:"Magányos méhek", tp4:"Fémfürkészek és tájhasználat", tp5:"Szitakötők",
  foot:"A közleménylista az ORCID-ból frissül.", views:"Az oldal megtekintései: {n}", vis_h:"Látogatók az elmúlt évben", vis_cap:"Havi látogatószám a teljes honlapon · összesen {n} · frissítve: {d}", loading:"Betöltés…", err:"A lista most nem tölthető be – a teljes lista az ORCID-on: ",
- n:"{n} közlemény az ORCID-on.", sel:"Válogatott közlemények", all:"Összes közlemény (ORCID)", filter:"Szűrés cím, folyóirat vagy év szerint…",
+ n:"{n} közlemény az ORCID-on.", cached:"{n} közlemény – mentett ORCID-lista ({d}); az ORCID most nem érhető el.", fb:"Válogatás – az ORCID most nem érhető el.", sel:"Válogatott közlemények", all:"Összes közlemény (ORCID)", filter:"Szűrés cím, folyóirat vagy év szerint…",
  home:`<h2>László Zoltán</h2>${PORTRAIT}
 <p>Kutatásaimban azt vizsgálom, hogyan alakítják az ökológiai kölcsönhatások, az evolúció és a tájhasználat változása a darazsak és méhek sokféleségét.</p>
 <p>Fő modellrendszereim a vadrózsák a rajtuk fejlődő <i>Diplolepis</i>-gubacsdarazsakkal és a gubacsokat támadó parazitoidokkal, valamint a városi méhhotelekben élő magányos méhek és darazsak közösségei. Ezeken keresztül vizsgálom a növény–rovar kölcsönhatásokat, a gazdaspecializációt, a több trofikus szintet átfogó táplálékhálózatokat, a városi ökológiát és a tájhasználat hatásait.</p>
@@ -544,7 +554,7 @@ en:{
  w_search:"Search publications", search_ph:"Search…", w_recent:"Recent publications", w_topics:"Research topics", w_links:"Links",
  tp1:"Rose galls", tp2:"Black locust seed wasps", tp3:"Solitary bees", tp4:"Chalcids and land use", tp5:"Dragonflies and damselflies",
  foot:"Publication list updates from ORCID.", views:"Page views: {n}", vis_h:"Visitors in the past year", vis_cap:"Monthly visitors, whole site · total {n} · updated {d}", loading:"Loading…", err:"Could not load the list right now – full record on ",
- n:"{n} works listed on ORCID.", sel:"Selected publications", all:"All publications (ORCID)", filter:"Filter by title, journal or year…",
+ n:"{n} works listed on ORCID.", cached:"{n} works – saved ORCID list ({d}); ORCID cannot be reached right now.", fb:"Selection – ORCID cannot be reached right now.", sel:"Selected publications", all:"All publications (ORCID)", filter:"Filter by title, journal or year…",
  home:`<h2>Zoltán László</h2>${PORTRAIT}
 <p>My research asks how ecological interactions, evolution and landscape change shape the diversity of wasps and bees.</p>
 <p>My main model systems are wild roses with the <i>Diplolepis</i> gall wasps that develop on them and the parasitoids that attack their galls, and the communities of solitary bees and wasps living in urban bee hotels. These let me study insect–plant interactions, host specialisation, food webs spanning several trophic levels, urban ecology and the effects of land use.</p>
@@ -608,7 +618,7 @@ ro:{
  w_search:"Caută în publicații", search_ph:"Caută…", w_recent:"Publicații recente", w_topics:"Teme de cercetare", w_links:"Linkuri",
  tp1:"Gale de trandafir", tp2:"Viespi ale semințelor de salcâm", tp3:"Albine solitare", tp4:"Calcidoide și utilizarea terenului", tp5:"Odonate",
  foot:"Lista de publicații se actualizează din ORCID.", views:"Vizualizări ale paginii: {n}", vis_h:"Vizitatori în ultimul an", vis_cap:"Vizitatori lunari, întregul site · total {n} · actualizat: {d}", loading:"Se încarcă…", err:"Lista nu poate fi încărcată acum – lista completă pe ",
- n:"{n} lucrări listate pe ORCID.", sel:"Publicații selectate", all:"Toate publicațiile (ORCID)", filter:"Filtrează după titlu, revistă sau an…",
+ n:"{n} lucrări listate pe ORCID.", cached:"{n} lucrări – listă ORCID salvată ({d}); ORCID nu poate fi accesat acum.", fb:"Selecție – ORCID nu poate fi accesat acum.", sel:"Publicații selectate", all:"Toate publicațiile (ORCID)", filter:"Filtrează după titlu, revistă sau an…",
  home:`<h2>László Zoltán</h2>${PORTRAIT}
 <p>Cercetările mele urmăresc modul în care interacțiunile ecologice, evoluția și schimbările de peisaj modelează diversitatea viespilor și albinelor.</p>
 <p>Principalele mele sisteme model sunt trandafirii sălbatici, cu viespile galicole <i>Diplolepis</i> care se dezvoltă pe ei și parazitoizii care le atacă galele, precum și comunitățile de albine și viespi solitare din hotelurile pentru albine din oraș. Prin ele studiez interacțiunile plantă–insectă, specializarea față de gazdă, rețelele trofice care cuprind mai multe niveluri, ecologia urbană și efectele utilizării terenului.</p>
@@ -668,7 +678,7 @@ ro:{
 
 /* ---------- state ---------- */
 const ORCID = "0000-0001-5064-4785";
-let lang = "hu", works = null, orcidFailed = false, orcidStarted = false;
+let lang = "hu", works = null, orcidFailed = false, orcidStarted = false, orcidCached = 0;
 const PAGES = ["home","cv","publications","activities","teaching","rosefarmlab","waspexpos","rambling","rambling-siberia","rambling-china","rambling-kazakhstan","rambling-turkey","rambling-georgia","research","rozsagubacsok","akacmagdarazsak","szitakotok","students","contact","lectures","beehost","outreach","popsci","blog","highlights","team"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1623,6 +1633,13 @@ document.addEventListener("click", e=>{
   else if(e.target.closest("#lb")) lb.classList.remove("on");
 });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") document.getElementById("lb").classList.remove("on"); });
+/* Escape inside the menu closes the open submenu (and the phone menu) and returns focus to its top item */
+document.addEventListener("keydown", e=>{ if(e.key!=="Escape") return;
+  const li = e.target.closest && e.target.closest("nav.menu > ul > li"); const nav = $("#menu");
+  if(li){ li.classList.remove("open"); li.classList.add("esc"); const t=li.querySelector(".sub-tg"); if(t) t.setAttribute("aria-expanded","false"); li.querySelector("a").focus(); }
+  if(nav.classList.contains("open") && e.target.closest && e.target.closest("nav.menu")){ nav.classList.remove("open"); const b=$(".burger"); b.setAttribute("aria-expanded","false"); if(!li) b.focus(); } });
+document.querySelectorAll("nav.menu > ul > li").forEach(li=>{ li.addEventListener("mouseleave",()=>li.classList.remove("esc"));
+  li.addEventListener("focusout",e=>{ if(!li.contains(e.relatedTarget)) li.classList.remove("esc"); }); });
 
 function pubsPage(){
   const t = T[lang];
@@ -1837,12 +1854,12 @@ function visitChart(){
 /* ---------- team page ---------- */
 /* name order: Hungarian on hu/ro pages, given name first on en. photo: put a file name here when there is a picture (images/team/...) */
 const TEAM = [
- {g:"lead", hu:"László Zoltán", en:"Zoltán László", img:"photo.jpg", role:{hu:"csoportvezető, egyetemi docens",en:"group leader, associate professor",ro:"coordonator, conferențiar universitar"}, link:"#cv"},
- {g:"phd", hu:"Veres Róbert", en:"Róbert Veres", img:"images/team/veres-robert.jpg"},
+ {g:"lead", hu:"László Zoltán", en:"Zoltán László", img:"photo.jpg", orcid:"0000-0001-5064-4785", role:{hu:"csoportvezető, egyetemi docens",en:"group leader, associate professor",ro:"coordonator, conferențiar universitar"}, link:"#cv"},
+ {g:"phd", hu:"Veres Róbert", en:"Róbert Veres", orcid:"0000-0001-8032-4328", topic:{hu:"Táplálékhálózatok stabilitása, a <i>Diplolepis rosae</i> globális elterjedése, gubacsdarázs-genomika és bioinformatika.",en:"Food-web stability, the global distribution of <i>Diplolepis rosae</i>, gall wasp genomics and bioinformatics.",ro:"Stabilitatea rețelelor trofice, distribuția globală a <i>Diplolepis rosae</i>, genomica viespilor galicole și bioinformatică."}, img:"images/team/veres-robert.jpg"},
  {g:"phd", hu:"Kassay Mátyás", en:"Mátyás Kassay", img:"images/team/kassay-matyas.jpg"},
- {g:"phd", hu:"Kencse Zsuzsa", en:"Zsuzsa Kencse", img:"images/team/kencse-zsuzsa.jpg"},
- {g:"col", hu:"Dénes Avar-Lehel", en:"Avar-Lehel Dénes", img:"images/team/denes-avar-lehel.jpg", pre:{hu:"dr. ",en:"Dr ",ro:"Dr. "}},
- {g:"col", hu:"Mátis Attila", en:"Attila Mátis", img:"images/team/matis-attila.jpg", role:{hu:"PhD-hallgató",en:"PhD student",ro:"doctorand"}}
+ {g:"phd", hu:"Kencse Zsuzsa", en:"Zsuzsa Kencse", topic:{hu:"Az urbanizáció és az élőhely-zavarás hatása a vadméh-közösségekre: ökológiai monitorozás és közösségi tudomány.",en:"Effects of urbanisation and habitat disturbance on wild bee communities, combining ecological monitoring and citizen science.",ro:"Efectele urbanizării și ale perturbării habitatului asupra comunităților de albine sălbatice: monitorizare ecologică și știință participativă."}, img:"images/team/kencse-zsuzsa.jpg"},
+ {g:"col", hu:"Dénes Avar-Lehel", en:"Avar-Lehel Dénes", orcid:"0000-0001-8753-7190", role:{hu:"tudományos kutató, Babeș-Bolyai Tudományegyetem",en:"researcher, Babeș-Bolyai University",ro:"cercetător științific, Universitatea Babeș-Bolyai"}, topic:{hu:"Rovarok molekuláris taxonómiája, DNS-vonalkódolása és filogeográfiája.",en:"Molecular taxonomy, DNA barcoding and phylogeography of insects.",ro:"Taxonomia moleculară, ADN barcoding și filogeografia insectelor."}, img:"images/team/denes-avar-lehel.jpg", pre:{hu:"dr. ",en:"Dr ",ro:"Dr. "}},
+ {g:"col", hu:"Mátis Attila", en:"Attila Mátis", orcid:"0009-0007-6853-8308", img:"images/team/matis-attila.jpg", role:{hu:"PhD-hallgató",en:"PhD student",ro:"doctorand"}}
 ];
 const TEAM_T = {
  hu:{h:"Kutatócsoport", intro:"A csoport tagjai és állandó együttműködő partnereink.", g:{lead:"Csoportvezető",phd:"Doktoranduszok",col:"Együttműködő kutatók"}, phd:"PhD-hallgató", join:'Szívesen dolgoznál velünk? Nézd meg a <a href="#students">Hallgatóknak</a> szóló oldalt.'},
@@ -1853,8 +1870,19 @@ function teamPage(){ const t=TEAM_T[lang];
     const role = m.role ? m.role[lang] : (m.g==="phd" ? t.phd : "");
     const pic = m.img ? `<img src="${m.img}" alt="${esc(n)}" loading="lazy">` : `<span class="tm-ini" aria-hidden="true">${ini}</span>`;
     const name = m.link ? `<a href="${m.link}">${esc(n)}</a>` : esc(n);
-    return `<div class="tm-card">${pic}<div><b>${name}</b>${role?`<span>${role}</span>`:""}</div></div>`; };
-  return `<h2>${t.h}</h2><p>${t.intro}</p>` + ["lead","phd","col"].map(g=>`<h3>${t.g[g]}</h3><div class="tm-grid">${TEAM.filter(m=>m.g===g).map(card).join("")}</div>`).join("") + `<p class="home-cta">${t.join}</p>`; }
+    const orc = m.orcid ? `<a class="tm-orcid" href="https://orcid.org/${m.orcid}" target="_blank" rel="noopener" aria-label="ORCID: ${esc(n)}">ORCID ${m.orcid}</a>` : "";
+    return `<div class="tm-card">${pic}<div><b>${name}</b>${role?`<span>${role}</span>`:""}${m.topic?`<span class="tm-topic">${m.topic[lang]}</span>`:""}${orc}</div></div>`; };
+  return `<h2>${t.h}</h2><p>${t.intro}</p>` + ["lead","phd","col"].map(g=>`<h3>${t.g[g]}</h3><div class="tm-grid">${TEAM.filter(m=>m.g===g).map(card).join("")}</div>`).join("") + `<h3>${EXT_T[lang]}</h3><ul class="tm-ext">${EXT.map(x=>`<li><b>${x.n}</b> – ${x.inst}, ${x.c[lang]}${x.note?` (${x.note[lang]})`:""}${x.orcid?` · <a href="https://orcid.org/${x.orcid}" target="_blank" rel="noopener">ORCID</a>`:""}</li>`).join("")}</ul>` + `<p class="home-cta">${t.join}</p>`; }
+
+/* international collaborators: plain list, no photos (institution names kept in English) */
+const EXT = [
+ {n:"George Japoshvili", orcid:"0000-0002-9901-4554", inst:"Institute of Entomology, Agricultural University of Georgia, Tbilisi", c:{hu:"Grúzia",en:"Georgia",ro:"Georgia"}},
+ {n:"Chris Looney", orcid:"0000-0003-4523-337X", inst:"Washington State Department of Agriculture, Olympia", c:{hu:"Egyesült Államok",en:"USA",ro:"SUA"}},
+ {n:"Ebru Özdemir Nath", orcid:"0000-0002-0250-9084", inst:"Department of Pharmacognosy & Pharmaceutical Botany, Altınbaş University", c:{hu:"Törökország",en:"Türkiye",ro:"Turcia"}},
+ {n:"Sarah Witiak", orcid:"0000-0002-5666-6309", inst:"Department of Biology, Virginia State University", c:{hu:"Egyesült Államok",en:"USA",ro:"SUA"}, note:{hu:"Fulbright-ösztöndíjas a Babeș-Bolyai Tudományegyetemen, 2025–2026",en:"Fulbright U.S. Scholar at Babeș-Bolyai University, 2025–26",ro:"bursier Fulbright la Universitatea Babeș-Bolyai, 2025–2026"}},
+ {n:"Alibek Ydyrys", orcid:"0000-0002-5561-0856", inst:"Biomedical Research Center, Al-Farabi Kazakh National University, Almaty", c:{hu:"Kazahsztán",en:"Kazakhstan",ro:"Kazahstan"}, note:{hu:"a központ igazgatója",en:"director of the centre",ro:"directorul centrului"}}
+];
+const EXT_T = {hu:"Nemzetközi együttműködő partnerek", en:"International collaborators", ro:"Colaboratori internaționali"};
 
 /* ---------- home page extras: lead, programme cards, selected papers, latest post ---------- */
 const HOME_T = {
@@ -1885,13 +1913,13 @@ async function homeBlog(){ let posts; try{ posts = await blogLoad(); }catch(e){ 
 function route(){
   let p = curRoute();
   if(!PAGES.includes(p) && !lecRoute(p) && !blogRoute(p)) p = "home";
-  document.title = onStatic() ? SSR.title : "WaspBeeScapes – László Zoltán";
+  document.title = onStatic() ? SSR.title : p==="home" ? `WaspBeeScapes – László Zoltán | ${T[lang].site_tag}` : "WaspBeeScapes – László Zoltán";
   const c = $("#content");
   c.innerHTML = p==="home" ? homePage() : p==="team" ? teamPage() : p==="publications" ? pubsPage() : p==="cv" ? cvPage() : p==="rozsagubacsok" ? gallsPage() : p==="szitakotok" ? odoPage() : p==="akacmagdarazsak" ? robPage() : p==="rosefarmlab" ? rflPage() : p==="beehost" ? beePage() : p==="outreach" ? outreachPage() : p==="popsci" ? popsciPage() : p==="blog" ? blogShell() : blogRoute(p) ? blogShell(p) : p==="waspexpos" ? wexPage() : p==="activities" ? actPage() : p==="teaching"||p==="lectures" ? teachPage() : lecRoute(p) ? lecPage(p) : p==="rambling" ? rgrPage() : p.startsWith("rambling-") ? tripPage(p.slice(9)) : T[lang][p];
   let marked = false;          /* a page listed in two groups (e.g. activities) marks only the first */
   document.querySelectorAll("nav.menu > ul > li > a").forEach(a=>{
     const sub = [...a.parentElement.querySelectorAll("a")].map(x=>x.hash.slice(1));
-    const hit = !marked && (sub.includes(p) || (!!lecRoute(p) && sub.includes("teaching")) || (!!blogRoute(p) && sub.includes("blog")));
+    const hit = !marked && (sub.includes(p) || (!!lecRoute(p) && sub.includes("teaching")) || (!!blogRoute(p) && sub.includes("blog")) || (p.startsWith("rambling-") && sub.includes("rambling")));
     a.classList.toggle("cur", hit); if(hit) marked = true;
   });
   if(p==="publications"){
@@ -1936,7 +1964,10 @@ async function loadOrcid(){
       const doi = (g["external-ids"]?.["external-id"]||[]).find(i=>i["external-id-type"]==="doi")?.["external-id-value"];
       return {title:w.title?.title?.value||"", year:+(w["publication-date"]?.year?.value||0), journal:w["journal-title"]?.value||"", doi};
     }).sort((a,b)=>b.year-a.year);
-  }catch(e){ orcidFailed = true; }
+    try{ localStorage.setItem("orcidCache", JSON.stringify({t:Date.now(), w:works})); }catch(e){}
+  }catch(e){
+    try{ const c = JSON.parse(localStorage.getItem("orcidCache")||"null"); if(c && c.w && c.w.length){ works = c.w; orcidCached = c.t; } }catch(e2){}
+    if(!works) orcidFailed = true; }
   renderWorks(); renderStatus(); renderRecent();
 }
 function renderWorks(){
@@ -1948,12 +1979,14 @@ function renderWorks(){
 function renderStatus(){
   const s = $("#orcidStatus"); if(!s) return;
   if(orcidFailed) s.innerHTML = T[lang].err + `<a href="https://orcid.org/${ORCID}">ORCID</a>.`;
+  else if(works && orcidCached) s.textContent = T[lang].cached.replace("{n}", works.length).replace("{d}", new Date(orcidCached).toLocaleDateString(lang));
   else if(works) s.textContent = T[lang].n.replace("{n}", works.length);
   else s.textContent = T[lang].loading;
 }
 function renderRecent(){
   const list = works ? works.slice(0,5).map(w=>({y:w.year,t:w.title,d:w.doi}))
                      : SELECTED.slice(0,5).map(p=>({y:p.y,t:p.html.match(/class="ti">(.*?)<\/span>/)?.[1].replace(/<[^>]+>/g,"")||"",d:p.doi}));
+  const fb = $("#recentFb"); if(fb){ fb.textContent = orcidFailed ? T[lang].fb : ""; fb.hidden = !orcidFailed; }
   $("#recentPubs").innerHTML = list.map(p=>`<li>${p.d?`<a href="https://doi.org/${esc(p.d)}">${esc(p.t)}</a>`:esc(p.t)} <span class="yr">(${p.y})</span></li>`).join("");
 }
 
