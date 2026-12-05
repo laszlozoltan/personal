@@ -1902,13 +1902,19 @@ function teamPage(){ const t=TEAM_T[lang];
   return `<h2>${t.h}</h2><p>${t.intro}</p>` + ["lead","phd","col"].map(g=>`<h3>${t.g[g]}</h3><div class="tm-grid">${TEAM.filter(m=>m.g===g).map(card).join("")}</div>`).join("") + `<h3>${EXT_T[lang]}</h3><ul class="tm-ext">${EXT.map(x=>`<li><b>${x.n}</b> – ${x.inst}, ${x.c[lang]}${x.note?` (${x.note[lang]})`:""}${x.orcid?` · <a href="https://orcid.org/${x.orcid}" target="_blank" rel="noopener">ORCID</a>`:""}</li>`).join("")}</ul>` + sketchesHtml() + `<p class="home-cta">${t.join}</p>`; }
 
 /* ---------- Lab and Field Moments (team page). Add drawings here: f = image path, cap = caption per language ---------- */
-const SKETCHES = [];
+const SKETCHES = [
+ {f:"images/moments/georgia-ma-lz.jpg", t:"images/moments/georgia-ma-lz_t.jpg", cap:{hu:"Grúzia – Mátis Attila és László Zoltán",en:"Georgia – Attila Mátis and Zoltán László",ro:"Georgia – Mátis Attila și László Zoltán"}},
+ {f:"images/moments/romania-sw-ma-km.jpg", t:"images/moments/romania-sw-ma-km_t.jpg", cap:{hu:"Terepen Romániában – Sarah Witiak, Mátis Attila és Kassay Mátyás",en:"Fieldwork in Romania – Sarah Witiak, Attila Mátis and Mátyás Kassay",ro:"Pe teren în România – Sarah Witiak, Mátis Attila și Kassay Mátyás"}},
+ {f:"images/moments/romania2-sw-ma-km.jpg", t:"images/moments/romania2-sw-ma-km_t.jpg", cap:{hu:"Terepen Romániában – Sarah Witiak, Mátis Attila és Kassay Mátyás",en:"Fieldwork in Romania – Sarah Witiak, Attila Mátis and Mátyás Kassay",ro:"Pe teren în România – Sarah Witiak, Mátis Attila și Kassay Mátyás"}},
+ {f:"images/moments/romania3-dal-km.jpg", t:"images/moments/romania3-dal-km_t.jpg", cap:{hu:"Terepen Romániában – Dénes Avar-Lehel és Kassay Mátyás",en:"Fieldwork in Romania – Avar-Lehel Dénes and Mátyás Kassay",ro:"Pe teren în România – Dénes Avar-Lehel și Kassay Mátyás"}},
+ {f:"images/moments/romania4-km-dal-lz.jpg", t:"images/moments/romania4-km-dal-lz_t.jpg", cap:{hu:"Úton – Kassay Mátyás, Dénes Avar-Lehel és László Zoltán",en:"On the road – Mátyás Kassay, Avar-Lehel Dénes and Zoltán László",ro:"Pe drum – Kassay Mátyás, Dénes Avar-Lehel și László Zoltán"}}
+];
 const SKETCH_BY = "";   /* e.g. "Kassay Mátyás" – shown as credit line when set */
 const SK_T = {hu:{h:"Pillanatok a laborból és a terepről", soon:"Az első rajzok hamarosan érkeznek.", by:"Rajzok"},
               en:{h:"Lab and Field Moments", soon:"The first drawings are coming soon.", by:"Drawings"},
               ro:{h:"Momente din laborator și de pe teren", soon:"Primele desene vor apărea în curând.", by:"Desene"}};
 function sketchesHtml(){ const t=SK_T[lang];
-  const body = SKETCHES.length ? `<div class="gal sketches">${SKETCHES.map(x=>{ const c=x.cap?x.cap[lang]:""; return `<figure><a href="${x.f}" data-cap="${esc(c)}"><img src="${x.f}" alt="${esc(c)}" loading="lazy"></a>${c?`<figcaption>${c}</figcaption>`:""}</figure>`; }).join("")}</div>${SKETCH_BY?`<p class="note">${t.by}: ${SKETCH_BY}</p>`:""}`
+  const body = SKETCHES.length ? `<div class="gal sketches">${SKETCHES.map(x=>{ const c=x.cap?x.cap[lang]:""; return `<figure><a href="${x.f}" data-cap="${esc(c)}"><img src="${x.t||x.f}" alt="${esc(c)}" loading="lazy"></a>${c?`<figcaption>${c}</figcaption>`:""}</figure>`; }).join("")}</div>${SKETCH_BY?`<p class="note">${t.by}: ${SKETCH_BY}</p>`:""}`
     : `<p class="note">${t.soon}</p>`;
   return `<h3 id="sketches">${t.h}</h3>${body}`; }
 
