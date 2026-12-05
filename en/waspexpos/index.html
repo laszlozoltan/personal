@@ -721,9 +721,9 @@ const CV = [
  ]},
  {h:{hu:"Kutatási projektek (válogatás)",en:"Research projects (selected)",ro:"Proiecte de cercetare (selecție)"}, rows:[
   {d:"2024 –",
-   hu:"<b>RECOVER</b> – Román Biodiverzitás, Ökoszisztéma-szolgáltatások és Társadalom Kiválósági Központ (PN-IV-PRO-CoEx-2024-1); koordinátor: Bukaresti Egyetem, partner: BBTE",
-   en:"<b>RECOVER</b> – Romanian Centre of Excellence in Biodiversity, Ecosystem Services and Society (PN-IV-PRO-CoEx-2024-1); coordinated by the University of Bucharest, UBB as partner",
-   ro:"<b>RECOVER</b> – Centrul de Excelență în Biodiversitate, Servicii Ecosistemice și Societate (PN-IV-PRO-CoEx-2024-1); coordonator: Universitatea din București, partener: UBB"},
+   hu:"<b>RECOVER</b> – Román Biodiverzitás, Ökoszisztéma-szolgáltatások és Társadalom Kiválósági Központ (PN-IV-PRO-CoEx-2024-1); koordinátor: Bukaresti Egyetem, partner: BBTE; Hartel Tibor csoportjában, <i>II. fokozatú tudományos kutató (CS II)</i>",
+   en:"<b>RECOVER</b> – Romanian Centre of Excellence in Biodiversity, Ecosystem Services and Society (PN-IV-PRO-CoEx-2024-1); coordinated by the University of Bucharest, UBB as partner; in Tibor Hartel’s team, <i>senior researcher (CS II)</i>",
+   ro:"<b>RECOVER</b> – Centrul de Excelență în Biodiversitate, Servicii Ecosistemice și Societate (PN-IV-PRO-CoEx-2024-1); coordonator: Universitatea din București, partener: UBB; în echipa lui Hartel Tibor, <i>cercetător științific gradul II (CS II)</i>"},
   {d:"2026",
    hu:"<b>EUTOPIA MORE</b> (Erasmus+) – a „Integrating Biodiversity Understanding into Higher Education” (3. modul) képzési csomag szerzője",
    en:"<b>EUTOPIA MORE</b> (Erasmus+) – author of the training package “Integrating Biodiversity Understanding into Higher Education” (Module 3)",
@@ -1410,17 +1410,17 @@ hu:{h:"Projektek és konferenciák", coord:"Általam vezetett projektek", part:"
  pop:"Tudománynépszerűsítő cikkek", conf:"Konferencia-részvételek", star:"* előadó / bemutató szerző. Az előadások címe az elhangzás nyelvén szerepel.",
  popnote:"magyar nyelvű", orcid:"További tételek az ORCID-on",
  role:{lead:"projektvezető",coord:"projektkoordinátor",postdoc:"posztdoktori kutató",ento:"entomológus",bio:"biológus",data:"adatelemző",mus:"muzeológus",member:"résztvevő",
-  modauth:"a 3. modul képzési csomagjának szerzője",team:"kutatócsoport-tag",practice:"gyakorlati szakértő",beehome:"entomológiai szakértő (zoológus szakértő)",lendulet:"entomológus és csoportkoordinátor"}},
+  modauth:"a 3. modul képzési csomagjának szerzője",team:"kutatócsoport-tag",practice:"gyakorlati szakértő",beehome:"entomológiai szakértő (zoológus szakértő)",lendulet:"entomológus és csoportkoordinátor", csii:"II. fokozatú tudományos kutató (CS II)"}},
 en:{h:"Projects and conferences", coord:"Projects I coordinated", part:"Projects I took part in",
  pop:"Science popularisation articles", conf:"Conference participations", star:"* presenting author. Titles are given in the language of the presentation.",
  popnote:"in Hungarian", orcid:"Further items on ORCID",
  role:{lead:"project leader",coord:"project coordinator",postdoc:"postdoctoral researcher",ento:"entomologist",bio:"biologist",data:"data analyst",mus:"museologist",member:"participant",
-  modauth:"author of the Module 3 training package",team:"research team member",practice:"practice expert",beehome:"entomology specialist (zoologist expert)",lendulet:"entomologist and group coordinator"}},
+  modauth:"author of the Module 3 training package",team:"research team member",practice:"practice expert",beehome:"entomology specialist (zoologist expert)",lendulet:"entomologist and group coordinator", csii:"senior researcher (CS II)"}},
 ro:{h:"Proiecte și conferințe", coord:"Proiecte coordonate", part:"Proiecte la care am participat",
  pop:"Articole de popularizare a științei", conf:"Participări la conferințe", star:"* autor prezentator. Titlurile sunt redate în limba prezentării.",
  popnote:"în limba maghiară", orcid:"Alte înregistrări pe ORCID",
  role:{lead:"director de proiect",coord:"coordonator de proiect",postdoc:"cercetător postdoctoral",ento:"entomolog",bio:"biolog",data:"analist de date",mus:"muzeograf",member:"participant",
-  modauth:"autor al pachetului de formare pentru Modulul 3",team:"membru al echipei de cercetare",practice:"expert practică",beehome:"specialist în entomologie (expert zoolog)",lendulet:"entomolog și coordonator de grup"}}
+  modauth:"autor al pachetului de formare pentru Modulul 3",team:"membru al echipei de cercetare",practice:"expert practică",beehome:"specialist în entomologie (expert zoolog)",lendulet:"entomolog și coordonator de grup", csii:"cercetător științific gradul II (CS II)"}}
 };
 /* o = language of the original title; t = original title; tr = translations; c = details per language */
 const PROJ_COORD = [
@@ -1435,6 +1435,11 @@ const PROJ_COORD = [
   c:{hu:"PD_413, nr. 114/29.07.2010 · Humán erőforrás – posztdoktori kutatási projektek · 285 262 RON", en:"PD_413, no. 114/29.07.2010 · Human Resources – postdoctoral research projects · 285,262 RON", ro:"PD_413, nr. 114/29.07.2010 · Resurse Umane – Proiecte de cercetare postdoctorală · 285.262 RON"}},
 ];
 const PROJ_PART = [
+ {y:"2026–", r:"csii", o:"en", t:"RECOVER – Romanian Centre of Excellence in Biodiversity, Ecosystem Services and Society",
+  tr:{hu:"RECOVER – Román Biodiverzitás, Ökoszisztéma-szolgáltatások és Társadalom Kiválósági Központ", ro:"RECOVER – Centrul de Excelență în Biodiversitate, Servicii Ecosistemice și Societate"},
+  c:{hu:"PN-IV-PRO-CoEx-2024-1 · koordinátor: Bukaresti Egyetem, partner: Babeș-Bolyai Tudományegyetem · vezető: Hartel Tibor",
+     en:"PN-IV-PRO-CoEx-2024-1 · coordinated by the University of Bucharest, Babeș-Bolyai University as partner · led by Tibor Hartel",
+     ro:"PN-IV-PRO-CoEx-2024-1 · coordonator: Universitatea din București, partener: Universitatea Babeș-Bolyai · condus de Hartel Tibor"}},
  {y:"2026", r:"modauth", o:"en", t:"EUTOPIA MORE – Module 3: “Integrating Biodiversity Understanding into Higher Education”",
   tr:{hu:"EUTOPIA MORE – 3. modul: A biodiverzitás megértésének beépítése a felsőoktatásba", ro:"EUTOPIA MORE – Modulul 3: Integrarea înțelegerii biodiversității în învățământul superior"},
   c:{hu:"Erasmus+", en:"Erasmus+", ro:"Erasmus+"}},
