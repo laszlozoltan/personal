@@ -11,7 +11,7 @@ SITE = sys.argv[1]
 ROOT = "https://laszlozoltan.github.io/personal/"
 LANGS = ["hu", "en", "ro"]
 ROUTES = ["home", "highlights", "team", "research", "rozsagubacsok", "rosefarmlab", "rambling",
-          "rambling-siberia", "rambling-china", "rambling-georgia", "rambling-turkey", "rambling-kazakhstan",
+          "rambling-siberia", "rambling-china", "rambling-georgia", "rambling-turkey", "rambling-kazakhstan", "rambling-canada", "rambling-california",
           "akacmagdarazsak", "szitakotok", "cv", "publications", "activities", "teaching", "students",
           "outreach", "waspexpos", "beehost", "popsci", "blog", "contact"]
 PORT = 8790
