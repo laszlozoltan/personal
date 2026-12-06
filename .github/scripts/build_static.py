@@ -28,7 +28,7 @@ src = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
 # make idempotent: clear previous build output from the source
 src = re.sub(r'<!--seo-->.*?<!--/seo-->', '<!--seo--><!--/seo-->', src, flags=re.S)
 # one page per team member (TEAM entries with g:"phd" or g:"col") – new members are picked up automatically
-ROUTES += ["team-" + i for i in re.findall(r'\{id:"([a-z0-9-]+)", g:"(?:phd|col)"', src)]
+ROUTES += ["team-" + i for i in re.findall(r'\{id:"([a-z0-9-]+)", g:"(?:lead|phd|col)"', src)]
 src = re.sub(r'(<main id="content" tabindex="-1">).*?(</main>)', r'\1\2', src, flags=re.S)
 src = re.sub(r'<nav class="seo-links".*?</nav>\n  </footer>', '\n  </footer>', src, flags=re.S)
 assert '<!--seo--><!--/seo-->' in src and '<main id="content" tabindex="-1"></main>' in src
