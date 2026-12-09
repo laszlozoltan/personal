@@ -1,5 +1,6 @@
 # Once a day: fetch the daily visitor numbers of the last year from GoatCounter
-# and save them to stats/visits.json (drawn as a histogram on the Contact page).
+# and save them to stats/visits.json (drawn as a histogram on the Contact page),
+# plus visitors by country to stats/locations.json (the globe above it).
 # Needs the repository secret GOATCOUNTER_TOKEN (a GoatCounter API key with "Read statistics" permission).
 name: Visit statistics
 
@@ -29,9 +30,23 @@ jobs:
           jq '{updated: (now|todate), days: (.stats | map({key: .day, value: .daily}) | from_entries)}' raw.json > stats/visits.json
           rm raw.json
 
+      - name: Fetch visitors by country from GoatCounter
+        env:
+          GC_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: |
+          start=$(date -u -d '366 days ago' +%Y-%m-%dT00:00:00Z)
+          end=$(date -u +%Y-%m-%dT23:00:00Z)
+          if curl -sSf -H "Authorization: Bearer $GC_TOKEN" -H "Content-Type: application/json" \
+               "https://laszlozoltan.goatcounter.com/api/v0/stats/locations?start=$start&end=$end&limit=100" -o loc.json; then
+            jq '{updated: (now|todate), countries: ([.stats[] | select(.id != null and .id != "") | {key: .id, value: (.count // 0)}] | from_entries)}' loc.json > stats/locations.json
+          else
+            echo "GoatCounter locations request failed; keeping the previous stats/locations.json"
+          fi
+          rm -f loc.json
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats/visits.json
+          git add stats/visits.json stats/locations.json 2>/dev/null || git add stats/visits.json
           git diff --cached --quiet || git commit -m "Update visit statistics" && git push
