@@ -359,6 +359,19 @@ ul.pubs .jr{font-style:italic}
 #content.is-contact{display:flex;flex-direction:column}
 #content.is-contact .visits{margin-top:auto;padding-top:28px}
 #content .visits h3{margin:0 0 6px}
+#content .vis-geo{width:80%;margin:28px 0 0}
+#content.is-contact .vis-geo{margin-top:auto;padding-top:28px}
+#content.is-contact .vis-geo:not([hidden]) + .visits{margin-top:0}
+#content .vis-geo h3{margin:0 0 6px}
+.vis-geo-in{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:22px;align-items:center}
+.vis-geo-box svg{width:100%;height:auto;display:block;touch-action:none;cursor:grab}
+.vis-geo-box svg:active{cursor:grabbing}
+.g-vis{fill:#f28c28;stroke:none}
+.vis-geo-list{list-style:none;margin:0;padding:0;font:13px "Open Sans",sans-serif}
+.vis-geo-list li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid var(--line,#e4e0d8)}
+.vis-geo-list li b{font-weight:600}
+.vis-geo-list li.more{color:var(--muted);border-bottom:0}
+@media (max-width:700px){#content .vis-geo{width:100%}.vis-geo-in{grid-template-columns:1fr}.vis-geo-box{max-width:300px;margin:0 auto}}
 #content .visits svg{width:100%;height:auto;display:block}
 #content .visits .bar{fill:url(#visGrad)} #content .visits .bar.cur{opacity:.6}
 #content .visits text{fill:var(--muted);font:11px "Open Sans",sans-serif}
@@ -525,7 +538,7 @@ hu:{
  m_students:"Hallgatóknak", m_courses:"Oktatott tantárgyak", m_contact:"Kapcsolat", m_lect:"Tananyagok hallgatóknak 🔒",
  w_search:"Keresés a közleményekben", search_ph:"Keresés…", w_recent:"Legutóbbi közlemények", w_topics:"Kutatási témák", w_links:"Linkek",
  tp1:"Rózsagubacsok", tp2:"Akácmagdarazsak", tp3:"Magányos méhek", tp4:"Fémfürkészek és tájhasználat", tp5:"Szitakötők",
- foot:"A közleménylista az ORCID-ból frissül.", views:"Az oldal megtekintései: {n}", vis_h:"Látogatók az elmúlt évben", vis_cap:"Havi látogatószám a teljes honlapon · összesen {n} · frissítve: {d}", loading:"Betöltés…", err:"A lista most nem tölthető be – a teljes lista az ORCID-on: ",
+ foot:"A közleménylista az ORCID-ból frissül.", views:"Az oldal megtekintései: {n}", vis_h:"Látogatók az elmúlt évben", geo_h:"Honnan érkeztek a látogatók?", geo_more:"+ még {n} ország", geo_cap:"Látogatók országonként az elmúlt évben · a földgömb forgatható", vis_cap:"Havi látogatószám a teljes honlapon · összesen {n} · frissítve: {d}", loading:"Betöltés…", err:"A lista most nem tölthető be – a teljes lista az ORCID-on: ",
  n:"{n} közlemény az ORCID-on.", cached:"{n} közlemény – mentett ORCID-lista ({d}); az ORCID most nem érhető el.", fb:"Válogatás – az ORCID most nem érhető el.", sel:"Válogatott közlemények", all:"Összes közlemény (ORCID)", filter:"Szűrés cím, folyóirat vagy év szerint…",
  home:`<h2>László Zoltán</h2>${PORTRAIT}
 <p>Kutatásaimban azt vizsgálom, hogyan alakítják az ökológiai kölcsönhatások, az evolúció és a tájhasználat változása a darazsak és méhek sokféleségét.</p>
@@ -589,7 +602,7 @@ en:{
  m_students:"For students", m_courses:"Courses", m_contact:"Contact", m_lect:"Materials for students 🔒",
  w_search:"Search publications", search_ph:"Search…", w_recent:"Recent publications", w_topics:"Research topics", w_links:"Links",
  tp1:"Rose galls", tp2:"Black locust seed wasps", tp3:"Solitary bees", tp4:"Chalcids and land use", tp5:"Dragonflies and damselflies",
- foot:"Publication list updates from ORCID.", views:"Page views: {n}", vis_h:"Visitors in the past year", vis_cap:"Monthly visitors, whole site · total {n} · updated {d}", loading:"Loading…", err:"Could not load the list right now – full record on ",
+ foot:"Publication list updates from ORCID.", views:"Page views: {n}", vis_h:"Visitors in the past year", geo_h:"Where visitors came from", geo_more:"+ {n} more countries", geo_cap:"Visitors by country in the past year · drag to turn the globe", vis_cap:"Monthly visitors, whole site · total {n} · updated {d}", loading:"Loading…", err:"Could not load the list right now – full record on ",
  n:"{n} works listed on ORCID.", cached:"{n} works – saved ORCID list ({d}); ORCID cannot be reached right now.", fb:"Selection – ORCID cannot be reached right now.", sel:"Selected publications", all:"All publications (ORCID)", filter:"Filter by title, journal or year…",
  home:`<h2>Zoltán László</h2>${PORTRAIT}
 <p>My research asks how ecological interactions, evolution and landscape change shape the diversity of wasps and bees.</p>
@@ -653,7 +666,7 @@ ro:{
  m_students:"Pentru studenți", m_courses:"Discipline predate", m_contact:"Contact", m_lect:"Materiale pentru studenți 🔒",
  w_search:"Caută în publicații", search_ph:"Caută…", w_recent:"Publicații recente", w_topics:"Teme de cercetare", w_links:"Linkuri",
  tp1:"Gale de trandafir", tp2:"Viespi ale semințelor de salcâm", tp3:"Albine solitare", tp4:"Calcidoide și utilizarea terenului", tp5:"Odonate",
- foot:"Lista de publicații se actualizează din ORCID.", views:"Vizualizări ale paginii: {n}", vis_h:"Vizitatori în ultimul an", vis_cap:"Vizitatori lunari, întregul site · total {n} · actualizat: {d}", loading:"Se încarcă…", err:"Lista nu poate fi încărcată acum – lista completă pe ",
+ foot:"Lista de publicații se actualizează din ORCID.", views:"Vizualizări ale paginii: {n}", vis_h:"Vizitatori în ultimul an", geo_h:"De unde au venit vizitatorii", geo_more:"+ încă {n} țări", geo_cap:"Vizitatori pe țări în ultimul an · globul se poate roti", vis_cap:"Vizitatori lunari, întregul site · total {n} · actualizat: {d}", loading:"Se încarcă…", err:"Lista nu poate fi încărcată acum – lista completă pe ",
  n:"{n} lucrări listate pe ORCID.", cached:"{n} lucrări – listă ORCID salvată ({d}); ORCID nu poate fi accesat acum.", fb:"Selecție – ORCID nu poate fi accesat acum.", sel:"Publicații selectate", all:"Toate publicațiile (ORCID)", filter:"Filtrează după titlu, revistă sau an…",
  home:`<h2>László Zoltán</h2>${PORTRAIT}
 <p>Cercetările mele urmăresc modul în care interacțiunile ecologice, evoluția și schimbările de peisaj modelează diversitatea viespilor și albinelor.</p>
@@ -1258,13 +1271,16 @@ function globeShell(){ const r=RGR[lang], g=RGG_T[lang];
 <div class="rg-pick" id="rgPick" aria-live="polite"></div></div></div>`; }
 let globeLibs = null;
 function loadScript(src){ return new Promise((ok,no)=>{ const e=document.createElement("script"); e.src=src; e.onload=ok; e.onerror=no; document.head.appendChild(e); }); }
+function loadGlobeGeo(){
+  if(!globeLibs) globeLibs = (async()=>{ await loadScript("lib/globe/d3-array.min.js"); await loadScript("lib/globe/d3-geo.min.js"); await loadScript("lib/globe/topojson-client.min.js");
+    const w = await (await fetch("lib/globe/countries-110m.json")).json();
+    return {land:topojson.feature(w,w.objects.countries), borders:topojson.mesh(w,w.objects.countries,(a,b)=>a!==b)}; })();
+  globeLibs.catch(()=>{ globeLibs=null; });
+  return globeLibs; }
 async function globeInit(){
   const svg=$("#rgGlobe"); if(!svg) return;
   try{
-    if(!globeLibs) globeLibs = (async()=>{ await loadScript("lib/globe/d3-array.min.js"); await loadScript("lib/globe/d3-geo.min.js"); await loadScript("lib/globe/topojson-client.min.js");
-      const w = await (await fetch("lib/globe/countries-110m.json")).json();
-      return {land:topojson.feature(w,w.objects.countries), borders:topojson.mesh(w,w.objects.countries,(a,b)=>a!==b)}; })();
-    var geo = await globeLibs;
+    var geo = await loadGlobeGeo();
   }catch(e){ svg.closest(".rg-globe").hidden=true; return; }
   if(curRoute()!=="rambling" || !document.body.contains(svg)) return;
   const NS="http://www.w3.org/2000/svg", mk=(t,a)=>{ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; };
@@ -1970,12 +1986,55 @@ function lecInit(p){ const t=LEC_T[LEC_UI], [c,sec]=lecRoute(p);
   if(saved) tryPw(saved, true); else $("#lecPw").focus();
 }
 
+/* ---------- visitor globe on the Contact page ----------
+   Data: stats/locations.json ({updated, countries:{"RO":visitors,...}}), written by the same daily workflow from GoatCounter.
+   Countries are matched to lib/globe/countries-110m.json by ISO numeric code (Kosovo by name: it has no code there). */
+const ISO_N = {"AE":"784","AF":"004","AL":"008","AM":"051","AO":"024","AQ":"010","AR":"032","AT":"040","AU":"036","AZ":"031","BA":"070","BD":"050","BE":"056","BF":"854","BG":"100","BI":"108","BJ":"204","BN":"096","BO":"068","BR":"076","BS":"044","BT":"064","BW":"072","BY":"112","BZ":"084","CA":"124","CD":"180","CF":"140","CG":"178","CH":"756","CI":"384","CL":"152","CM":"120","CN":"156","CO":"170","CR":"188","CU":"192","CY":"196","CZ":"203","DE":"276","DJ":"262","DK":"208","DO":"214","DZ":"012","EC":"218","EE":"233","EG":"818","EH":"732","ER":"232","ES":"724","ET":"231","FI":"246","FJ":"242","FK":"238","FR":"250","GA":"266","GB":"826","GE":"268","GH":"288","GL":"304","GM":"270","GN":"324","GQ":"226","GR":"300","GT":"320","GW":"624","GY":"328","HN":"340","HR":"191","HT":"332","HU":"348","ID":"360","IE":"372","IL":"376","IN":"356","IQ":"368","IR":"364","IS":"352","IT":"380","JM":"388","JO":"400","JP":"392","KE":"404","KG":"417","KH":"116","KP":"408","KR":"410","KW":"414","KZ":"398","LA":"418","LB":"422","LK":"144","LR":"430","LS":"426","LT":"440","LU":"442","LV":"428","LY":"434","MA":"504","MD":"498","ME":"499","MG":"450","MK":"807","ML":"466","MM":"104","MN":"496","MR":"478","MW":"454","MX":"484","MY":"458","MZ":"508","NA":"516","NC":"540","NE":"562","NG":"566","NI":"558","NL":"528","NO":"578","NP":"524","NZ":"554","OM":"512","PA":"591","PE":"604","PG":"598","PH":"608","PK":"586","PL":"616","PR":"630","PS":"275","PT":"620","PY":"600","QA":"634","RO":"642","RS":"688","RU":"643","RW":"646","SA":"682","SB":"090","SD":"729","SE":"752","SI":"705","SK":"703","SL":"694","SN":"686","SO":"706","SR":"740","SS":"728","SV":"222","SY":"760","SZ":"748","TD":"148","TF":"260","TG":"768","TH":"764","TJ":"762","TL":"626","TM":"795","TN":"788","TR":"792","TT":"780","TW":"158","TZ":"834","UA":"804","UG":"800","US":"840","UY":"858","UZ":"860","VE":"862","VN":"704","VU":"548","YE":"887","ZA":"710","ZM":"894","ZW":"716"};
+async function visitGlobe(holder){
+  let j; try{ const r = await fetch("stats/locations.json", {cache:"no-cache"}); if(!r.ok) return; j = await r.json(); }catch(e){ return; }
+  const cs = Object.entries(j.countries||{}).filter(([k,n])=>/^[A-Z]{2}$/.test(k) && n>0).sort((a,b)=>b[1]-a[1]);
+  if(!cs.length) return;
+  let geo; try{ geo = await loadGlobeGeo(); }catch(e){ return; }
+  if(!holder.isConnected) return;
+  const t = T[lang], fmtN = new Intl.NumberFormat(lang);
+  let dn = null; try{ dn = new Intl.DisplayNames([lang], {type:"region"}); }catch(e){}
+  const cname = k => { try{ return (dn && dn.of(k)) || k; }catch(e){ return k; } };
+  const cnt = Object.fromEntries(cs), max = cs[0][1];
+  const visited = geo.land.features.map(f=>{ const k = f.id ? Object.keys(ISO_N).find(a=>ISO_N[a]===f.id) : (f.properties.name==="Kosovo" ? "XK" : null);
+    return k && cnt[k] ? {f, k, n:cnt[k]} : null; }).filter(Boolean);
+  const top = cs.slice(0,8), rest = cs.length - top.length;
+  holder.innerHTML = `<h3>${t.geo_h}</h3><div class="vis-geo-in">
+<div class="vis-geo-box"><svg id="visGlobe" viewBox="0 0 400 400" role="img" aria-label="${t.geo_h}"></svg></div>
+<ol class="vis-geo-list">${top.map(([k,n])=>`<li><span>${cname(k)}</span><b>${fmtN.format(n)}</b></li>`).join("")}${rest>0?`<li class="more">${t.geo_more.replace("{n}", rest)}</li>`:""}</ol></div>
+<p class="note cap">${t.geo_cap}</p>`;
+  holder.hidden = false;
+  const svg = holder.querySelector("svg"), NS = "http://www.w3.org/2000/svg", mk=(tg,a)=>{ const e=document.createElementNS(NS,tg); for(const k in a) e.setAttribute(k,a[k]); return e; };
+  const proj = d3.geoOrthographic().scale(190).translate([200,200]).clipAngle(90).rotate([-15,-40,0]), path = d3.geoPath(proj), grat = d3.geoGraticule10();
+  const ocean=mk("path",{class:"g-ocean"}), gr=mk("path",{class:"g-grat"}), land=mk("path",{class:"g-land"}), hot=mk("g",{}), bord=mk("path",{class:"g-bord"});
+  svg.append(ocean,gr,land,hot,bord);
+  const shade = n => (0.3 + 0.7*Math.log(n+1)/Math.log(max+1)).toFixed(2);
+  const vp = visited.map(v=>{ const p = mk("path",{class:"g-vis","fill-opacity":shade(v.n)}); const ti = mk("title",{}); ti.textContent = `${cname(v.k)}: ${fmtN.format(v.n)}`; p.append(ti); hot.append(p); return [p,v.f]; });
+  const draw=()=>{ ocean.setAttribute("d",path({type:"Sphere"})); gr.setAttribute("d",path(grat)); land.setAttribute("d",path(geo.land)); bord.setAttribute("d",path(geo.borders));
+    for(const [p,f] of vp) p.setAttribute("d", path(f)||""); };
+  let spin = !matchMedia("(prefers-reduced-motion: reduce)").matches, drag = null;
+  svg.addEventListener("pointerdown",e=>{ drag={x:e.clientX,y:e.clientY,r:proj.rotate()}; spin=false; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener("pointermove",e=>{ if(!drag) return; const k=0.35*400/svg.getBoundingClientRect().width;
+    proj.rotate([drag.r[0]+(e.clientX-drag.x)*k, Math.max(-80,Math.min(80,drag.r[1]-(e.clientY-drag.y)*k)), 0]); draw(); });
+  svg.addEventListener("pointerup",()=>drag=null); svg.addEventListener("pointercancel",()=>drag=null);
+  draw();
+  let last = performance.now();
+  const auto = now=>{ if(!document.body.contains(svg)) return; if(spin && !drag){ const r0=proj.rotate(); proj.rotate([r0[0]+(now-last)*0.006, r0[1], 0]); draw(); } last=now; requestAnimationFrame(auto); };
+  requestAnimationFrame(auto);
+}
+
 /* ---------- visitor histogram on the Contact page ----------
    Data: stats/visits.json, refreshed daily by .github/workflows/visit-stats.yml from GoatCounter
    ({updated, days:{"YYYY-MM-DD":visitors}}). Bars = calendar months, last 12 incl. the current (paler) one. */
 function visitChart(){
   const box = document.createElement("section"); box.className = "visits"; box.hidden = true;
-  $("#content").appendChild(box);
+  const geoBox = document.createElement("section"); geoBox.className = "vis-geo"; geoBox.hidden = true;
+  $("#content").append(geoBox, box);
+  visitGlobe(geoBox);
   fetch("stats/visits.json", {cache:"no-cache"}).then(r=> r.ok ? r.json() : Promise.reject(r.status)).then(j=>{
     if(!box.isConnected) return;
     const now = new Date(), months = [];
