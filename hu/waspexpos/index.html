@@ -248,6 +248,9 @@ h3.mk-h{border-left:5px solid var(--mk);padding-left:10px}
 .tm-ext{margin:8px 0 6px;padding-left:20px} .tm-ext li{margin:4px 0}
 .tm-left{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
 .tm-badge{width:48px;height:48px;background:#fff;border-radius:8px;padding:2px;box-sizing:border-box}
+.tm-badge.d{display:none;background:transparent}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tm-badge.l{display:none} :root:not([data-theme="light"]) .tm-badge.d{display:revert}}
+:root[data-theme="dark"] .tm-badge.l{display:none} :root[data-theme="dark"] .tm-badge.d{display:revert}
 .tm-card .tm-orcid{display:inline-block;margin-top:3px;font:12px "Open Sans",sans-serif}
 .out-card{display:block;border:1px solid var(--line);border-left:5px solid var(--mk);padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--box)}
 .out-card:hover{border-color:var(--mk);color:var(--ink)}
@@ -2080,7 +2083,7 @@ const BADGE_T = {
  "bee-taxonomist":{hu:"Méh-taxonómus és közösségi tudomány",en:"Bee taxonomist & citizen science",ro:"Taxonomist de albine și știință cetățenească"},
  "molecular-biologist":{hu:"Molekuláris biológus",en:"Molecular biologist",ro:"Biolog molecular"},
  "plant-taxonomist":{hu:"Növény-taxonómus",en:"Plant taxonomist",ro:"Taxonomist de plante"}};
-const badgeImg = m => m.badge ? `<img class="tm-badge" src="images/roles/${m.badge}.png" alt="${BADGE_T[m.badge][lang]}" title="${BADGE_T[m.badge][lang]}" width="44" height="44">` : "";
+const badgeImg = m => m.badge ? `<img class="tm-badge l" src="images/roles/${m.badge}.png" alt="${BADGE_T[m.badge][lang]}" title="${BADGE_T[m.badge][lang]}" width="44" height="44"><img class="tm-badge d" src="images/roles/${m.badge}_dark.png" alt="${BADGE_T[m.badge][lang]}" title="${BADGE_T[m.badge][lang]}" width="44" height="44">` : "";
 function teamPage(){ const t=TEAM_T[lang];
   const card = m => { const n = (m.pre ? m.pre[lang] : "") + (lang==="en" ? m.en : m.hu), ini = m.hu.split(/[ -]/).map(w=>w[0]).slice(0,2).join("");
     const role = m.role ? m.role[lang] : (m.g==="phd" ? t.phd : "");
