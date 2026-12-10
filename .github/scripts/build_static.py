@@ -4,7 +4,7 @@
    sitemap.xml
 Runs automatically (GitHub Action "Build static pages") after every index.html change.
    Manual use: python3 .github/scripts/build_static.py .   (needs: pip install playwright; python -m playwright install chromium)"""
-import sys, os, re, json, shutil, subprocess, time, html, datetime
+import sys, os, re, json, shutil, subprocess, time, html, datetime, urllib.parse
 from playwright.sync_api import sync_playwright
 
 SITE = sys.argv[1]
@@ -29,6 +29,29 @@ src = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
 src = re.sub(r'<!--seo-->.*?<!--/seo-->', '<!--seo--><!--/seo-->', src, flags=re.S)
 # one page per team member (TEAM entries with g:"phd" or g:"col") – new members are picked up automatically
 ROUTES += ["team-" + i for i in re.findall(r'\{id:"([a-z0-9-]+)", g:"(?:lead|phd|col)"', src)]
+
+# one page per blog post (blog/YYYY-MM-DD-name[.hu|.en|.ro].md), with its own share preview (Open Graph)
+def blog_slug(f): return re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", re.sub(r"(\.(hu|en|ro))?\.md$", "", f, flags=re.I).lower()))
+def blog_parse(md):   # same rules as blogParse() in index.html
+    lines = md.replace("\r", "").split("\n")
+    ti = next((i for i, x in enumerate(lines) if re.match(r"^#\s+", x)), -1)
+    title = re.sub(r"^#\s+", "", lines[ti]).strip() if ti >= 0 else ""
+    body = "\n".join(lines[ti + 1:] if ti >= 0 else lines)
+    m = re.search(r"!\[([^\]]*)\]\(([^)\s]+)", body)
+    para = next((x.strip() for x in re.split(r"\n\s*\n", body) if x.strip() and not re.match(r"^(!\[|#|>|```|\||-{3,})", x.strip())), "")
+    ex = re.sub(r"\s+", " ", re.sub(r"[*_`#>]", "", re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", re.sub(r"!\[[^\]]*\]\([^)]*\)", "", para)))).strip()
+    return {"title": title, "excerpt": ex, "img": m.group(2) if m else None, "alt": re.sub(r"[*_]", "", m.group(1)) if m else ""}
+BLOG = {}   # slug -> {lang: parsed post, "date": "YYYY-MM-DD"}
+bdir = os.path.join(SITE, "blog")
+for f in sorted(os.listdir(bdir)) if os.path.isdir(bdir) else []:
+    if not re.match(r"^\d{4}-\d{2}-\d{2}-.+\.md$", f, re.I): continue
+    lm = re.search(r"\.(hu|en|ro)\.md$", f)
+    e = BLOG.setdefault(blog_slug(f), {"date": f[:10]})
+    e[lm.group(1) if lm else "hu"] = blog_parse(open(os.path.join(bdir, f), encoding="utf-8").read())
+ROUTES += ["blog-" + k for k in sorted(BLOG, reverse=True)]
+def blog_post(l, r):   # the language version shown on that page (same fallback order as the site)
+    e = BLOG.get(r[5:]) if r.startswith("blog-") else None
+    return e and (e.get(l) or e.get("hu") or e.get("en") or e.get("ro"))
 src = re.sub(r'(<main id="content" tabindex="-1">).*?(</main>)', r'\1\2', src, flags=re.S)
 src = re.sub(r'<nav class="seo-links".*?</nav>\n  </footer>', '\n  </footer>', src, flags=re.S)
 assert '<!--seo--><!--/seo-->' in src and '<main id="content" tabindex="-1"></main>' in src
@@ -55,7 +78,7 @@ with sync_playwright() as pw:
             pg.wait_for_timeout(800)
             d = pg.evaluate("""() => {
               const c = document.querySelector('#content').cloneNode(true);
-              c.querySelectorAll('#views,#orcidStatus,script').forEach(e => e.remove());
+              c.querySelectorAll('#views,#orcidStatus,.bl-share,script').forEach(e => e.remove());
               const ol = c.querySelector('#orcidList'); if (ol) ol.innerHTML = '';
               const h = c.querySelector('h2');
               const ps = [...c.querySelectorAll('p')].map(p => p.textContent.replace(/\\s+/g,' ').trim()).filter(t => t.length > 60);
@@ -92,6 +115,7 @@ def head_for(l, r, title, desc):
 def esc(t): return html.escape(t, quote=True)
 
 LANGNAME = {"hu": "magyar", "en": "English", "ro": "română"}
+LOCALE = {"hu": "hu_HU", "en": "en_GB", "ro": "ro_RO"}
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]")
 def base_title(l, r):
     d = pages[(l, r)]
@@ -137,6 +161,26 @@ for (l, r), d in pages.items():
     s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(title)}">', s, count=1)
     s = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">', s, count=1)
     s = s.replace(f'<meta property="og:url" content="{ROOT}">', f'<meta property="og:url" content="{url(l, r)}">', 1)
+    og = f'<meta property="og:locale" content="{LOCALE[l]}">\n' + "".join(f'<meta property="og:locale:alternate" content="{LOCALE[x]}">\n' for x in LANGS if x != l)
+    bp = blog_post(l, r)
+    if bp:   # blog post: article preview with the post's own first picture
+        if bp["excerpt"]:
+            desc = trim(bp["excerpt"], 200)
+            s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(trim(bp["excerpt"]))}">', s, count=1)
+            s = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">', s, count=1)
+        s = s.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
+        if bp["img"] and not re.match(r"^(https?:|data:)", bp["img"]):
+            img = ROOT + "blog/" + urllib.parse.quote(bp["img"].lstrip("./"))
+            og += f'<meta property="og:image:alt" content="{esc(bp["alt"] or bp["title"])}">\n'
+            try:
+                from PIL import Image
+                w, h = Image.open(os.path.join(SITE, "blog", bp["img"].lstrip("./"))).size
+                og += f'<meta property="og:image:width" content="{w}">\n<meta property="og:image:height" content="{h}">\n'
+            except Exception: pass
+            s = re.sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{img}">', s, count=1)
+            s = s.replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">', 1)
+        og += f'<meta property="article:published_time" content="{BLOG[r[5:]]["date"]}">\n<meta property="article:author" content="László Zoltán">\n'
+    s = s.replace('<meta name="twitter:card"', og + '<meta name="twitter:card"', 1)
     s = s.replace("<!--seo--><!--/seo-->", head_for(l, r, title, desc), 1)
     s = s.replace("\n  </footer>", foot_links(l), 1)
     if l != "hu": s = localise(s, l)
