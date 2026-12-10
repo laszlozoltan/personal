@@ -1,4 +1,4 @@
-# After every change to index.html: regenerate the static page copies (hu/, en/, ro/),
+# After every change to index.html or to a blog post: regenerate the static page copies (hu/, en/, ro/),
 # the prerendered home page and sitemap.xml, then commit them. So only index.html has to be uploaded by hand.
 name: Build static pages
 
@@ -8,6 +8,7 @@ on:
     paths:
       - index.html
       - .github/scripts/build_static.py
+      - blog/**               # a new or changed blog post gets its own shareable page
   workflow_dispatch:        # "Run workflow" button on the Actions tab
 
 permissions:
@@ -30,7 +31,7 @@ jobs:
 
       - name: Install headless browser
         run: |
-          pip install playwright
+          pip install playwright pillow
           python -m playwright install --with-deps chromium
 
       - name: Build static pages
