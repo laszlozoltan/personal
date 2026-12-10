@@ -12,6 +12,9 @@
 <meta property="og:description" content="Családi utazás Montréalból (aug. 2.) Québec városán (aug. 8.) és Tadoussacon (aug. 13–14.) át, a Kouchibouguac Nemzeti Parkon (aug. 16.) keresztül a Prince…">
 <meta property="og:url" content="https://laszlozoltan.github.io/personal/hu/rambling-canada/">
 <meta property="og:image" content="https://laszlozoltan.github.io/personal/images/logo-512.png">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="ro_RO">
 <meta name="twitter:card" content="summary">
 <!--seo-->
 <link rel="canonical" href="https://laszlozoltan.github.io/personal/hu/rambling-canada/">
@@ -193,6 +196,9 @@ body.pdfv-open{overflow:hidden}
 .bl-note{font:14px/1.5 "Open Sans",sans-serif;color:var(--muted);border-left:4px solid var(--line);padding:4px 10px}
 .bl-lang{font-weight:700;font-size:11px;border:1px solid var(--line);padding:0 4px;border-radius:2px}
 .bc-ex{display:block;font-size:15px;line-height:1.6} .blog-card em{display:block;font:600 13px "Open Sans",sans-serif;color:var(--link);font-style:normal;margin-top:6px}
+.bl-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 4px;padding-top:14px;border-top:1px solid var(--line);font:600 13px "Open Sans",sans-serif}
+.bl-sh{font:600 13px "Open Sans",sans-serif;padding:6px 12px;border:1px solid var(--line);background:var(--box);color:var(--ink);border-radius:4px;cursor:pointer;text-decoration:none}
+.bl-sh:hover{border-color:var(--link);color:var(--link)} .bl-sh.fb{background:#1877f2;border-color:#1877f2;color:#fff} .bl-sh.fb:hover{color:#fff;opacity:.9}
 .blog-post h2{margin-top:4px} .blog-post img{max-width:100%;height:auto;display:block;margin:14px auto}
 .blog-post blockquote{border-left:4px solid var(--line);margin:14px 0;padding:2px 14px;color:var(--muted)}
 .blog-post pre{overflow-x:auto;background:var(--page);padding:10px} .blog-post table{border-collapse:collapse} .blog-post td,.blog-post th{border:1px solid var(--line);padding:4px 8px}
@@ -1070,9 +1076,9 @@ const OUT_T = {
    The list of posts comes from the GitHub API (no list file to keep up to date); blog/index.json is a fallback. */
 const BLOG_REPO = "laszlozoltan/personal";
 const BLOG_T = {
- hu:{only:"Ez a bejegyzés még nem olvasható magyarul; az eredeti nyelvű változatát látod.", h:"Blog", intro:"Rövid írások terepről, laborból és a darazsak, méhek világából.", empty:"Hamarosan érkeznek az első bejegyzések.", back:"← Vissza a bloghoz", more:"Tovább olvasom", err:"A bejegyzések most nem tölthetők be. Próbáld újra később.", load:"Betöltés…"},
- en:{only:"This post is not yet available in English; you are reading another language version.", h:"Blog", intro:"Short pieces from the field, the lab and the world of wasps and bees.", empty:"The first posts are coming soon.", back:"← Back to the blog", more:"Read more", err:"The posts cannot be loaded right now. Please try again later.", load:"Loading…"},
- ro:{only:"Această postare nu este încă disponibilă în limba română; citiți o altă versiune lingvistică.", h:"Blog", intro:"Scurte texte de pe teren, din laborator și din lumea viespilor și albinelor.", empty:"Primele postări vor apărea în curând.", back:"← Înapoi la blog", more:"Citește mai departe", err:"Postările nu pot fi încărcate acum. Încercați din nou mai târziu.", load:"Se încarcă…"}};
+ hu:{share:"Megosztás:", copy:"Link másolása", copied:"Link kimásolva ✓", apps:"Megosztás alkalmazásban…", only:"Ez a bejegyzés még nem olvasható magyarul; az eredeti nyelvű változatát látod.", h:"Blog", intro:"Rövid írások terepről, laborból és a darazsak, méhek világából.", empty:"Hamarosan érkeznek az első bejegyzések.", back:"← Vissza a bloghoz", more:"Tovább olvasom", err:"A bejegyzések most nem tölthetők be. Próbáld újra később.", load:"Betöltés…"},
+ en:{share:"Share:", copy:"Copy link", copied:"Link copied ✓", apps:"Share via app…", only:"This post is not yet available in English; you are reading another language version.", h:"Blog", intro:"Short pieces from the field, the lab and the world of wasps and bees.", empty:"The first posts are coming soon.", back:"← Back to the blog", more:"Read more", err:"The posts cannot be loaded right now. Please try again later.", load:"Loading…"},
+ ro:{share:"Distribuie:", copy:"Copiază linkul", copied:"Link copiat ✓", apps:"Distribuie prin aplicație…", only:"Această postare nu este încă disponibilă în limba română; citiți o altă versiune lingvistică.", h:"Blog", intro:"Scurte texte de pe teren, din laborator și din lumea viespilor și albinelor.", empty:"Primele postări vor apărea în curând.", back:"← Înapoi la blog", more:"Citește mai departe", err:"Postările nu pot fi încărcate acum. Încercați din nou mai târziu.", load:"Se încarcă…"}};
 const blogRoute = p => /^blog-[a-z0-9-]+$/.test(p) ? p.slice(5) : null;
 let blogPosts = null, blogLoading = null, markedLib = null;
 const blogSlug = f => f.replace(/(\.(hu|en|ro))?\.md$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -1123,10 +1129,20 @@ ${x.img?`<span class="bc-img"><img src="${esc(blogSrc(x.img))}" alt="" loading="
   const grp = blogGroups(posts).find(q=>q.slug===slug); if(!grp){ box().innerHTML=`<p class="note">${t.err}</p>`; return; }
   const x = grp.x;
   let html; try{ const mk = await markedLoad(); html = mk.parse(x.body); }catch(e){ html = `<pre>${esc(x.body)}</pre>`; }
-  box().innerHTML = `<article class="blog-post" lang="${x.lang}"><p class="bc-meta">${blogDate(x.name,lang)} · <span class="bl-lang">${x.lang.toUpperCase()}</span></p>${grp.fallback?`<p class="bl-note">${t.only}</p>`:""}<h2>${esc(x.title)}</h2>${html}</article>`;
+  box().innerHTML = `<article class="blog-post" lang="${x.lang}"><p class="bc-meta">${blogDate(x.name,lang)} · <span class="bl-lang">${x.lang.toUpperCase()}</span></p>${grp.fallback?`<p class="bl-note">${t.only}</p>`:""}<h2>${esc(x.title)}</h2>${html}</article>${blogShare(x)}`;
+  blogShareInit(x);
   box().querySelectorAll("img").forEach(i=>{ const s=i.getAttribute("src"); if(s) i.src=blogSrc(s); i.loading="lazy"; i.alt=i.alt.replace(/[*_]/g,""); });
   box().querySelectorAll('a[href^="http"]').forEach(a=>{ a.target="_blank"; a.rel="noopener"; });
   document.title = x.title + " – WaspBeeScapes"; }
+
+/* share row under a post: the link points to the post's static copy (<lang>/blog-<slug>/), which carries the
+   Open Graph preview (title, excerpt, first picture) that Facebook, Messenger, WhatsApp etc. read */
+const blogUrl = x => new URL(`${lang}/blog-${x.slug}/`, document.baseURI.replace(/#.*$/,"")).href;
+function blogShare(x){ const t=BLOG_T[lang], u=encodeURIComponent(blogUrl(x));
+  return `<div class="bl-share"><span>${t.share}</span><a class="bl-sh fb" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a><button type="button" class="bl-sh" id="blCopy">${t.copy}</button>${navigator.share?`<button type="button" class="bl-sh" id="blApps">${t.apps}</button>`:""}</div>`; }
+function blogShareInit(x){ const t=BLOG_T[lang], c=document.getElementById("blCopy"), a=document.getElementById("blApps");
+  if(c) c.onclick = async ()=>{ try{ await navigator.clipboard.writeText(blogUrl(x)); c.textContent=t.copied; setTimeout(()=>{ c.textContent=t.copy; },2500); }catch(e){ prompt(t.copy, blogUrl(x)); } };
+  if(a) a.onclick = ()=>navigator.share({title:x.title, text:x.excerpt, url:blogUrl(x)}).catch(()=>{}); }
 
 function outreachPage(){ const t=OUT_T[lang], col={waspexpos:"#d35400",beehost:"#2e7d32",popsci:"var(--link)"};
   return `<h2>${t.h}</h2><p>${t.intro}</p><div class="out-cards">${t.c.map(([id,h,d])=>
