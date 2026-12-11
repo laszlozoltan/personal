@@ -1,6 +1,6 @@
 # Egy látványos vadász a kolozsvári Bükkből
 
-2021. augusztus 22-én a Făget Sud – Colonia Făget tervezett védett területen lefényképeztem egy útonállódarazsat (*Batozonellus lacerticida*), amint egy nőstény darázspókot (*Argiope bruennichi*) vonszolt a földön. A pók nagyobb volt, mint a darázs. A darázs ezt láthatóan nem tartotta lényegesnek.
+A Déli-Bükk és a Bükki-telep térségébe tervezett természetvédelmi területen (Făget Sud – Colonia Făget) 2021. augusztus 22-én fényképeztem le egy pókölő darazsat (*Batozonellus lacerticida*), amint egy nőstény darázspókot (*Argiope bruennichi*) vonszolt a talajon. A pók nagyobb volt, mint a darázs. A darázst ez láthatóan nem zavarta.
 
 ![A Batozonellus lacerticida megbénított darázspókot vonszol](images/Batozonellus_lacerticida_1.jpg)
 
@@ -22,7 +22,7 @@ Egy különbség azért van. Ha a darázs nyer, egy pókot temetnek el. Ha a ber
 
 ![Batozonellus lacerticida a homokon](images/Batozonellus_lacerticida_5.jpg)
 
-A terület nem a semmiből került a térképre. Először az Apáthy István Egyesület mérte fel, és ő javasolta a ROSCI0074 Făgetul Clujului – Valea Morii Natura 2000 terület kibővítését, a terület kezelési tervét készítő projektje során. 2013-as kétnyelvű kiadványuk, a [*Védett szomszédaink / Vecinii noștri ocrotiți*](https://natura2000cluj.wordpress.com/wp-content/uploads/2013/10/apathy-katalogus-02-10.pdf), már akkor az építkezést is a területet fenyegető veszélyek között sorolta fel. Senki sem mondhatja, hogy nem figyelmeztették. A Făget Sud – Colonia Făget területén sok hozzá hasonló faj él, és sok kapcsolat köti össze őket. A terület védelme ezeknek a kapcsolatoknak a védelmét jelenti, nem csak egy névlistáét. A darázspóknak is biztosan lenne erről véleménye, de őt senki sem kérdezte.
+A terület nem a semmiből került a térképre. Először az Apáthy István Egyesület mérte fel, és ő javasolta a ROSCI0074 Făgetul Clujului – Valea Morii Natura 2000 terület kibővítését, a terület kezelési tervét készítő projektje során. 2013-as kétnyelvű kiadványuk, a [*Védett szomszédaink / Vecinii noștri ocrotiți*](https://natura2000cluj.wordpress.com/wp-content/uploads/2013/10/apathy-katalogus-02-10.pdf), már akkor az építkezést is a területet fenyegető veszélyek között sorolta fel. Senki sem mondhatja, hogy nem figyelmeztették. A Déli-Bükk – Bükki-telep (Făget Sud – Colonia Făget) területén sok hozzá hasonló faj él, és sok kapcsolat köti össze őket. A terület védelme ezeknek a kapcsolatoknak a védelmét jelenti, nem csak egy névlistáét. A darázspóknak is biztosan lenne erről véleménye, de őt senki sem kérdezte.
 
 Remélhetőleg a terület megkapja a védelmet, mielőtt a következő vadásznak elfogynak az ásásra alkalmas helyei.
 
