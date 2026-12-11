@@ -1,10 +1,13 @@
 # Un vânător spectaculos și periclitat din Făget, Cluj
 
-Pe 22 august 2021, în aria protejată propusă Făget Sud – Colonia Făget, am fotografiat o viespe vânătoare de păianjeni (*Batozonellus lacerticida*) care târa pe sol o femelă de păianjen viespe (*Argiope bruennichi*). Păianjenul era mai mare decât viespea. Viespea nu părea să considere acest detaliu relevant.
+![Parabatozonus lacerticida cu prada sa, un păianjen viespe. Ilustrație realizată după fotografiile de mai jos](images/Parabatozonus_lacerticida_lead.png)
+*Ilustrație realizată după fotografiile de mai jos.*
 
-![Batozonellus lacerticida târând un păianjen viespe paralizat](images/Batozonellus_lacerticida_1.jpg)
+Pe 22 august 2021, în aria protejată propusă Făget Sud – Colonia Făget, am fotografiat o viespe vânătoare de păianjeni (*Parabatozonus lacerticida*, denumită anterior *Batozonellus lacerticida*) care târa pe sol o femelă de păianjen viespe (*Argiope bruennichi*). Păianjenul era mai mare decât viespea. Viespea nu părea să considere acest detaliu relevant.
 
-*Batozonellus lacerticida* face parte din familia viespilor vânătoare de păianjeni (Pompilidae). Aripi portocalii, antene colorate, desene galbene. Un vânător specializat pe păianjeni țesători de pânze circulare. Femela își înțeapă prada, care este paralizată, dar nu ucisă. Apoi o trage până la galeria săpată în pământ și depune pe ea un singur ou. Când larva eclozează, găsește o cămară plină, care încă respiră. Hrană proaspătă, fără frigider. Oamenii nu sunt în meniu, iar viespea nu este agresivă față de ei.
+![Parabatozonus lacerticida târând un păianjen viespe paralizat](images/Batozonellus_lacerticida_1.jpg)
+
+*Parabatozonus lacerticida* face parte din familia viespilor vânătoare de păianjeni (Pompilidae). Aripi portocalii, antene colorate, desene galbene. Un vânător specializat pe păianjeni țesători de pânze circulare. Femela își înțeapă prada, care este paralizată, dar nu ucisă. Apoi o trage până la galeria săpată în pământ și depune pe ea un singur ou. Când larva eclozează, găsește o cămară plină, care încă respiră. Hrană proaspătă, fără frigider. Oamenii nu sunt în meniu, iar viespea nu este agresivă față de ei.
 
 Preferă habitatele calde, deschise, cu soluri nisipoase, ceea ce o face vulnerabilă la pierderea habitatului. Este protejată legal în Ungaria și Slovacia, iar în Slovacia este considerată și periclitată. În România se pare că nu beneficiază de protecție legală la nivel de specie. Nu e singură. Nici habitatul ei nu beneficiază.
 
@@ -20,7 +23,7 @@ Există totuși o diferență. Când câștigă viespea, este îngropat un păia
 
 ![O scurtă pauză: păianjenul rămâne unde a fost lăsat](images/Batozonellus_lacerticida_4.jpg)
 
-![Batozonellus lacerticida pe nisip](images/Batozonellus_lacerticida_5.jpg)
+![Parabatozonus lacerticida pe nisip](images/Batozonellus_lacerticida_5.jpg)
 
 Zona nu a apărut pe hartă din senin. Asociația Apáthy István Egyesület a fost cea care a inventariat-o prima și a propus extinderea sitului Natura 2000 ROSCI0074 Făgetul Clujului – Valea Morii, în cadrul proiectului său de elaborare a planului de management al sitului. Broșura lor bilingvă din 2013, [*Vecinii noștri ocrotiți / Védett szomszédaink*](https://natura2000cluj.wordpress.com/wp-content/uploads/2013/10/apathy-katalogus-02-10.pdf), enumera deja construcțiile printre amenințările la adresa sitului. Nimeni nu poate spune că nu a fost avertizat. Făget Sud – Colonia Făget găzduiește multe alte specii ca ea, precum și relațiile care le leagă. A proteja zona înseamnă a proteja aceste legături, nu doar o listă de nume. Păianjenul viespe ar avea probabil și el o părere, dar nu l-a întrebat nimeni.
 
