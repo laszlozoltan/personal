@@ -1,4 +1,4 @@
-# Un vânător spectaculos din Făget, Cluj
+# Un vânător spectaculos și periclitat din Făget, Cluj
 
 Pe 22 august 2021, în aria protejată propusă Făget Sud – Colonia Făget, am fotografiat o viespe vânătoare de păianjeni (*Batozonellus lacerticida*) care târa pe sol o femelă de păianjen viespe (*Argiope bruennichi*). Păianjenul era mai mare decât viespea. Viespea nu părea să considere acest detaliu relevant.
 

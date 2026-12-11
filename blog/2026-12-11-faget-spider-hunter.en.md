@@ -1,4 +1,4 @@
-# A spectacular hunter from Făget, Cluj
+# A spectacular endangered hunter from Făget, Cluj
 
 On 22 August 2021, in the proposed protected area of Făget Sud – Colonia Făget, I photographed a spider-hunting wasp (*Batozonellus lacerticida*) dragging a female wasp spider (*Argiope bruennichi*) across the ground. The spider was bigger than the wasp. The wasp did not seem to consider this relevant.
 
