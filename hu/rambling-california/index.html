@@ -51,6 +51,9 @@
 <meta property="og:locale" content="hu_HU">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="ro_RO">
 <meta name="twitter:card" content="summary">
 <!--seo-->
 <link rel="canonical" href="https://laszlozoltan.github.io/personal/hu/rambling-california/">
@@ -445,6 +448,7 @@ aside input{width:100%;padding:7px 10px;border:1px solid var(--line);background:
 
 footer{border-top:1px solid var(--line);padding:18px 40px;font:13px "Open Sans",sans-serif;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:700px){footer{padding:16px}}
+@media print{body.pdfv-open *{display:none!important}body.pdfv-open:after{content:"A tananyag nem nyomtatható.";display:block!important}}
 </style>
 </head>
 <body>
@@ -2001,7 +2005,7 @@ function lecShow(c, sec){ const t=LEC_T[LEC_UI], box=$("#lecBox"); if(!box) retu
       const raw=await crypto.subtle.decrypt({name:"AES-GCM", iv:buf.slice(0,12)}, key, buf.slice(12));
       if(a.dataset.type==="application/pdf") await pdfView(raw, old, a.dataset.fn);
       else if(a.dataset.type==="text/html") htmlView(raw, old);
-      else lecSave(raw, a.dataset.type, a.dataset.fn);
+      else if(a.dataset.type!=="application/pdf") lecSave(raw, a.dataset.type, a.dataset.fn);
     }catch(err){ alert(t.err); } a.textContent=old; }); }
 /* save decrypted bytes as a file */
 function lecSave(raw, type, fn){ const url=URL.createObjectURL(new Blob([raw],{type})), dl=document.createElement("a");
@@ -2025,12 +2029,13 @@ async function pdfView(raw, title, fn){ const t=LEC_T[LEC_UI], lib=await pdfLoad
   const doc=await lib.getDocument({data:new Uint8Array(raw.slice(0))}).promise;
   const ov=document.createElement("div"); ov.className="pdfv"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-label",title);
   ov.innerHTML=`<div class="pdfv-bar"><span class="pdfv-t">${esc(title)}</span><span class="pdfv-n">${doc.numPages} ${t.pages}</span>
-<button type="button" class="pdfv-dl">${t.dl}</button><button type="button" class="pdfv-x" aria-label="${t.close}">✕</button></div><div class="pdfv-body" tabindex="0"></div>`;
+<button type="button" class="pdfv-x" aria-label="${t.close}">✕</button></div><div class="pdfv-body" tabindex="0"></div>`;
   document.body.appendChild(ov); document.body.classList.add("pdfv-open");
   const body=ov.querySelector(".pdfv-body"); let alive=true;
   const close=()=>{ alive=false; doc.destroy(); ov.remove(); document.body.classList.remove("pdfv-open"); document.removeEventListener("keydown",key); };
-  const key=e=>{ if(e.key==="Escape") close(); };
-  ov.querySelector(".pdfv-x").onclick=close; ov.querySelector(".pdfv-dl").onclick=()=>lecSave(raw,"application/pdf",fn);
+  /* view only: no download button, no right-click "save image", Ctrl+S / Ctrl+P blocked while the viewer is open */
+  const key=e=>{ if(e.key==="Escape") close(); else if((e.ctrlKey||e.metaKey)&&/^[sp]$/i.test(e.key)) e.preventDefault(); };
+  ov.querySelector(".pdfv-x").onclick=close; ov.addEventListener("contextmenu",e=>e.preventDefault()); ov.addEventListener("dragstart",e=>e.preventDefault());
   ov.addEventListener("click",e=>{ if(e.target===ov) close(); }); document.addEventListener("keydown",key); body.focus();
   const W=Math.min(body.clientWidth-24, 1000), dpr=Math.min(window.devicePixelRatio||1, 2);
   /* placeholders first, pages rendered when they come near the screen */
