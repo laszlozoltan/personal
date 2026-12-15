@@ -27,6 +27,8 @@ def out_path(l, r):
 src = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
 # make idempotent: clear previous build output from the source
 src = re.sub(r'<!--seo-->.*?<!--/seo-->', '<!--seo--><!--/seo-->', src, flags=re.S)
+# the Open Graph lines added per page (locale, article, image size) must not pile up in the root page on every rebuild
+src = re.sub(r'<meta property="(?:og:locale(?::alternate)?|og:image:(?:alt|width|height)|article:[a-z_]+)" content="[^"]*">\n', '', src)
 # one page per team member (TEAM entries with g:"phd" or g:"col") – new members are picked up automatically
 ROUTES += ["team-" + i for i in re.findall(r'\{id:"([a-z0-9-]+)", g:"(?:lead|phd|col)"', src)]
 
