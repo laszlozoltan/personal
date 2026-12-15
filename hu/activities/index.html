@@ -2124,7 +2124,7 @@ function teamPage(){ const t=TEAM_T[lang];
     const name = `<a href="${m.link || "#team-"+m.id}">${esc(n)}</a>`;
     const orc = m.orcid ? `<a class="tm-orcid" href="https://orcid.org/${m.orcid}" target="_blank" rel="noopener" aria-label="ORCID: ${esc(n)}">ORCID ${m.orcid}</a>` : "";
     return `<div class="tm-card"${m.mk?` style="--mk:${m.mk}"`:""}><div class="tm-left">${pic}${badgeImg(m)}</div><div><b>${name}</b>${role?`<span>${role}</span>`:""}${m.topic?`<span class="tm-topic">${m.topic[lang]}</span>`:""}${orc}</div></div>`; };
-  return `<h2>${t.h}</h2><p>${t.intro}</p>` + ["lead","phd","col"].map(g=>`<h3>${t.g[g]}</h3><div class="tm-grid">${TEAM.filter(m=>m.g===g).map(card).join("")}</div>`).join("") + `<h3>${EXT_T[lang]}</h3><ul class="tm-ext">${EXT.map(x=>`<li><b>${x.n}</b> – ${x.inst}, ${x.c[lang]}${x.note?` (${x.note[lang]})`:""}${x.orcid?` · <a href="https://orcid.org/${x.orcid}" target="_blank" rel="noopener">ORCID</a>`:""}</li>`).join("")}</ul>` + sketchesHtml() + `<p class="home-cta">${t.join}</p>`; }
+  return `<h2>${t.h}</h2><p>${t.intro}</p>` + ["lead","phd","col"].map(g=>`<h3>${t.g[g]}</h3><div class="tm-grid">${TEAM.filter(m=>m.g===g).map(card).join("")}</div>`).join("") + `<h3>${EXT_T[lang]}</h3><ul class="tm-ext">${EXT.map(x=>`<li><b>${x.n}</b> – ${x.inst}, ${x.c[lang]}${x.note?` (${x.note[lang]})`:""}${x.orcid?` · <a href="https://orcid.org/${x.orcid}" target="_blank" rel="noopener">ORCID</a>`:""}${(x.web||[]).map(u=>` · <a href="${u}" target="_blank" rel="noopener">${new URL(u).hostname.replace(/^www\./,"")}</a>`).join("")}</li>`).join("")}</ul>` + sketchesHtml() + `<p class="home-cta">${t.join}</p>`; }
 
 /* ---------- Lab and Field Moments (team page). Add drawings here: f = image path, cap = caption per language ---------- */
 const SKETCHES = [
@@ -2196,14 +2196,14 @@ async function memberInit(p){ const m=memRoute(p), mt=MEM_T[lang]; if(!m || !m.o
 
 /* international collaborators: plain list, no photos (institution names kept in English) */
 const EXT = [
- {n:"Antoine Branca", orcid:"0000-0001-8475-1386", inst:"Laboratoire Évolution, Génomes, Comportement et Écologie (EGCE), CNRS – IRD – Université Paris-Saclay, Gif-sur-Yvette", c:{hu:"Franciaország",en:"France",ro:"Franța"}},
- {n:"George Japoshvili", orcid:"0000-0002-9901-4554", inst:"Institute of Entomology, Agricultural University of Georgia, Tbilisi", c:{hu:"Georgia (Szakartvelo)",en:"Georgia (Sakartvelo)",ro:"Georgia (Sakartvelo)"}},
+ {n:"Antoine Branca", web:["https://www.egce.universite-paris-saclay.fr/?p=15507"], orcid:"0000-0001-8475-1386", inst:"Laboratoire Évolution, Génomes, Comportement et Écologie (EGCE), CNRS – IRD – Université Paris-Saclay, Gif-sur-Yvette", c:{hu:"Franciaország",en:"France",ro:"Franța"}},
+ {n:"George Japoshvili", web:["https://agruni.edu.ge/ge/details?person=Giorgi-Japoshvili", "https://science.org.ge/?team=japoshvili-george&lang=en"], orcid:"0000-0002-9901-4554", inst:"Institute of Entomology, Agricultural University of Georgia, Tbilisi", c:{hu:"Georgia (Szakartvelo)",en:"Georgia (Sakartvelo)",ro:"Georgia (Sakartvelo)"}},
  {n:"Chris Looney", orcid:"0000-0003-4523-337X", inst:"Washington State Department of Agriculture, Olympia", c:{hu:"Egyesült Államok",en:"USA",ro:"SUA"}},
- {n:"Ebru Özdemir Nath", orcid:"0000-0002-0250-9084", inst:"Department of Pharmacognosy & Pharmaceutical Botany, Altınbaş University", c:{hu:"Törökország",en:"Türkiye",ro:"Turcia"}},
+ {n:"Ebru Özdemir Nath", web:["https://altinbas.edu.tr/arastirma/uygulama-ve-arastirma-merkezleri/dogal-urunler-ar-ge-merkezi-duagem/hakkimizda.web"], orcid:"0000-0002-0250-9084", inst:"Department of Pharmacognosy & Pharmaceutical Botany, Altınbaş University", c:{hu:"Törökország",en:"Türkiye",ro:"Turcia"}},
  {n:"Graham Stone", orcid:"0000-0002-2737-696X", inst:"Institute of Ecology and Evolution, University of Edinburgh", c:{hu:"Egyesült Királyság",en:"United Kingdom",ro:"Regatul Unit"}},
  {n:"Sarah Witiak", orcid:"0000-0002-5666-6309", inst:"Department of Biology, Virginia State University", c:{hu:"Egyesült Államok",en:"USA",ro:"SUA"}, note:{hu:"Fulbright-ösztöndíjas a Babeș-Bolyai Tudományegyetemen, 2025–2026",en:"Fulbright U.S. Scholar at Babeș-Bolyai University, 2025–26",ro:"bursier Fulbright la Universitatea Babeș-Bolyai, 2025–2026"}},
  {n:"Alibek Ydyrys", orcid:"0000-0002-5561-0856", inst:"Biomedical Research Center, Al-Farabi Kazakh National University, Almaty", c:{hu:"Kazahsztán",en:"Kazakhstan",ro:"Kazahstan"}, note:{hu:"a központ igazgatója",en:"director of the centre",ro:"directorul centrului"}},
- {n:"Miles Zhang", orcid:"0000-0003-4801-8624", inst:"Birkbeck, University of London", c:{hu:"Egyesült Királyság",en:"United Kingdom",ro:"Regatul Unit"}}
+ {n:"Miles Zhang", web:["https://ymilesz.github.io/"], orcid:"0000-0003-4801-8624", inst:"Birkbeck, University of London", c:{hu:"Egyesült Királyság",en:"United Kingdom",ro:"Regatul Unit"}}
 ];
 const EXT_T = {hu:"Nemzetközi együttműködő partnerek", en:"International collaborators", ro:"Colaboratori internaționali"};
 
