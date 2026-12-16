@@ -166,7 +166,7 @@ nav.menu ul ul li.sep{border-top:1px solid var(--line);margin:4px 0}
 .diary .gal figure.w img{aspect-ratio:2.2/1}
 .diary .gal.w2 figure.w{flex-basis:calc((100% - 10px)/2)}
 .diary .gal.w2 figure.w img{aspect-ratio:3/2}
-@media (max-width:420px){.diary .gal.w2 figure.w{flex-basis:calc((100% - 6px)/2)}}
+@media (max-width:420px){.diary .gal.w2 figure.w{flex-basis:calc((100% - 6px)/2)}.diary .gal.wf figure.w{flex-basis:100%}.diary .gal.wf.w2 figure.w{flex-basis:calc((100% - 6px)/2)}}
 .lec-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
 .lec-form input{min-width:0;flex:1 1 180px;max-width:280px;padding:7px 9px;font:inherit;border:1px solid var(--line,#bbb);border-radius:4px;background:var(--bg,#fff);color:inherit}
 .lec-form button,.lec-top button{padding:7px 14px;font:inherit;cursor:pointer}
@@ -1595,7 +1595,7 @@ function renderTrip(id){
     b[0]==="wide" ? `<div class="gal wide">${b[1].map(f=>fig(f,false)).join("")}</div>` :
     b[0]==="rows" ? jrows(b[1]) :
     b[0]==="photos" ? jphotos(b[1]) :
-    `<div class="gal n${b[1].length}${b[1].filter(e=>Array.isArray(e)&&e[2]==="w").length===2?" w2":""}">${b[1].map(f=>fig(f,true)).join("")}</div>`;
+    `<div class="gal ${(nw=>nw?"wf"+(nw===2?" w2":""):"n"+b[1].length)(b[1].filter(e=>Array.isArray(e)&&e[2]==="w").length)}">${b[1].map(f=>fig(f,true)).join("")}</div>`;
   /* justified rows: every photo in a row has the same height and the row fills the text width; nothing is cropped.
      Rows come from the data; on narrow screens they are re-split into shorter rows. */
   const jrows = R => { if(window.innerWidth<600) R=splitRows(R.flat(),2.2);
