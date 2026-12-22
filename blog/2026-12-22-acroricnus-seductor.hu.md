@@ -1,6 +1,6 @@
 # Ami a falnál hallgatózik
 
-!\[Acroricnus seductor nőstény, Tordai-hasadék](images/Acroricnus\_seductor\_Tordai.jpg)
+![Acroricnus seductor nőstény, Tordai-hasadék](images/Acroricnus_seductor_Tordai.jpg)
 *Acroricnus seductor* nőstény, Tordai-hasadék, 2026. július 15. A: fej oldalnézetben; B: a tor felszíne közelről; C: a tor felülnézetben; D: arc; E: tojócső és tojócsőhüvelyek; F–G: az egész állat oldal- és felülnézetben.
 
 Van egy, vagy több sárgubó a tetőd alatt. Az építő a *Sceliphron*, egy lehetetlenül vékony derekú lopódarázs, akinek egyetlen érdeklődése van: a pókok. Megbénítja és hazaviszi őket. A *S. caementarium* egyetlen sejtjében akár huszonöt is lehet, mind életben. Aztán hozzátesz egyetlen petét, és lezárja az ajtót.
@@ -20,4 +20,3 @@ Láttad az Alient. Valami nő a sötétben, táplálkozik, aztán kijön a falon
 A pók a darázstól fél. A darázsnak a kopogtatástól kellene félnie. Hogy az *Acroricnus* mitől fél, nem tudom, de nem fogadnék arra, hogy semmitől.
 
 Jó éjszakát. Nézz be a padlásra.
-
